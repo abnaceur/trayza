@@ -1,0 +1,11 @@
+# Phase 6 — guest ordering and recovered carts
+
+Implemented: live QR-linked menus, search/category/cuisine/diet/allergen filters, EN/AR item selection with modifiers and notes, vendor-grouped persistent baskets, exact AED/VAT quotes, shared fulfillment validation, optional contact and consent preparation, refresh/concurrent-tab recovery, offline read-only cache, unavailable-item cleanup, and secure guest sessions. A manifest and public offline fallback support installation without caching staff, payment or guest HTTP responses. The root page now asks guests to scan their table.
+
+The guest session is a 256-bit random credential stored only in an HTTP-only cookie; the database stores its hash. A visit lasts 24 hours. QR locators do not grant access to another guest's cart. Server-side price, modifier, availability and fulfillment validation is authoritative. Optimistic versions and payload-bound idempotency protect writes. Checkout preparation creates no payment and no order.
+
+Executed checks (2026-09-09): four PostgreSQL HTTP cart scenarios pass (42.397 seconds), covering concurrent replay, tampering, three-vendor exact total/VAT, ownership/table/expiry/revocation, price changes, sold-out cleanup and incompatible fulfillment. Domain regression: nine tests pass. Customer type check passes. The connected guest Playwright flow passes (30.3 seconds), including initial axe checks and 320px Arabic reflow. Backend type checking and both production builds pass; backend build completed in 21.76 seconds. Baseline records and git whitespace checks pass.
+
+A test caught JSON field-order differences after PostgreSQL persistence: unchanged-line comparison now uses structural equality. Unavailable lines can remain while another line is removed, but changed/added unavailable lines cannot bypass validation.
+
+Limitations: payment and order placement arrive in dependent phases. Terms/privacy are explicitly draft; live activation must require final approved merchant identity and policies. No SMS is sent. Offline cold navigation shows a reconnect screen; existing mounted menus retain a read-only view. The cache omits contact fields, expires no later than the cart, and is never a payment source.

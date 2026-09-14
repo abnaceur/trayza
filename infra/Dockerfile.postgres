@@ -1,0 +1,4 @@
+FROM postgres:17.11-alpine
+# Keep the upstream entrypoint, using Alpine's small native privilege switcher.
+# The bundled Go gosu executable is unnecessary for this Alpine runtime.
+RUN apk upgrade --no-cache && apk add --no-cache su-exec && rm -f /usr/local/bin/gosu && ln -s /sbin/su-exec /usr/local/bin/gosu

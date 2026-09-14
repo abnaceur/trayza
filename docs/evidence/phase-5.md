@@ -1,0 +1,14 @@
+# Phase 5 verification — food menus and vendor operations
+
+Implemented locally 2026-09-09: private vendor categories/items; EN/AR descriptions; integer-fils pricing and configurable 0%/5% VAT treatment; required/optional modifiers with bounded selections and price additions; allergen and dietary labels; image upload/crop/re-encoding and logos; category/item publication; sold-out shortcuts; weekly hours; default and expiring preparation times; pause with automatic timestamp-based resume; delivery/pickup and bilingual pickup instructions. Existing scoped staff invitations/permissions supply employee management.
+
+The local fixture has four kitchens, bilingual signature items and modifiers, differing prep times, and a sold-out cookie. The connected `/menu-management` workspace uses server persistence. The public menu endpoint resolves a current table QR and filters vendor eligibility; the full guest browsing/cart UI follows in Phase 6.
+
+Executed:
+
+- Three integration scenarios passed in 38.0 seconds: scoped category/item access, server modifier enforcement and exact fils/VAT calculation, concurrent replay/version conflict, category visibility, kitchen-only operational controls, expiry without a cron race, image decode/re-encode/deduplication, unsafe-format rejection and foreign-asset rejection.
+- Connected menu browser scenario passed twice after an initial save failure during development; the final run explicitly asserted the save HTTP response (25.1 seconds including servers). It created a bilingual item, uploaded/cropped a real local fixture image, added required modifiers and dietary labels, reopened persisted data, marked the item sold out, and reviewed Arabic service controls at 320px. Automated axe checks reported zero violations for the tested modal, Arabic menu and service views.
+- API and customer type checks passed. Full backend regression: 6 suites / 14 tests passed (211.3 seconds), covering foundation, staff lifecycle, MFA/authorization, health, venue and menus. All 7 connected staff/venue/menu browser scenarios passed (1.2 minutes), including saved exceptional closures. Nine shared-domain tests passed. Backend production build passed (16.38 seconds); customer production build passed. Baseline and changed-file secret checks passed.
+- Arabic menu screenshot inspected: [vendor menu](../design/screenshots/vendor-menu-ar.png). A fixed-language success notice observed on language switch was subsequently changed to render in the selected language.
+
+Date-specific closure calendars and venue tax-policy enforcement were subsequently implemented, including protection against incompatible existing menu items. Still required in later operational phases: image quota/orphan handling and object-storage deployment configuration. Menu CRUD is not evidence of implemented cart/payment/order integration; the explicit dependency is documented in ADR 0006. No real merchant credentials or deployment access have been supplied.

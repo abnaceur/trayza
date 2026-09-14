@@ -1,0 +1,54 @@
+{
+  "name": "unified-food-hall",
+  "private": true,
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=24.21.0 <25"
+  },
+  "scripts": {
+    "dev:infra": "docker compose up -d --wait",
+    "dev:ordering": "node scripts/backend.mjs dev-ordering",
+    "dev:full": "node scripts/start-dev.mjs",
+    "check:baseline": "node scripts/check-baseline.mjs",
+    "setup:local": "node scripts/setup-local.mjs",
+    "test:domain": "node --test packages/domain/*.test.ts",
+    "dev": "npm run setup:local && npm run dev:infra && npm run db:migrate && node scripts/dev.mjs",
+    "db:migrate": "node scripts/backend.mjs migrate",
+    "db:seed": "node scripts/backend.mjs seed",
+    "test:integration": "node scripts/backend.mjs test",
+    "typecheck": "node scripts/backend.mjs typecheck",
+    "build:backend": "node scripts/backend.mjs build",
+    "dev:customer": "npm run dev --workspace @hall/customer-web",
+    "build:customer": "npm run build --workspace @hall/customer-web",
+    "typecheck:customer": "npm run typecheck --workspace @hall/customer-web",
+    "test:ui": "playwright test",
+    "test:connected": "node scripts/connected-test.mjs",
+    "test:deployed": "node scripts/deployed-smoke.mjs",
+    "check:production": "node scripts/production-preflight.mjs",
+    "setup:operator": "node scripts/backend.mjs operator",
+    "setup:local-admin": "node scripts/backend.mjs local-admin",
+    "setup:reem-mall": "node scripts/backend.mjs reem-mall",
+    "setup:al-wahda-mall": "node scripts/backend.mjs al-wahda-mall",
+    "test:staff": "node scripts/staff-test.mjs",
+    "backup:create": "node scripts/backup.mjs create",
+    "backup:drill": "node scripts/backup.mjs drill",
+    "monitor": "node scripts/monitor.mjs",
+    "security:tools": "node scripts/security-tools.mjs",
+    "lint": "node apps/backend/node_modules/eslint/bin/eslint.js apps/customer-web apps/backend/packages/api/src apps/backend/apps/router-compat.ts packages scripts infra/runtime.mjs tests",
+    "load:seed": "node scripts/backend.mjs loadseed",
+    "test:load": "node --env-file=apps/backend/packages/api/.env scripts/load-pilot.mjs"
+  },
+  "type": "module",
+  "workspaces": [
+    "apps/customer-web",
+    "packages/ui"
+  ],
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@axe-core/playwright": "4.13.0",
+    "typescript": "5.9.3",
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7"
+  }
+}

@@ -1,0 +1,238 @@
+.panel {
+  color: #222d29;
+  display: grid;
+  gap: 16px;
+}
+.panel button,
+.dock button {
+  cursor: pointer;
+  min-height: 44px;
+  border: 1px solid #bac7bf;
+  border-radius: 12px;
+  background: white;
+  color: #243d32;
+  padding: 10px 16px;
+  font: inherit;
+}
+.panel button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.panel button:focus-visible,
+.dock button:focus-visible,
+.panel input:focus-visible {
+  outline: 3px solid #20715c;
+  outline-offset: 3px;
+}
+.panel .action,
+.dock .action {
+  background: #214f40;
+  color: white;
+  border-color: #214f40;
+  font-weight: 600;
+}
+.panel .action {
+  width: 100%;
+}
+.panel p {
+  line-height: 1.6;
+  margin: 6px 0;
+}
+.panel form {
+  display: grid;
+  gap: 20px;
+}
+.panel fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.panel legend {
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.disclaimer {
+  background: #f6efdd;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 13px;
+  color: #594723;
+}
+.empty,
+.success {
+  text-align: center;
+  padding: 25px 0;
+}
+.success > span {
+  display: inline-grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #dcecdf;
+  font-size: 30px;
+}
+.group {
+  border-bottom: 1px solid #dbe1dd;
+  padding-bottom: 16px;
+}
+.group h3 {
+  font-size: 16px;
+  margin-top: 8px;
+}
+.line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  padding: 12px 0;
+}
+.line > div:last-child {
+  text-align: right;
+}
+.line strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.line p,
+.muted {
+  color: #57645c;
+  font-size: 13px;
+}
+.panel .remove {
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  background: transparent;
+  font-size: 13px;
+}
+.quantity {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #bdc9c0;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+.quantity button {
+  border: 0;
+  width: 44px;
+  min-height: 44px;
+  background: transparent;
+  color: #243d32;
+  font-size: 22px;
+  cursor: pointer;
+}
+.quantity output {
+  min-width: 28px;
+  text-align: center;
+}
+.total {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+.total strong {
+  white-space: nowrap;
+}
+.choice {
+  border: 1px solid #c5cfc8;
+  padding: 14px;
+  border-radius: 12px;
+  display: block;
+  margin: 8px 0;
+  line-height: 1.6;
+  cursor: pointer;
+}
+.choice:has(input:checked) {
+  border-color: #214f40;
+  background: #edf4ee;
+}
+.choice input {
+  accent-color: #214f40;
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+.choice small {
+  display: block;
+  margin-left: 30px;
+  color: #57645c;
+}
+.field {
+  display: grid;
+  gap: 8px;
+}
+.field input {
+  padding: 14px;
+  border: 1px solid #c5cfc8;
+  border-radius: 10px;
+  font: inherit;
+  width: 100%;
+}
+.timeline {
+  list-style: none;
+  padding: 0;
+}
+.timeline li {
+  padding: 14px 20px;
+  border-left: 3px solid #dbe1dd;
+  color: #657269;
+}
+.timeline li[data-done="true"] {
+  border-color: #214f40;
+  color: #214f40;
+}
+.timeline li[aria-current] {
+  background: #edf4ee;
+  font-weight: 700;
+}
+.dock {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  width: min(620px, calc(100% - 24px));
+  display: flex;
+  gap: 8px;
+  filter: drop-shadow(0 4px 15px #16352430);
+}
+.dock button {
+  flex: 1;
+}
+.dock .action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+}
+.toast {
+  position: fixed;
+  bottom: 96px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  width: min(480px, calc(100% - 32px));
+  background: #213e31;
+  color: white;
+  border-radius: 12px;
+  padding: 14px 18px;
+  box-shadow: 0 4px 15px #16352430;
+  pointer-events: none;
+}
+.toast:empty {
+  display: none;
+}
+@media (max-width: 480px) {
+  .dock {
+    flex-wrap: wrap;
+  }
+  .dock button {
+    font-size: 13px;
+  }
+  .line {
+    gap: 8px;
+  }
+}

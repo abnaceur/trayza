@@ -1,0 +1,1550 @@
+{
+  "researchedAt": "2026-09-10",
+  "restaurants": {
+    "punjab-grill": {
+      "logo": {
+        "src": "/images/reem-mall/75a19974c9a8c8ec9881ad24.png",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2026/09/logo1.png",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {}
+    },
+    "jamies-italian": {
+      "logo": {
+        "src": "/images/reem-mall/43c7afc361b7684f8f4ebfff.png",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2026/08/jamies-logo.png",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {}
+    },
+    "shawarmary": {
+      "logo": {
+        "src": "/images/reem-mall/2aa1af215f9c065b11772b17.jpg",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2026/03/Screenshot-2026-03-24-095148.jpg",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {}
+    },
+    "eln-deli-bakery": {
+      "logo": {
+        "src": "/images/reem-mall/1050908cfaec71daa0cf3645.jpg",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2026/02/Screenshot-2026-02-26-100818.jpg",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {
+        "Pastries:Plain Croissant": {
+          "src": "/images/reem-mall/ce3c8677c040a23aa263b9eb.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/global-menu-service/TB_AE/vendor/799314/product/2998255118/539c32b2-bef4-41f6-8887-1a82251d485f.jpg",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/799314/eln-london-reem-island?aid=1492"
+        },
+        "Pastries:Pain Au Chocolate": {
+          "src": "/images/reem-mall/9a5aba7e9fbf47ee5b99b6c7.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/global-menu-service/TB_AE/vendor/799314/product/2998255121/335827f9-af84-4600-9b2f-fd75e66f3584.jpg",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/799314/eln-london-reem-island?aid=1492"
+        },
+        "Pastries:Almond Croissant": {
+          "src": "/images/reem-mall/7486c5fc27330bcec2830c88.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/AlmondCroissant639102169262857033.jpg",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/799314/eln-london-reem-island?aid=1492"
+        },
+        "Pastries:Double Chocolate Cruffin": {
+          "src": "/images/reem-mall/87892628ae04daee4795c482.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/DOUBLE_CHOCOLATE_CRUFFIN639102177503783905.jpg",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/799314/eln-london-reem-island?aid=1492"
+        },
+        "Croissants:Supreme Round Pistachio": {
+          "src": "/images/reem-mall/631a5bf8982cdb1ab0757272.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/global-menu-service/TB_AE/vendor/799314/product/2990202424/bcef1733-fe98-455c-a556-fe0c129cf021.jpg?width=400&height=400&dpi=0.75?width=400&height=400&dpi=0.75?width=400&height=400&dpi=0.75",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/799314/eln-london-reem-island?aid=1492"
+        },
+        "Coffee:Caffe Latte": {
+          "src": "/images/reem-mall/149ba5bf88255c8c53188571.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/global-menu-service/TB_AE/vendor/799314/product/2990203286/488bebd6-920c-41fe-9991-4639bfc5c248.jpg",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/799314/eln-london-reem-island?aid=1492"
+        },
+        "Coffee:Americano": {
+          "src": "/images/reem-mall/d72063eaa7aea265ea48f7c4.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/global-menu-service/TB_AE/vendor/799314/product/2990202427/67c53da9-fdf5-4439-93f0-4ea42d015847.jpg",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/799314/eln-london-reem-island?aid=1492"
+        },
+        "Coffee:Cappuccino": {
+          "src": "/images/reem-mall/69450dc25a7c210c97ca2a26.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/global-menu-service/TB_AE/vendor/799314/product/2990202003/05fdceb7-d7e7-4b29-9478-5487bc7f444b.jpg",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/799314/eln-london-reem-island?aid=1492"
+        }
+      },
+      "hero": {
+        "src": "/images/reem-mall/079c3c4be515bdf5de07b207.jpg",
+        "sourceUrl": "https://talabat.dhmedia.io/image/talabat/restaurants/15102022_Iraq_Baghdad_Des639102091687442458.jpg?width=750",
+        "sourcePage": "https://www.talabat.com/uae/restaurant/799314/eln-london-reem-island?aid=1492"
+      }
+    },
+    "art-of-dum": {
+      "logo": {
+        "src": "/images/reem-mall/d8b44ea067cc6d0104237277.png",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2026/02/Art-of-Dum_Refined-logos_Open_CTC-Eng-Gold-H1-4-1568x1568.png",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {}
+    },
+    "pho-ha-noi": {
+      "logo": {
+        "src": "/images/reem-mall/b1f88644f25668d37c733f85.png",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2026/02/Pho-Ha-Noi-Logo-1568x1351.png",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {
+        "Starters:Crispy Coconut Shrimp": {
+          "src": "/images/reem-mall/9eb432a164bf18b0907032f9.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/global-menu-service/TB_AE/vendor/797082/product/54e69183-7866-4361-bdf7-39a08802000f.jpg",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/737790/pho-ha-noi-mussafah?aid=6484"
+        },
+        "Starters:Chicken Spring Roll": {
+          "src": "/images/reem-mall/47b6ac3562508d878d91ed34.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/global-menu-service/TB_AE/vendor/797082/product/5fbe1581-22dc-4c75-9d52-7b2d1a6c0a4e.jpg",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/737790/pho-ha-noi-mussafah?aid=6484"
+        },
+        "Starters:Chicken Satay": {
+          "src": "/images/reem-mall/9c91345083fcf6ee4e91526f.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/global-menu-service/TB_AE/vendor/797082/product/6a97ed66-954d-42b7-b9be-01ef35f11c36.jpg",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/737790/pho-ha-noi-mussafah?aid=6484"
+        },
+        "Noodles:Pad Thai Shrimp": {
+          "src": "/images/reem-mall/81791a1be643b6a8584cde62.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/global-menu-service/TB_AE/vendor/797082/product/460538975/6e6d8968-9cf3-4c7a-803a-0e86d4275fb9.jpg",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/737790/pho-ha-noi-mussafah?aid=6484"
+        }
+      },
+      "hero": {
+        "src": "/images/reem-mall/ec1df748c5ef6d32e33e0d50.jpg",
+        "sourceUrl": "https://talabat.dhmedia.io/image/talabat/restaurants/cv638585513751963579.jpg?width=750",
+        "sourcePage": "https://www.talabat.com/uae/restaurant/737790/pho-ha-noi-mussafah?aid=6484"
+      }
+    },
+    "ocean-basket": {
+      "logo": {
+        "src": "/images/reem-mall/de64264dfff8775c6d417420.jpg",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2026/01/ocean_basket.jpg",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {
+        "Fish:Famous Fish & Chips": {
+          "src": "/images/reem-mall/4a7116cb7bc3ed3ed20984e7.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/15ED12442A7B8718A3C7F91621AF1311",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/784829/ocean-basket-reem-island?aid=1492"
+        },
+        "Fish:Barramundi": {
+          "src": "/images/reem-mall/052c7c486fb3ec38f336a7b0.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/B198C0CC8E848C2A7A38B4109A3D588F",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/784829/ocean-basket-reem-island?aid=1492"
+        },
+        "Calamari:Calamari": {
+          "src": "/images/reem-mall/f29b3c5de8fcd2ef954e8d5d.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/705CE843F2B1EBFA178A3CB8B3918528",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/784829/ocean-basket-reem-island?aid=1492"
+        },
+        "Pasta:Seafood Arabiata": {
+          "src": "/images/reem-mall/f0dff3424eeeb9b563d2b48b.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/2C21C049B3AEF544A613E00A3109F731",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/784829/ocean-basket-reem-island?aid=1492"
+        }
+      },
+      "hero": {
+        "src": "/images/reem-mall/9f0b4b4914ee4ac22ac88420.jpg",
+        "sourceUrl": "https://talabat.dhmedia.io/image/talabat/restaurants/cover639130565578325297.jpg?width=750",
+        "sourcePage": "https://www.talabat.com/uae/restaurant/784829/ocean-basket-reem-island?aid=1492"
+      }
+    },
+    "papparoti": {
+      "logo": {
+        "src": "/images/reem-mall/89824487c752f5a8a918fe32.jpg",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2025/11/PappaRoti-Logo-Elements_Page_1-1568x1109.jpg",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {}
+    },
+    "vietnamese-pho": {
+      "logo": {
+        "src": "/images/reem-mall/63ad4ddbf4834283c119126c.jpg",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2025/11/Screenshot-2025-11-27-170306.jpg",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {}
+    },
+    "burger-bliss": {
+      "logo": {
+        "src": "/images/reem-mall/dbc765c94c1291be23b6dd95.jpg",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2025/09/Burger-Bliss-Logo-1568x882.jpg",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {}
+    },
+    "sizzle-grill": {
+      "logo": {
+        "src": "/images/reem-mall/29433f893b493b4d2d008ea3.png",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2025/09/Sizzle-Grill-Logo-1568x1568.png",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {}
+    },
+    "amina": {
+      "logo": {
+        "src": "/images/reem-mall/06e9945dc3caf82a4b59a0d9.jpg",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2025/08/Amina-Kashta-Logo.jpg",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {
+        "Breakfast:Greek Chocolate Mousse": {
+          "src": "/images/reem-mall/c5fa326736148b314eec597e.png",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Greek_Chocolate_Mousse-thumbnail-840x840.png",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Breakfast:Greek Peach Mousse": {
+          "src": "/images/reem-mall/93542a136b38974c05a47f86.png",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Greek_Peach_Mousse-thumbnail-840x840.png",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Breakfast:Labneh & Zaatar Flatbread": {
+          "src": "/images/reem-mall/4dfc9b68ce2579f46dddb228.png",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Labneh__Zaatar_Flatbread-thumbnail-840x840.png",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Breakfast:Meat Flatbread": {
+          "src": "/images/reem-mall/582f0e3fd5fb1fdec1ffda4d.png",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Meet_Flatbread-thumbnail-840x840.png",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Breakfast:Egg & Tomato": {
+          "src": "/images/reem-mall/d571115f2a56385087605b28.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/EGG__TOMATO_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Breakfast:Baked Egg Fasolia": {
+          "src": "/images/reem-mall/bede38516c646d0b7de25a4d.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/BAKED_EGG_FASOLIA_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Breakfast:Granola": {
+          "src": "/images/reem-mall/d943b75e6ad3a61424f43ac4.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/GRANOLA_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Breakfast:French Toast": {
+          "src": "/images/reem-mall/1145180132e3f4e8ac07e393.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/FRENCH_TOAST-2-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Breakfast:Egg Benedict": {
+          "src": "/images/reem-mall/68e01960d1fdf1c7a14b1dfa.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/EGG_BENEDICT_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Breakfast:Truffle Omellete": {
+          "src": "/images/reem-mall/37d4e5bb9cfd22e332895194.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/TRUFFLE_EGG_OMELETTE_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Breakfast:Balaleet With Egg": {
+          "src": "/images/reem-mall/0ac131a20e2cfa26be55805d.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/BALALEET_WITH_EGG_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Breakfast:Turkish  Egg": {
+          "src": "/images/reem-mall/b77d1ae59b76ad19506d9e03.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/TURKISH_EGG_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Breakfast:Acai Bowl": {
+          "src": "/images/reem-mall/f8aa0705b8d7d0707779972e.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/ACAI_BOWL__dPmuA5X-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Breakfast:Keema Hamsa": {
+          "src": "/images/reem-mall/cccc7f85be46496d29bcb887.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/KEEMA_HAMSA-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "PIZZA'S:Homemade Truffle Pizza": {
+          "src": "/images/reem-mall/3b117b45ba4afa23eea9a163.png",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Truffle_Pizza_fbQ0I76-thumbnail-840x840.png",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "PIZZA'S:MARGHERITA PIZZA": {
+          "src": "/images/reem-mall/d665c296852f49aebde9d88e.png",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Margherita_Pizza_O8xzhni-thumbnail-840x840.png",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "PIZZA'S:PEPPERONI PIZZA": {
+          "src": "/images/reem-mall/ac121dafef965e302cba0761.png",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Pepperoni_Pizza_OpoGpAG-thumbnail-840x840.png",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "PIZZA'S:Shrimp Pizza": {
+          "src": "/images/reem-mall/1fbb358177ffd50208b8fe68.png",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Shrimp_Pizza-thumbnail-840x840.png",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Croissants:Plain Croissant": {
+          "src": "/images/reem-mall/e9d961c237b286ff8164cb54.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Plain_Crossiant-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Croissants:Chocolate Croissant": {
+          "src": "/images/reem-mall/3f0680e3ca090cd0630b4d97.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/chocolate_croissant-thumbnail-840x840-90.jpeg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Breakfast Sandwich:Turkey Sandwich": {
+          "src": "/images/reem-mall/f1364dc9ca75a8dd5e66ee98.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Smoked_Turkey_Sandwich_b9n2qsp-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Breakfast Sandwich:Smoked Salmon Croissant Sandwich": {
+          "src": "/images/reem-mall/d6329abe998f317de7a645e5.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Smoked_Salmon_Crossiant_sandwich-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Breakfast Sandwich:Egg Croissant Sandwich": {
+          "src": "/images/reem-mall/17333f0ce195393f4a6a0747.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Egg_Crosionat_sandwich-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Breakfast Sandwich:Croissant Benedict": {
+          "src": "/images/reem-mall/7ccac20e2ec052691ea69680.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Crossiant_Bendicat-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "On the Toast:Avocado Toast": {
+          "src": "/images/reem-mall/34115c2e2e0359ec7c4b7d9c.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/AVOCADO_TOAST__TjP8tTJ-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "On the Toast:Beetroot Toast": {
+          "src": "/images/reem-mall/c99686817206ff6b50b38148.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Betrrot_Toast-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Soup:Mushroom Soup": {
+          "src": "/images/reem-mall/61f0d052708a0e18b8a4dea4.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/MUSHROOM_SOUP_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Soup:Bone Broth Soup": {
+          "src": "/images/reem-mall/39bb26085ed658ffc1544c3f.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/BONE_BROTH_SOUP_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Soup:Onion Soup": {
+          "src": "/images/reem-mall/839d8ce24c8d55590ef8105a.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/ONION_SOUP_Jxupksc-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Soup:Lentil Soup": {
+          "src": "/images/reem-mall/f877d7bebb643f4f6c6d989e.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/LENTIL_SOUP_Y6fC9l4-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Salad:MAMA AMINA SALAD": {
+          "src": "/images/reem-mall/90c3fee000b717cabf898cfd.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Mama_Amina_sld-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Salad:Peach Burrata Salad": {
+          "src": "/images/reem-mall/4267db732915850b13b058b5.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/IMG_0744-thumbnail-840x840.PNG",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Salad:Tex-Mix Corn Salad": {
+          "src": "/images/reem-mall/307a018f935bfa5b27a74809.png",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Tex-Mix_Corn_Salad-thumbnail-840x840.png",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Salad:Corn Salad": {
+          "src": "/images/reem-mall/f8659778d0b647420a1b1606.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/CRISPY_CORN_SALAD_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Salad:Quinoa Salad": {
+          "src": "/images/reem-mall/d43da0090b9168d6fef86ee9.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/QUINOA_SALAD_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Salad:Egg Plant Salad": {
+          "src": "/images/reem-mall/ca6399e994a3fe2b4b3dc9df.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/EGG_PLANT_SALAD_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Salad:Caesar Salad": {
+          "src": "/images/reem-mall/fb703e340d583409e782b5b4.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/CHICKEN_CEASAR_SALAD_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Appetizer:Keema Fries": {
+          "src": "/images/reem-mall/eb8148e649e0df9d9362d509.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Keema_Fries-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Appetizer:Kibbeh": {
+          "src": "/images/reem-mall/c6950efa4baa18d704bbc89a.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/825d35fc-c0ec-472b-b8b6-d5ff43239a26-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Appetizer:Musakhan": {
+          "src": "/images/reem-mall/b26f758d781801e3458b8d1a.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/f3b81b78-5277-4124-bf56-1e0b0460f223-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Appetizer:Warak Enab Mama Amina": {
+          "src": "/images/reem-mall/c95be47e40b417f558d0ef01.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Warak_enab_mama_AMINA-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Appetizer:Dynamite Shrimp": {
+          "src": "/images/reem-mall/89bec67daef3a20d7d8e3475.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/DYNAMITE_SHRIMPS_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Appetizer:Calamari": {
+          "src": "/images/reem-mall/14c9e8049b96617224ba0974.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Calamri-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Appetizer:Truffle Fries": {
+          "src": "/images/reem-mall/8dbdf2dfdeadedb3d95b5854.png",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Truffle_Fries_ZZrKwLN-thumbnail-840x840.png",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Appetizer:Chicken Bites": {
+          "src": "/images/reem-mall/a2bba493536f53f6432adea2.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/CHICKEN_BITES_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Appetizer:Sambooza- Short Ribs and Cheese": {
+          "src": "/images/reem-mall/60eb7f47dd490460841b46ac.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/SAMBOOZA_wMOZARELLA_CHEESE_AND_CORN_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Appetizer:Chicken Madrooba": {
+          "src": "/images/reem-mall/b030e95baa269eff54afee0d.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/CHICKEN_MADROOBA_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Dip & Hamzat:Moutabal": {
+          "src": "/images/reem-mall/dcd69a354ac06888dcbeed0f.png",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Moutabal_3ZtVT0V-thumbnail-840x840.png",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Dip & Hamzat:Muhammara": {
+          "src": "/images/reem-mall/fe449503fae968c3c07a92b3.png",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Muhammara_CQFHfpl-thumbnail-840x840.png",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Dip & Hamzat:Classic Hummus": {
+          "src": "/images/reem-mall/0c9b60981066a065b2a05f0c.png",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Classic_Hummus-thumbnail-840x840.PNG",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Dip & Hamzat:Beetroot Hummus": {
+          "src": "/images/reem-mall/63d2fc48b884f9542aea3bc6.png",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Beetroot_Hummus-thumbnail-840x840.PNG",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Dip & Hamzat:Saffron Hummus": {
+          "src": "/images/reem-mall/64bfbf7639af78651ef12484.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Safroon_Hummesh-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Main Course:Meat Majboos": {
+          "src": "/images/reem-mall/e77b5e8272829f77ec522380.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/BEEF_MAJBOOS_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Main Course:Chicken Majboos": {
+          "src": "/images/reem-mall/89deac3c9d9e6f047fb263c2.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/CHICKEN_MAJBOOS_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Main Course:Biryani Chicken": {
+          "src": "/images/reem-mall/d4e7b9addd575bb6bce34740.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/CHICKEN_BIRYANI-2_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Main Course:Biryani Shrimp": {
+          "src": "/images/reem-mall/9bfcef2aa84b0d065343cfa8.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Biryani_Shrimp-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Main Course:Fish & Chips": {
+          "src": "/images/reem-mall/7e98ce1ef34a24a60bf44924.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/FISH_N_CHIPS_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Pasta & Risotto:Penne Arabiatta": {
+          "src": "/images/reem-mall/8d9c7ec292b20164b3fb540b.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/PENNE_PASTA_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Pasta & Risotto:Rigatoni Pasta": {
+          "src": "/images/reem-mall/ed41f535e573abf5488ca185.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/RIGATONNI_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Pasta & Risotto:Macaroni Bechamel": {
+          "src": "/images/reem-mall/be4a4b85f2799d4930a946c6.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/MACARONI_BECHAMEL_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Pasta & Risotto:Saffron Risotto": {
+          "src": "/images/reem-mall/e4cf44546db917ad3fdbe792.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/SAFFRON_RISOTTO_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Pasta & Risotto:Truffle Risotto": {
+          "src": "/images/reem-mall/c7fb865543df5c4ef04219ae.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/TRUFFLE_RISOTTO_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Charcoal Grill:Saffron Sheesh  Tawook": {
+          "src": "/images/reem-mall/39686cc81a44ed28c970d863.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/shis_tawook-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Charcoal Grill:Chicken Tikka": {
+          "src": "/images/reem-mall/301a80fd301e6d0ed7193a76.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/chicken_tikka_E9DtyQz-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Charcoal Grill:Beef Kebab": {
+          "src": "/images/reem-mall/8a63f0bd07c960e2c28c401d.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Beef_Kebab_Plater-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Charcoal Grill:Chicken Kebab": {
+          "src": "/images/reem-mall/2031d31fdbccfa92b2a02a31.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Chicken_Kebab_iGMDk4y-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Charcoal Grill:Lamb Chops": {
+          "src": "/images/reem-mall/745df88075fd8b982e5f9f77.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/LAMB_CHOPS_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Charcoal Grill:Lemon Tikka": {
+          "src": "/images/reem-mall/34cdd34beb496136fe91e64c.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/LEMON_TIKKA_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Charcoal Grill:Charcoal Grilled Fish": {
+          "src": "/images/reem-mall/96fdba298424a17284caa4d7.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/CHARCOAL_GRILLED_FISH_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Charcoal Grill:Family Platter": {
+          "src": "/images/reem-mall/47f6139350e6248dc660ebce.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Kebab_Family_Plater-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Charcoal Grill:Kebab Platter": {
+          "src": "/images/reem-mall/ee8002b78b1b71a823acd378.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Kebab_Platter-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Burger:Chicken Slider": {
+          "src": "/images/reem-mall/21029ab9ab0110bc5fd5bd22.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/CHICKEN_SLIDER_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Burger:Beef Slider": {
+          "src": "/images/reem-mall/e14fd9b882452587a968047b.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/BEEF_SLIDER_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Burger:Truffle Beef Burger": {
+          "src": "/images/reem-mall/771a89761b3d6bb37ac774be.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Truffle_Beff_Burger-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Burger:Crispy Chicken Burger": {
+          "src": "/images/reem-mall/1dac3f4818b1b1bdfdb1f2cb.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Crispy_Chicken_Burger_7Fj2nQw-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Burger:Classic Burger": {
+          "src": "/images/reem-mall/fbf0b93391871aafe5274583.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Classic_Burger_KUnFfy0-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Burger:Mushroom Burger": {
+          "src": "/images/reem-mall/d62acc213625237014c57893.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Mushroom_Burger_HZ0NVKO-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Desserts:Asseeda": {
+          "src": "/images/reem-mall/064c9a72e84a1c245fcfe075.png",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Asseeda-thumbnail-840x840.png",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Desserts:Chocolate Molten Cake": {
+          "src": "/images/reem-mall/ec4d1018c764e317294c0e64.png",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Chcoklate_Molten_Cake_AED_54_OHiWZPF-thumbnail-840x840.png",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Desserts:Coconut Raspberry Cake": {
+          "src": "/images/reem-mall/c9d899e05b63d197393d1de5.png",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Coconut_Raspberry_Cake-thumbnail-840x840.png",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Desserts:Mango Sago": {
+          "src": "/images/reem-mall/14fe4fb7a4f0c34a743e3a3c.png",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Mango_Sago-thumbnail-840x840.png",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Desserts:Raspberry Croissant": {
+          "src": "/images/reem-mall/e05ccafc90178e6ec6851721.png",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Raspberry_Croissant-thumbnail-840x840.png",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Desserts:Tiramisu": {
+          "src": "/images/reem-mall/729003ce3345f256251f0a3d.png",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/tiramisu_ttd9ocb-thumbnail-840x840.png",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Desserts:Carrot Cake": {
+          "src": "/images/reem-mall/3ddc4738ef61e74a7fe62da6.png",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Carrot_Cake_FGy8CnF-thumbnail-840x840.png",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Desserts:Honey Cake": {
+          "src": "/images/reem-mall/8c9d01710a330bd6d0af2257.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/CARROT_HONEY_CAKE_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Desserts:Pecan Cake": {
+          "src": "/images/reem-mall/60004fe2ac3195aca0ad1357.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/PECAN_CAKE__oKYmQtx-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Desserts:Pecan Cheesecake": {
+          "src": "/images/reem-mall/bed2d29329cde6b87fa41aaf.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/PECAN_CHEESECAKE_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Desserts:Pistachio Milk Cake": {
+          "src": "/images/reem-mall/3d76978771d76c127371d92a.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/PISTACHIO_MILK_CAKE_D85bGxW-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Desserts:Saffron Milk Cake": {
+          "src": "/images/reem-mall/97632111301dcaa36cd438c4.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/SAFFRON_MILK_CAKE-2-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Classic Coffees:Single Espresso": {
+          "src": "/images/reem-mall/aa235b44cbd5ea21308cf9e2.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/SingalEspreso-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Classic Coffees:Double Espresso": {
+          "src": "/images/reem-mall/06bae1d6b0c40bc63d975c90.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Double_Espreso-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Classic Coffees:Single Macchiato": {
+          "src": "/images/reem-mall/b5103375f69f2736354687ae.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Single_Machiatto-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Classic Coffees:Double Macchiato": {
+          "src": "/images/reem-mall/7ff850cde2ecb0cd9fee9397.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Double_Machiatto-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Classic Coffees:Black Americano": {
+          "src": "/images/reem-mall/7ac9500d084aef6310af192c.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Hot_Amricano-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Classic Coffees:Iced Americano": {
+          "src": "/images/reem-mall/d3769bbf432efdcc2a9b13c9.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/ICE_AMRICANO-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Classic Coffees:Cappuccino": {
+          "src": "/images/reem-mall/80ab47af60147a6de9657937.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Cappichuno-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Classic Coffees:Café Latte": {
+          "src": "/images/reem-mall/8ea9244be5819a5feca0083f.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Cafe_Latte_fNIAQax-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Classic Coffees:Iced Latte": {
+          "src": "/images/reem-mall/ce6cbba4f327ef0dd7d1d7a3.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/ICED_LATTE_Pr7kes8-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Classic Coffees:Flat White": {
+          "src": "/images/reem-mall/61db252a70b896d32e768d4d.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Flat_White_bQIh981-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Classic Coffees:Piccolo": {
+          "src": "/images/reem-mall/cc7d001fa29bed4891ec2017.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/CORTADO_-thumbnail-400x400-90-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Classic Coffees:Cortado": {
+          "src": "/images/reem-mall/c77e9be1a6015322c54a2446.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/CORTADO_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Flavoured Hot Coffees:Tiramisu Latte": {
+          "src": "/images/reem-mall/f90679e88f7baeb3a6570cce.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/TIRAMISU_LATTE_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Flavoured Hot Coffees:Red Velvet Latte": {
+          "src": "/images/reem-mall/8e60ea8e3646bb3c686ff61e.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/RED_VELVET_LATTE_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Flavoured Hot Coffees:Saffron Latte": {
+          "src": "/images/reem-mall/85fda309d97b25262cfdc78e.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Safroon_Latte-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Flavoured Hot Coffees:Vanilla Latte": {
+          "src": "/images/reem-mall/d6aef4cb45c5bf9b22f9ef63.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/VANILLA_LATTE_luFVaGx-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Flavoured Hot Coffees:Karak Latte": {
+          "src": "/images/reem-mall/e9ba8463543beb26fc43f416.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Karke_Late-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Flavoured Hot Coffees:Salted Caramel Latte": {
+          "src": "/images/reem-mall/8336c045febafb3eed7433d2.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/salted_caramel_latte-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Flavoured Iced Coffees:Iced Tiramisu Latte": {
+          "src": "/images/reem-mall/d02ead0d414e44587a4d558d.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/ICED_TIRAMISU_LATTE_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Flavoured Iced Coffees:Salted Caramel Iced Shaken": {
+          "src": "/images/reem-mall/30a4cd79aebf63a4c8ab3d0b.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/ICED_SALTED_CARAMEL_LATTE_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Flavoured Iced Coffees:Iced Red Velvet": {
+          "src": "/images/reem-mall/44ab0d8ab21b3fad979074a3.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/ICED_RED_VELEVET_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Flavoured Iced Coffees:Iced Spanish Latte": {
+          "src": "/images/reem-mall/a6055f6bd2e37c60e0e2c6bc.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/ice_spanish_latte_paKWS3y-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Flavoured Iced Coffees:Iced Matcha": {
+          "src": "/images/reem-mall/82c8cd8ea8e3942db885b104.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/ICE_Green_Matcha-AMINA-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Flavoured Iced Coffees:Iced Vanilla Latte": {
+          "src": "/images/reem-mall/ece2adb75d7bbd89637d575b.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/VANILLA_LATTE_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Signatured Drinks:Matcha Latte": {
+          "src": "/images/reem-mall/8cc39cb29d3fcf5fd9bf68a9.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Macta_late-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Signatured Drinks:Spanish Cortado": {
+          "src": "/images/reem-mall/3a404c57f4f8746aa84fd23d.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/spanish_cortado_je508jO-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Signatured Drinks:Spanish Latte": {
+          "src": "/images/reem-mall/010e79d71da35c9f4d0b08b0.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Spnish_Late-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Signatured Drinks:Hot Chocolate": {
+          "src": "/images/reem-mall/422054fbe17e4590e6c0a11c.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/HOT_CHOCOLATE_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Milkshakes & Gelato:Chocolate Gelato": {
+          "src": "/images/reem-mall/7a09efd3595aee04407bf9c5.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Cho_gelato-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Milkshakes & Gelato:Strawberry Gelato": {
+          "src": "/images/reem-mall/0f08aad9122d4d0188e7ed59.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Str_Gelato-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Milkshakes & Gelato:Vanilla Milkshakes": {
+          "src": "/images/reem-mall/659db6caad54d1c80fb38c8b.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Vanila_Milkshake_hLG3yY6-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Milkshakes & Gelato:Chocolate Milkshakes": {
+          "src": "/images/reem-mall/28a587c8729778dc91dbb6bb.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Chochalte_milk_shake-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Milkshakes & Gelato:Strawberry Milkshakes": {
+          "src": "/images/reem-mall/fcdf80db01d65c683499a491.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Strwaberry_Milk_shake-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Milkshakes & Gelato:Cookies And Cream Milkshakes": {
+          "src": "/images/reem-mall/fcad060bfae6001a0cec32b4.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Cookies_and_Creame_Milkshake-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Milkshakes & Gelato:Affogato": {
+          "src": "/images/reem-mall/9a82735251f9bf94f37c2e41.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Affagato_j0Ub3SF-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Milkshakes & Gelato:Vanilla Gelato": {
+          "src": "/images/reem-mall/2886a761fc2da56b601f8977.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Vanila_Gelato-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Milkshakes & Gelato:Karak Shake": {
+          "src": "/images/reem-mall/31efe1033f3c2e27b7d4ace6.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/KARAK_SHAKE_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Fresh Juice:Orange": {
+          "src": "/images/reem-mall/544b2f8399f0bbdaba0a7e77.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/orange_Juice-thumbnail-840x840-90.jpeg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Fresh Juice:Watermelon": {
+          "src": "/images/reem-mall/87fc86e130e4dc4fab9a0a85.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/watermelon-thumbnail-840x840-90-thumbnail-840x840-90.jpeg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Fresh Juice:Mint Lemonade": {
+          "src": "/images/reem-mall/c0de1b353031a26376193491.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Mint_lemonade-thumbnail-840x840-90-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Herbal Tea's:English Breakfast Tea": {
+          "src": "/images/reem-mall/311a293be8ebe7b8501582e0.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/English_Breakfast-thumbnail-840x840-90.jpeg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Herbal Tea's:Earl Grey Tea": {
+          "src": "/images/reem-mall/464af16d953791a2e2cecaad.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Earl_Grey-thumbnail-840x840-90.jpeg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Herbal Tea's:Jasmin Tea": {
+          "src": "/images/reem-mall/1d006fe610446f264aa75e8a.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Jasmin_Tea-thumbnail-840x840-90.jpeg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Herbal Tea's:Chamommile Tea": {
+          "src": "/images/reem-mall/82bbdd23a4c011f1f31ac245.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/DSC07243-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Special Tea's:Afternoon Tea": {
+          "src": "/images/reem-mall/92d752c3712cff0a297f3798.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/AfterNoon_Tea_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Special Tea's:Ginger Tea": {
+          "src": "/images/reem-mall/8e3182d6e0e67ec3284e76cd.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Ginger_Tea_XJ89ZSX-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Special Tea's:Lemon Mint Tea": {
+          "src": "/images/reem-mall/3faa5f649ba3a5fcd5cc6d72.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Lemon_Mint_Tea-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Special Tea's:Butterfly Pea Tea": {
+          "src": "/images/reem-mall/50514400cabdaa375fd62ade.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Buteerfly_Tea-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Iced Tea's:Blue Island Iced Tea": {
+          "src": "/images/reem-mall/e8af80bb814f3bd0b12b0175.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/BLUEMOON_ICED_TEA_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Iced Tea's:Hibiscus Iced Tea": {
+          "src": "/images/reem-mall/49a1df2153e1e9707d21acd1.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/HIBISCUSS_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Mojito's:Brazilian Lemonade": {
+          "src": "/images/reem-mall/4feb11206bc48a637c642ae2.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/BRAZILLIAN_LEMONADE_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Mojito's:Passion Fruit Mojito": {
+          "src": "/images/reem-mall/2aa7c618d4f7060a55c272e6.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/PASSIONFRUIT_MOJITO_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Mojito's:Strawberry Mojito": {
+          "src": "/images/reem-mall/45fc15633690259573c38e23.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/STRAWBERRY_MOJITO__sP4mtQ8-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Mojito's:Raspberry Mojito": {
+          "src": "/images/reem-mall/521ed20abb7cc524f32f6fe7.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/RASPBERRY_MOJITO_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Mocktails:Watermelon / Strawberry Daiquiri": {
+          "src": "/images/reem-mall/a68a1d08560068fef782def1.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/STRAWBERRY_DAQIURI_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Mocktails:Piña Colada": {
+          "src": "/images/reem-mall/03e16b1ed0603c6260317714.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/PINACOLADA_-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Healthy Smoothies:Acai Smoothies": {
+          "src": "/images/reem-mall/78ba10a6c8ee00e61a831ca7.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/Acai_Smothie_VZvGd45-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Bottled Beverages:Still Water": {
+          "src": "/images/reem-mall/0009a07691df9deb54598f04.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/STILL_WATER_WcnsESA-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Bottled Beverages:Sparkling Water": {
+          "src": "/images/reem-mall/740e010ae3d7e6a8c0cecf46.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/SPARKLING_WATER_kqr2Qzu-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Bottled Beverages:Coca-cola Regular": {
+          "src": "/images/reem-mall/8ddeac0e95889f4a4c94923b.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/COLA_1-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Bottled Beverages:Coca-cola Zero/Light": {
+          "src": "/images/reem-mall/fe80091eff1d96ad5dbe6c71.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/COLA_LIGHT_1-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Bottled Beverages:Sprite": {
+          "src": "/images/reem-mall/98cc82928719d7a57c81d2e8.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/SPRITE_p8AOpZW-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        },
+        "Bottled Beverages:Organic Coconut Water": {
+          "src": "/images/reem-mall/ccbfc12bd2208f0670d38e64.jpg",
+          "sourceUrl": "https://cdn.emenu.ae/media/__sized__/products/COCONUT_WATER-thumbnail-840x840-90.jpg",
+          "sourcePage": "https://qr.emenu.ae/amina/"
+        }
+      }
+    },
+    "grandiosa": {
+      "logo": {
+        "src": "/images/reem-mall/07262afcc183fd4b4b7d7fbf.png",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2025/07/Grandiosa-Logo-Green-PNG.png",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {
+        "Pizza:Margherita": {
+          "src": "/images/reem-mall/2bf93bb7c93d1c61eac6fd7e.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/0130266FDB93CD180B28C1D112674BA1",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/712144/grandiosa-reem-island?aid=1439"
+        },
+        "Pizza:Romana": {
+          "src": "/images/reem-mall/de63512e20f968f64e0afcc1.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/645FB943CC8F99778273056E77DA7F99",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/712144/grandiosa-reem-island?aid=1439"
+        },
+        "Pizza:Quattro Stagioni": {
+          "src": "/images/reem-mall/8561021e152d2aa5f4b7d6bb.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/0EA876B7331DA39421964E4E4805604D",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/712144/grandiosa-reem-island?aid=1439"
+        },
+        "Pizza:3 Salami": {
+          "src": "/images/reem-mall/f65aa572bb5a073b15c1e2e9.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/4AF46EE354D0C3B728E2C98489B88285",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/712144/grandiosa-reem-island?aid=1439"
+        },
+        "Pizza:Tartufo": {
+          "src": "/images/reem-mall/923328b039b360325d650a15.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/E3B743012EE2F91BA9789806AEC11654",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/712144/grandiosa-reem-island?aid=1439"
+        },
+        "Pizza:Grandiosa": {
+          "src": "/images/reem-mall/53fee2cc78842b65713df7fe.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/C49D0F3E7AD291CA1B0DC872314AE467",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/712144/grandiosa-reem-island?aid=1439"
+        }
+      },
+      "hero": {
+        "src": "/images/reem-mall/ae3d124bd7ad73b28f0405cb.jpg",
+        "sourceUrl": "https://talabat.dhmedia.io/image/talabat/restaurants/WhatsApp_Image_20240321_a638466699783275538.jpeg?width=750",
+        "sourcePage": "https://www.talabat.com/uae/restaurant/712144/grandiosa-reem-island?aid=1439"
+      }
+    },
+    "spices-by-nature": {
+      "logo": {
+        "src": "/images/reem-mall/64d5c1693fc51bbd140af0b6.jpg",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2025/06/SBN-Logo-JPEG-1568x1568.jpg",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {}
+    },
+    "wed-cafe": {
+      "logo": {
+        "src": "/images/reem-mall/d091b75dcf5789de550018a3.jpg",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2025/06/wed.jpg",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {}
+    },
+    "jj-chicken": {
+      "logo": {
+        "src": "/images/reem-mall/fd6701cfdb4e3634b7cc485d.jpg",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2025/05/JJ.jpg",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {
+        "Starters:Lentil Soup": {
+          "src": "/images/reem-mall/ec8ab68e2ea12aa63d3c4aff.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/962C059774EE0538FE974AD2872BC2D5",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/763399/jj-chicken-al-reem-island?aid=6485"
+        },
+        "Sandwiches:Chicken Halloumi Sandwich": {
+          "src": "/images/reem-mall/dd97d14828fd734bf25ce541.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/3A3AD406AE19682215538B3C1C180C90",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/763399/jj-chicken-al-reem-island?aid=6485"
+        }
+      },
+      "hero": {
+        "src": "/images/reem-mall/a7de600133d226198a318584.jpg",
+        "sourceUrl": "https://talabat.dhmedia.io/image/talabat/restaurants/JJ_cover_photo1638588101278141520.jpg?width=750",
+        "sourcePage": "https://www.talabat.com/uae/restaurant/763399/jj-chicken-al-reem-island?aid=6485"
+      }
+    },
+    "aishazza": {
+      "logo": {
+        "src": "/images/reem-mall/93abcf4e4dcc9841c0e7896e.png",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2025/01/Aishazza-Logo-1568x1568.png",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {}
+    },
+    "kfc": {
+      "logo": {
+        "src": "/images/reem-mall/d6cdabb6db0aca34de229c7a.jpg",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2024/12/KFC_Wordmark_RGB_Red-1568x492.jpg",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {}
+    },
+    "sandwich-express": {
+      "logo": {
+        "src": "/images/reem-mall/104026e4fc1db9fc89a3108c.png",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2024/12/Sandwich-Express-Logo-1568x779.png",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {
+        "Starters:Hummus": {
+          "src": "/images/reem-mall/0f69afc482fb997ddffea75e.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/20260508_TALABAT_UAE__san639140815703519713.jpg",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/767827/sandwich-express-restaurant-reem-island?aid=1440"
+        }
+      },
+      "hero": {
+        "src": "/images/reem-mall/630dc00eba8e1b8a030da5f1.jpg",
+        "sourceUrl": "https://talabat.dhmedia.io/image/talabat/restaurants/cover_75639141109848896711.jpg?width=750",
+        "sourcePage": "https://www.talabat.com/uae/restaurant/767827/sandwich-express-restaurant-reem-island?aid=1440"
+      }
+    },
+    "peets-coffee": {
+      "logo": {
+        "src": "/images/reem-mall/1284e5d7afeb92a7ca7ec9bf.jpg",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2024/11/PeetsLogo_Vertical_Black.jpg",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {}
+    },
+    "chinese-palace": {
+      "logo": {
+        "src": "/images/reem-mall/05161b878498274dfd29bd17.png",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2024/09/CPR-LOGO.png",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {
+        "Combos:Smart Combo": {
+          "src": "/images/reem-mall/a78537e8d5eb188c1cb3c792.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/global-menu-service/TB_AE/vendor/758150/product/1093712625/5cee1b77-2d06-4aae-bb35-1ff3b84d8091.jpg",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/742376/chinese-palace-restaurant-reem-island?aid=1492"
+        },
+        "Combos:Single Combo": {
+          "src": "/images/reem-mall/46be45d39e3ebf43b9161181.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/global-menu-service/TB_AE/vendor/758150/product/1093712624/2d335aae-8b50-4d0d-9b94-df43befb10d2.jpg",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/742376/chinese-palace-restaurant-reem-island?aid=1492"
+        },
+        "Chicken:Orange Chicken": {
+          "src": "/images/reem-mall/f35d571c27524b02024eaed2.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/global-menu-service/TB_AE/vendor/758150/product/1093712598/bfdb8430-cd09-4887-b144-ed8fcbc512f2.jpg",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/742376/chinese-palace-restaurant-reem-island?aid=1492"
+        },
+        "Chicken:Szechuan Chili Chicken": {
+          "src": "/images/reem-mall/27e35ea12ef7c1415eb3d1af.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/global-menu-service/TB_AE/vendor/758150/product/1093712618/b507cf63-cfad-4136-bb39-429b9b5a1d43.jpg",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/742376/chinese-palace-restaurant-reem-island?aid=1492"
+        },
+        "Beef:Chili Beef": {
+          "src": "/images/reem-mall/b58737602ed324fc48d44135.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/global-menu-service/TB_AE/vendor/758150/product/1093712612/4e8ed529-7486-4b43-99de-be5178745336.jpg",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/742376/chinese-palace-restaurant-reem-island?aid=1492"
+        }
+      },
+      "hero": {
+        "src": "/images/reem-mall/5c22457574bfbf792eed1601.jpg",
+        "sourceUrl": "https://talabat.dhmedia.io/image/talabat/restaurants/Banner_1080x492_Talabat_c638440154880633317.jpg?width=750",
+        "sourcePage": "https://www.talabat.com/uae/restaurant/742376/chinese-palace-restaurant-reem-island?aid=1492"
+      }
+    },
+    "dolce-pop": {
+      "logo": {
+        "src": "/images/reem-mall/7437c69bee1833c78e3a4238.jpg",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2024/08/LOGO-_Dolce_POP-transformed-1568x1568.jpeg",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {}
+    },
+    "sushi-library": {
+      "logo": {
+        "src": "/images/reem-mall/4ae9b68f86a250640a9afd7c.jpg",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2024/08/Screenshot-2024-08-16-154528.jpg",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {
+        "Sushi boxes:16 Pieces Cooked Sushi Box": {
+          "src": "/images/reem-mall/0a25e3948328584d64541b3b.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/F1713654681641A7224A7625149DBDD6",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/745417/sushi-library-reem-island?aid=1487"
+        },
+        "Meals:Samurai Solo Meal": {
+          "src": "/images/reem-mall/ac6165a3c256c596d1c87a80.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/65FE0D1B37AF163F1D503CC7C6EAA947",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/745417/sushi-library-reem-island?aid=1487"
+        },
+        "Meals:Movie Night Combo": {
+          "src": "/images/reem-mall/8df4abb722c21afe276df079.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/45F1319DFFBFC2E17D42C22337135F30",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/745417/sushi-library-reem-island?aid=1487"
+        },
+        "Starters:Crispy Soy Chicken": {
+          "src": "/images/reem-mall/8a4c2a5806fc1e3802f3683b.png",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/9CE3FCDE0019BE319D289AD8BB5FEFB5",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/745417/sushi-library-reem-island?aid=1487"
+        }
+      },
+      "hero": {
+        "src": "/images/reem-mall/2265acdadc6cf78b371059db.jpg",
+        "sourceUrl": "https://talabat.dhmedia.io/image/talabat/restaurants/Special_Set_Meal_32_pcs638821370976175993.jpg?width=750",
+        "sourcePage": "https://www.talabat.com/uae/restaurant/745417/sushi-library-reem-island?aid=1487"
+      }
+    },
+    "bangkok-city": {
+      "logo": {
+        "src": "/images/reem-mall/85c5bd286427d2c53165e24b.png",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2024/07/Bangkok-city-final-Logo-01-1568x1109.png",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {}
+    },
+    "levanturk": {
+      "logo": {
+        "src": "/images/reem-mall/2534fc43dd238e81bf4463e8.png",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2024/06/Levanturk-.png",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {
+        "Grills:Lamb Ribs": {
+          "src": "/images/reem-mall/a76e1de8ff0e4a43263fa70b.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/global-menu-service/TB_AE/vendor/750545/product/997380838/834d2eca-2d28-4c7e-9d9e-90d5d5a16d5e_original.jpg",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/750545/levanturk-restaurant-reem-island?aid=6485"
+        },
+        "Grills:Mixed Grills": {
+          "src": "/images/reem-mall/c62df833c191cb4eca5d5bb7.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/mix_grilled_638719393785244373.jpg",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/750545/levanturk-restaurant-reem-island?aid=6485"
+        },
+        "Grills:Cop Shish": {
+          "src": "/images/reem-mall/4da71b68955ef2f035076332.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/cop_shish638719386560703026.jpg",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/750545/levanturk-restaurant-reem-island?aid=6485"
+        },
+        "Pide:Cheese Pide": {
+          "src": "/images/reem-mall/b637be81fb47877249c81e30.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/global-menu-service/TB_AE/vendor/750545/product/997380845/a19b7c4f-ecb0-4949-8390-29ad5bcaecfc_original.jpg",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/750545/levanturk-restaurant-reem-island?aid=6485"
+        },
+        "Pide:Sujuk Pide": {
+          "src": "/images/reem-mall/42ee7988315f50b36f94cf7c.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/global-menu-service/TB_AE/vendor/750545/product/997380849/8ec0c497-94a8-4023-bb49-0fa72add0e2f_original.jpg",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/750545/levanturk-restaurant-reem-island?aid=6485"
+        },
+        "Starters:Kibbeh": {
+          "src": "/images/reem-mall/bb31381bbd9054221c650986.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/kibah_fried638719391506499107.jpg",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/750545/levanturk-restaurant-reem-island?aid=6485"
+        },
+        "Soups:Lentil Soup": {
+          "src": "/images/reem-mall/35d49372625e350ec9ce15d1.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/global-menu-service/TB_AE/vendor/750545/product/997380876/a94fda05-47b6-4a45-a6c5-a7c69b4df5ee.jpg",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/750545/levanturk-restaurant-reem-island?aid=6485"
+        }
+      },
+      "hero": {
+        "src": "/images/reem-mall/9b2580dc85b354c15e9b7b92.jpg",
+        "sourceUrl": "https://talabat.dhmedia.io/image/talabat/restaurants/WhatsApp_Image_20241225_a638719293598406084.jpg?width=750",
+        "sourcePage": "https://www.talabat.com/uae/restaurant/750545/levanturk-restaurant-reem-island?aid=6485"
+      }
+    },
+    "the-lodge": {
+      "logo": {
+        "src": "/images/reem-mall/7b0b836c1db6ebb753859085.png",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2024/06/The-Lodge-Logo-1.png",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {}
+    },
+    "cold-stone": {
+      "logo": {
+        "src": "/images/reem-mall/1ab2572f3601d51cedc3e94e.jpg",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2024/06/CS_LOGO_2.jpg",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {}
+    },
+    "boost": {
+      "logo": {
+        "src": "/images/reem-mall/e8456efe15d7ee7ad5dd7e1b.png",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2024/05/Boost-Logo-No-Outline-CMYK-Tagline-Green-1568x977.png",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {
+        "Smoothies:Mango Pash": {
+          "src": "/images/reem-mall/6f1ca430e0786ced8eb98af9.png",
+          "sourceUrl": "https://aradawebcontent.blob.core.windows.net/boostjuice-ae-2024/2024/08/Passion-Mango_cup.png",
+          "sourcePage": "https://www.boostjuice.ae/en/our-drinks/"
+        },
+        "Smoothies:Mango Magic": {
+          "src": "/images/reem-mall/55b948df20e23aac2ebec789.png",
+          "sourceUrl": "https://aradawebcontent.blob.core.windows.net/boostjuice-ae-2024/2024/08/Mango-Magic_cup.png",
+          "sourcePage": "https://www.boostjuice.ae/en/our-drinks/"
+        },
+        "Crushes:Mango Tango Crush": {
+          "src": "/images/reem-mall/bf1f683ceab6e5fd005bf3ae.png",
+          "sourceUrl": "https://aradawebcontent.blob.core.windows.net/boostjuice-ae-2024/2024/08/Mango-Tango_cup.png",
+          "sourcePage": "https://www.boostjuice.ae/en/our-drinks/"
+        },
+        "Smoothies:Pink Paradise": {
+          "src": "/images/reem-mall/35cfa18ab70d7231af367523.png",
+          "sourceUrl": "https://aradawebcontent.blob.core.windows.net/boostjuice-ae-2024/2024/08/Pink-Paradise-Cup-360x360-1.png",
+          "sourcePage": "https://www.boostjuice.ae/en/our-drinks/"
+        }
+      }
+    },
+    "butcher-shop-grill": {
+      "logo": {
+        "src": "/images/reem-mall/1a9d83c0ef678cc141f178c1.png",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2024/04/TBS.png",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {}
+    },
+    "new-shanghai": {
+      "logo": {
+        "src": "/images/reem-mall/9cda2da2c47ee5f55e2641ff.png",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2024/04/NSH-Logo-Landscape-1568x487.png",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {
+        "Mains:Sweet and Sour Chicken": {
+          "src": "/images/reem-mall/3714ff26204f37e563c0f72a.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/6A12DA1D428524BDEFA156E66A07DDE7",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/728205/new-shanghai-reem-mall-reem-island?aid=1482"
+        },
+        "Noodles:Shanghai Stir Fried Noodles": {
+          "src": "/images/reem-mall/5a62b9586b55280323e11686.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/AF41A7B7F6D7B44C080A44F792296F49",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/728205/new-shanghai-reem-mall-reem-island?aid=1482"
+        }
+      },
+      "hero": {
+        "src": "/images/reem-mall/827d2e59439d145a1e038e9a.jpg",
+        "sourceUrl": "https://talabat.dhmedia.io/image/talabat/restaurants/cover637922956198899624.jpg?width=750",
+        "sourcePage": "https://www.talabat.com/uae/restaurant/728205/new-shanghai-reem-mall-reem-island?aid=1482"
+      }
+    },
+    "costa-coffee": {
+      "logo": {
+        "src": "/images/reem-mall/0305d772df51ab8caaf78c59.png",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2024/04/Eng-1568x301.png",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {}
+    },
+    "eataly": {
+      "logo": {
+        "src": "/images/reem-mall/c94857e8394f32957de02438.png",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2024/04/Eataly-Text-Logo-2024-1568x196.png",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {}
+    },
+    "tim-hortons": {
+      "logo": {
+        "src": "/images/reem-mall/afe9acb411bb38c831fdb04f.png",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2024/02/Eng.png",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {}
+    },
+    "paul": {
+      "logo": {
+        "src": "/images/reem-mall/e76ef04fd78a35755c712db6.png",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2023/10/Paul.png",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {
+        "Sandwiches:Smoked Turkey Sandwich": {
+          "src": "/images/reem-mall/721a0cfdc1786d962532871d.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/4DD10F9CAF6AF9FD51F6EC94F747218D",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/708091/paul-bakery-restaurant-al-reem-island?aid=1451"
+        },
+        "Sandwiches:Spicy Tuna and Avocado Sandwich": {
+          "src": "/images/reem-mall/c7b78bb3281da06ace54ced3.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/35F76E6A59E10E6D7032882F4E0B4000",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/708091/paul-bakery-restaurant-al-reem-island?aid=1451"
+        },
+        "Mains:Grilled Beef Tenderloin": {
+          "src": "/images/reem-mall/c0d7c19e6023acc602a6c1e3.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/B6E1199837132A9AD4FB204B4E44AB30",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/708091/paul-bakery-restaurant-al-reem-island?aid=1451"
+        },
+        "Breakfast:Triple Avocado Smash": {
+          "src": "/images/reem-mall/3c092887917a2c7da7ea04d8.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/113A3FC74124205CF23CE5F12BC75494",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/708091/paul-bakery-restaurant-al-reem-island?aid=1451"
+        },
+        "Breakfast:Chia Pudding Mango": {
+          "src": "/images/reem-mall/7cee4ae6035bd845637ecd1b.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/391CE22B6D7EC3850669CFA8F6E88CA9",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/708091/paul-bakery-restaurant-al-reem-island?aid=1451"
+        },
+        "Pasta:Pappardelle Bolognese": {
+          "src": "/images/reem-mall/2118b40d0aa573491c15d181.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/9BE9EC176445967393CDE5770C9786F8",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/708091/paul-bakery-restaurant-al-reem-island?aid=1451"
+        }
+      },
+      "hero": {
+        "src": "/images/reem-mall/efc37b450b97983430ad2027.jpg",
+        "sourceUrl": "https://talabat.dhmedia.io/image/talabat/restaurants/PAUL_Cover_Image638404741211684889.jpg?width=750",
+        "sourcePage": "https://www.talabat.com/uae/restaurant/708091/paul-bakery-restaurant-al-reem-island?aid=1451"
+      }
+    },
+    "wagamama": {
+      "logo": {
+        "src": "/images/reem-mall/d39fb8da8b1a3890b93048ac.png",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2023/10/Wagamama.png",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {
+        "Curry:Firecracker Chicken": {
+          "src": "/images/reem-mall/cf4894641d87a31e5c280a4c.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/A6F016A8451738160A14E2063701E517",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/723633/wagamama-restaurant-reem-mall-reem-island?aid=1492"
+        },
+        "Ramen:Chicken Ramen": {
+          "src": "/images/reem-mall/854529a3ca65d91ef386ada9.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/42D8B94DFFD2BAC0C9ABA2A2512F3767",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/723633/wagamama-restaurant-reem-mall-reem-island?aid=1492"
+        },
+        "Ramen:Tantanmen Beef Brisket Ramen": {
+          "src": "/images/reem-mall/444b07debab6007d1aa8dc8e.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/D8D0B901A0D95ED17E1B1978C2F901FC",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/723633/wagamama-restaurant-reem-mall-reem-island?aid=1492"
+        },
+        "Noodles:Teriyaki Sirloin Steak Soba": {
+          "src": "/images/reem-mall/fa5f606b0f4d5d04634bbb4d.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/F3B5FD59936352AD80906AD8F9B1A0FA",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/723633/wagamama-restaurant-reem-mall-reem-island?aid=1492"
+        }
+      },
+      "hero": {
+        "src": "/images/reem-mall/5547cb5b44708ab4140bd749.jpg",
+        "sourceUrl": "https://talabat.dhmedia.io/image/talabat/restaurants/banner_3639147969300672905.png?width=750",
+        "sourcePage": "https://www.talabat.com/uae/restaurant/723633/wagamama-restaurant-reem-mall-reem-island?aid=1492"
+      }
+    },
+    "bateel": {
+      "logo": {
+        "src": "/images/reem-mall/13a0a651f7c11cc789470f8e.png",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2023/09/Bateel.png",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {
+        "Bakery:Plain Croissant": {
+          "src": "/images/reem-mall/daabaf00434bdbc8762434bc.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/A82CE1FC19311DBDE04F8B80C1864125",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/714771/cafe-bateel-reem-mall-reem-island?aid=1492"
+        },
+        "Bakery:Cheese Croissant": {
+          "src": "/images/reem-mall/db616bd4600769affd876ceb.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/60E4A2A95C954A54BB25D81DBBD722F0",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/714771/cafe-bateel-reem-mall-reem-island?aid=1492"
+        },
+        "Bakery:Almond Croissant": {
+          "src": "/images/reem-mall/eacaf0446e220ff848cc018b.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/8B4132535613667350BFC00B7653DF89",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/714771/cafe-bateel-reem-mall-reem-island?aid=1492"
+        },
+        "Soups:Roasted Pumpkin": {
+          "src": "/images/reem-mall/caf47db1a58d62061a5e5346.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/416A8053E158AFD56AA150152EBAF439",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/714771/cafe-bateel-reem-mall-reem-island?aid=1492"
+        },
+        "Soups:Italian Bean Zuppa": {
+          "src": "/images/reem-mall/2d167cc3aea92df933acff77.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/01EEEBE76D304D1B54490E3D4BB80A81",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/714771/cafe-bateel-reem-mall-reem-island?aid=1492"
+        },
+        "Mains:Grilled Scottish Salmon & Quinoa": {
+          "src": "/images/reem-mall/2a657cd77813e9eaf4f25dcb.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/505777933AF8954E90A2E528A843EFF3",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/714771/cafe-bateel-reem-mall-reem-island?aid=1492"
+        },
+        "Mains:Wagyu Steak Frites": {
+          "src": "/images/reem-mall/50b8b0f2d3b8b72f0f9350f6.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/A0E13A8E254256E4EE0C4702DD8A6321",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/714771/cafe-bateel-reem-mall-reem-island?aid=1492"
+        },
+        "Sandwiches:Chicken Club": {
+          "src": "/images/reem-mall/f253f2fa747606bf04e3cbfe.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/DDE2105601A40E17E76208F0430FB359",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/714771/cafe-bateel-reem-mall-reem-island?aid=1492"
+        },
+        "Pasta:Rigatoni Alla Bolognese": {
+          "src": "/images/reem-mall/3ac29c1e9647e72775047b22.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/C3B0B5E6DD061D658E137D679CB91687",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/714771/cafe-bateel-reem-mall-reem-island?aid=1492"
+        }
+      },
+      "hero": {
+        "src": "/images/reem-mall/2629fe986ab156550686be38.jpg",
+        "sourceUrl": "https://talabat.dhmedia.io/image/talabat/restaurants/Cafe_Bateel_cover639059856533604276.jpg?width=750",
+        "sourcePage": "https://www.talabat.com/uae/restaurant/714771/cafe-bateel-reem-mall-reem-island?aid=1492"
+      }
+    },
+    "mcdonalds": {
+      "logo": {
+        "src": "/images/reem-mall/70a47f82cdd2f58fa7f266b2.png",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2023/10/McDonalds.png",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {}
+    },
+    "caribou-coffee": {
+      "logo": {
+        "src": "/images/reem-mall/1c5155f8a52b879cddb423a7.png",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2023/10/Caribou-Coffee.png",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {}
+    },
+    "subway": {
+      "logo": {
+        "src": "/images/reem-mall/b256eff0f84f9b865c2c4e76.png",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2023/10/Subway_Logotype_yel-grn_rgb_300.png",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {}
+    },
+    "papa-johns": {
+      "logo": {
+        "src": "/images/reem-mall/7d19669b58bb5e60b8a39ff0.png",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2023/10/Papa-Johns-Pizza-Logo-1995.png",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {}
+    },
+    "gelato-divino": {
+      "logo": {
+        "src": "/images/reem-mall/8257c973a8e96c49a2e1c556.png",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2023/10/gelato-divino-logo_small.png",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {}
+    },
+    "la-zona": {
+      "logo": {
+        "src": "/images/reem-mall/24b0e2496ee54003aaa29625.png",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2023/10/La-zona-logo-07.02.23.png",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {
+        "Breakfast:Italian Special": {
+          "src": "/images/reem-mall/cbd0b442fca47c123d236e93.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/mmw_638367561331233334",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/705807/la-zona-cafe-reem-mall-reem-island?aid=6484"
+        },
+        "Breakfast:Avocado Toast": {
+          "src": "/images/reem-mall/7fe1feabd8b138febebc94d0.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/mmw_638367115309788618",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/705807/la-zona-cafe-reem-mall-reem-island?aid=6484"
+        },
+        "Bakery:Plain Croissant": {
+          "src": "/images/reem-mall/abf9852edbbd54c112b13c42.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/mmw_638369975831578862",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/705807/la-zona-cafe-reem-mall-reem-island?aid=6484"
+        },
+        "Bakery:Cheese Croissant": {
+          "src": "/images/reem-mall/ebc7f71762e6b2cc23dcfb2e.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/mmw_638369969146614793",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/705807/la-zona-cafe-reem-mall-reem-island?aid=6484"
+        },
+        "Bakery:Almond Croissant": {
+          "src": "/images/reem-mall/ea394e76b94b9c9ea78cae12.jpg",
+          "sourceUrl": "https://images.deliveryhero.io/image/talabat/MenuItems/mmw_638369996171956880",
+          "sourcePage": "https://www.talabat.com/uae/restaurant/705807/la-zona-cafe-reem-mall-reem-island?aid=6484"
+        }
+      },
+      "hero": {
+        "src": "/images/reem-mall/7001d9284834d8be96f05127.jpg",
+        "sourceUrl": "https://talabat.dhmedia.io/image/talabat/restaurants/72a554ae416448c7b76808a18638882664520528510.jpeg?width=750",
+        "sourcePage": "https://www.talabat.com/uae/restaurant/705807/la-zona-cafe-reem-mall-reem-island?aid=6484"
+      }
+    },
+    "chatime": {
+      "logo": {
+        "src": "/images/reem-mall/a1c1ed29c4e21a5cfb447d77.png",
+        "sourceUrl": "https://www.reemmall.ae/wp-content/uploads/2023/10/Chatime.png",
+        "sourcePage": "https://www.reemmall.ae/dine/"
+      },
+      "items": {}
+    }
+  }
+}

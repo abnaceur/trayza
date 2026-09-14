@@ -1,0 +1,252 @@
+{
+  "candidate": "pilot-candidate-2026-09-10",
+  "generated_at": "2026-09-10T00:24:18.582780+00:00",
+  "scope": "local candidate; no public deployment or real provider acceptance",
+  "tools": {
+    "syft": "1.51.1",
+    "grype": "0.118.0",
+    "gitleaks": "8.30.1"
+  },
+  "images": {
+    "backend": {
+      "image": "hall-backend:pilot-local",
+      "image_id": "sha256:208314d3eed43dd55bce8fa235aa585d6adc590531abfbadb26b8cd43f36d83d",
+      "findings": {
+        "Medium": 3
+      },
+      "artifacts": [
+        {
+          "file": ".hall-release/pilot-candidate-2026-09-10/backend-sbom.json.gz",
+          "sha256": "f3df24ec10eb48af375d8d2653d21e92f549cd867fa5add45fd2d4a2c96a1eec"
+        },
+        {
+          "file": ".hall-release/pilot-candidate-2026-09-10/backend-grype.json.gz",
+          "sha256": "efe43b418ccde7e5ad2b465b615a305b2139e40b8e3b1a2269b0fc0bd11ddcee"
+        }
+      ],
+      "residual_findings": [
+        {
+          "package": "busybox",
+          "version": "1.37.0-r31",
+          "advisory": "CVE-2025-60876",
+          "severity": "Medium",
+          "fix_versions": []
+        },
+        {
+          "package": "busybox-binsh",
+          "version": "1.37.0-r31",
+          "advisory": "CVE-2025-60876",
+          "severity": "Medium",
+          "fix_versions": []
+        },
+        {
+          "package": "ssl_client",
+          "version": "1.37.0-r31",
+          "advisory": "CVE-2025-60876",
+          "severity": "Medium",
+          "fix_versions": []
+        }
+      ]
+    },
+    "customer": {
+      "image": "hall-customer:pilot-local",
+      "image_id": "sha256:7e35899210bcbe0df0fa5176f24448d9a08af0cfe7b98bb4788c46d869aff172",
+      "findings": {
+        "Medium": 3
+      },
+      "artifacts": [
+        {
+          "file": ".hall-release/pilot-candidate-2026-09-10/customer-sbom.json.gz",
+          "sha256": "f10f0ee3dba7263820452a70dd9a3fb402d0a0f06814ddc1a1e3ad015f8fb101"
+        },
+        {
+          "file": ".hall-release/pilot-candidate-2026-09-10/customer-grype.json.gz",
+          "sha256": "bdbf71e56ac8121247bfadf002a902e0b4952d85af252e89f9c05b52f940ece1"
+        }
+      ],
+      "residual_findings": [
+        {
+          "package": "busybox",
+          "version": "1.37.0-r31",
+          "advisory": "CVE-2025-60876",
+          "severity": "Medium",
+          "fix_versions": []
+        },
+        {
+          "package": "busybox-binsh",
+          "version": "1.37.0-r31",
+          "advisory": "CVE-2025-60876",
+          "severity": "Medium",
+          "fix_versions": []
+        },
+        {
+          "package": "ssl_client",
+          "version": "1.37.0-r31",
+          "advisory": "CVE-2025-60876",
+          "severity": "Medium",
+          "fix_versions": []
+        }
+      ]
+    },
+    "edge": {
+      "image": "hall-edge:pilot-local",
+      "image_id": "sha256:cf5c01c14be823c38dcc36963dc3f24f6d6a4fd2f33e2fc9d6c51e2de2fb8a15",
+      "findings": {
+        "Medium": 4,
+        "Unknown": 1
+      },
+      "artifacts": [
+        {
+          "file": ".hall-release/pilot-candidate-2026-09-10/edge-sbom.json.gz",
+          "sha256": "365c70361e8992b8004a23075aaf41c9f8362f36fe0b9a50c14fc25e189a5b45"
+        },
+        {
+          "file": ".hall-release/pilot-candidate-2026-09-10/edge-grype.json.gz",
+          "sha256": "ba0c8cacd2a68daf40b793a9a82dd703c54dd18ec01d47e76388ed93671a83b7"
+        }
+      ],
+      "residual_findings": [
+        {
+          "package": "busybox",
+          "version": "1.37.0-r30",
+          "advisory": "CVE-2025-60876",
+          "severity": "Medium",
+          "fix_versions": []
+        },
+        {
+          "package": "busybox-binsh",
+          "version": "1.37.0-r30",
+          "advisory": "CVE-2025-60876",
+          "severity": "Medium",
+          "fix_versions": []
+        },
+        {
+          "package": "ssl_client",
+          "version": "1.37.0-r30",
+          "advisory": "CVE-2025-60876",
+          "severity": "Medium",
+          "fix_versions": []
+        },
+        {
+          "package": "github.com/google/cel-go",
+          "version": "v0.28.1",
+          "advisory": "GHSA-gcjh-h69q-9w9g",
+          "severity": "Medium",
+          "fix_versions": [
+            "0.29.0"
+          ]
+        },
+        {
+          "package": "golang.org/x/crypto",
+          "version": "v0.56.0",
+          "advisory": "GO-2026-5932",
+          "severity": "Unknown",
+          "fix_versions": []
+        }
+      ]
+    },
+    "postgres": {
+      "image": "hall-postgres:pilot-local",
+      "image_id": "sha256:252868c0382f7a32ab60be3a12f11b42dce1f7354652933696221c9c0047a79b",
+      "findings": {
+        "Medium": 3
+      },
+      "artifacts": [
+        {
+          "file": ".hall-release/pilot-candidate-2026-09-10/postgres-sbom.json.gz",
+          "sha256": "6e89c29cc11374194c39e567bdd1a41bd902aafd57b0817be5f88da2de6966cf"
+        },
+        {
+          "file": ".hall-release/pilot-candidate-2026-09-10/postgres-grype.json.gz",
+          "sha256": "5bf2672b90181e9f879223726b2c950cd8cc21504eda9b9729c52eb5423ef182"
+        }
+      ],
+      "residual_findings": [
+        {
+          "package": "busybox",
+          "version": "1.37.0-r31",
+          "advisory": "CVE-2025-60876",
+          "severity": "Medium",
+          "fix_versions": []
+        },
+        {
+          "package": "busybox-binsh",
+          "version": "1.37.0-r31",
+          "advisory": "CVE-2025-60876",
+          "severity": "Medium",
+          "fix_versions": []
+        },
+        {
+          "package": "ssl_client",
+          "version": "1.37.0-r31",
+          "advisory": "CVE-2025-60876",
+          "severity": "Medium",
+          "fix_versions": []
+        }
+      ]
+    },
+    "cache": {
+      "image": "valkey/valkey:9.1.2-alpine",
+      "image_id": "sha256:a0dbf4c1d5708782907c10e2c72deff317518518b5288a58416981d9db95d30b",
+      "findings": {
+        "Medium": 3
+      },
+      "artifacts": [
+        {
+          "file": ".hall-release/pilot-candidate-2026-09-10/cache-sbom.json.gz",
+          "sha256": "f3dffccb11a451713589bcd1a549db84104c4680a28d1c5a9ad4fb4112e47e37"
+        },
+        {
+          "file": ".hall-release/pilot-candidate-2026-09-10/cache-grype.json.gz",
+          "sha256": "885e1d2a9541d5f9ae0eea6ac9dd3bf04b2503f08f28a9635d34569fec40b380"
+        }
+      ],
+      "residual_findings": [
+        {
+          "package": "busybox",
+          "version": "1.37.0-r31",
+          "advisory": "CVE-2025-60876",
+          "severity": "Medium",
+          "fix_versions": []
+        },
+        {
+          "package": "busybox-binsh",
+          "version": "1.37.0-r31",
+          "advisory": "CVE-2025-60876",
+          "severity": "Medium",
+          "fix_versions": []
+        },
+        {
+          "package": "ssl_client",
+          "version": "1.37.0-r31",
+          "advisory": "CVE-2025-60876",
+          "severity": "Medium",
+          "fix_versions": []
+        }
+      ]
+    }
+  },
+  "npm_audits": {
+    "root": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "backend": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    }
+  },
+  "secrets": {
+    "working": 0,
+    "history": 0
+  },
+  "implementation_commit": "88eaf1c"
+}

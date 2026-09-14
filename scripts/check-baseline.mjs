@@ -1,0 +1,4 @@
+import { access, readFile } from 'node:fs/promises';
+const required = ['README.md','docs/product-requirements.md','docs/roadmap.md','docs/research/competitive-analysis.md','docs/research/design-inspiration.md','docs/architecture/system-architecture.md','docs/domain-model.md','docs/payment-and-settlement.md','docs/security-and-privacy.md','docs/accessibility.md','docs/testing-strategy.md','docs/pilot-runbook.md','docs/deployment.md','docs/disaster-recovery.md','docs/operator-guide.md','docs/vendor-guide.md','docs/kitchen-guide.md','docs/release-checklist.md','CHANGELOG.md','.env.example'];
+for (const path of required) { await access(path); if (!(await readFile(path,'utf8')).trim()) throw new Error(`Empty required document: ${path}`); }
+console.log(`Baseline verified: ${required.length} required project records exist. This is not feature acceptance.`);

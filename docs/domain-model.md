@@ -1,0 +1,13 @@
+# Domain Model
+
+Status: implementation plan, evidence pending.
+
+Model the contract entities: Platform, Venue/Settings, Vendor/Location, User/Role/Permission/StaffAssignment, SeatingZone/Table/QRCode, Menu/Translation/Category/Item/Translation/ModifierGroup/Option/Allergen/DietaryTag/AvailabilitySchedule, Cart/Item/GuestSession, MasterOrder/VendorOrder/Item/KitchenTicket/Fulfillment, PaymentIntent/Transaction/Refund/ProviderConfiguration, FeeRule/CommissionRule/LedgerEntry/SettlementPeriod/Statement, Notification/AuditEvent/WebhookEvent/IdempotencyRecord/FeatureFlag. Money is minor-unit integer. Checkout snapshots precede payment; fulfillable orders follow confirmation.
+
+Implemented extensions as of Phase 5: Hall Operations profiles/zones/tables/QR generations/command replay/audit; Hall Menu vendor profiles/categories/items/assets. Food prices and modifier additions are integer fils. Closed dates override Dubai weekly hours. Venue policy constrains VAT entry. Guest cart/order/payment/ledger entities remain Phase 6–10 implementation work.
+
+Phase 6 adds `HallGuestSession`, `HallGuestCart` and `HallCartCommand`. Guest sessions contain hashed 256-bit credentials, fixed expiry and activity time. Cart rows own venue/table context, selected item/modifier IDs, consent/contact, an exact quote and optimistic version. A partial unique index permits one active cart per guest/table. Commands are unique per cart/key and retain a payload hash; stale commands cannot overwrite newer selections. Expired or revoked QR context cannot start or mutate a basket.
+
+Phase 7 adds immutable `HallPaymentAttempt` snapshots, a deterministic local `HallMockTransaction`, `HallMasterOrder`, `HallVendorOrder`, append-only `HallOrderAudit`, idempotent `HallOrderCommand`, `HallOutbox` and scoped `HallKitchenTicket`. Fulfillment and refund status are separate axes. Only verified capture creates an order. One unresolved attempt per cart prevents retry charging while a result is ambiguous. Order numbers use a PostgreSQL sequence and are never used as authorization credentials. Monetary snapshots survive menu edits; rejecting an unavailable paid item requests a refund without rewriting the purchase.
+
+HallLedger owns immutable journals/entries, locked settlement periods and append-only provider-statement evidence. Capture and refund workflows post in the same PostgreSQL transaction as their business effect; a deferred database constraint checks every journal balances. Journal event keys are unique per venue, vendor entries reference the same venue, and all corrections append new entries. Reporting uses Asia/Dubai posting days while retaining original event timestamps.

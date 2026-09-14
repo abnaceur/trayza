@@ -1,0 +1,62 @@
+import { useRef, useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Container, Heading, Text, Input, Label, Button, Badge } from "@medusajs/ui";
+import { Buildings } from "@medusajs/icons";
+import type { RouteConfig } from "@mercurjs/dashboard-sdk";
+import { panelWebUrl } from "../../../../panel-web-url";
+declare const __BACKEND_URL__: string;
+export const config: RouteConfig = { label: "Food halls", icon: Buildings, rank: 0 };
+type Hall = { id: string; name: string; name_ar: string; active: boolean; ordering_open: boolean };
+async function hallsRequest(body?: unknown) {
+  const response = await fetch(`${__BACKEND_URL__}/hall/operations/halls`, {
+    credentials: "include", method: body ? "POST" : "GET",
+    ...(body ? { headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {}),
+  });
+  if (!response.ok) throw new Error(response.status === 401 || response.status === 403
+    ? "A platform administrator session with verified MFA is required."
+    : "Could not confirm this request. Retry without changing the form.");
+  return response.json();
+}
+export default function FoodHalls() {
+  const cache = useQueryClient();
+  const [name, setName] = useState("");
+  const [nameAr, setNameAr] = useState("");
+  const [reason, setReason] = useState("");
+  const key = useRef<{ signature: string; key: string }>();
+  const halls = useQuery<{ halls: Hall[] }>({ queryKey: ["food-halls"], queryFn: () => hallsRequest(), retry: false });
+  const create = useMutation({ mutationFn: async () => {
+    const signature = JSON.stringify({ name, name_ar: nameAr, reason });
+    if (key.current?.signature !== signature) key.current = { signature, key: crypto.randomUUID() };
+    return hallsRequest({ name, name_ar: nameAr, reason, key: key.current.key });
+  }, onSuccess: () => {
+    setName(""); setNameAr(""); setReason(""); key.current = undefined;
+    void cache.invalidateQueries({ queryKey: ["food-halls"] });
+  } });
+  return <Container className="flex flex-col gap-6">
+    <div><Heading level="h1">Food halls / صالات الطعام</Heading>
+      <Text>Manage mall halls independently. New halls start unpublished with ordering disabled.</Text></div>
+    {halls.isPending && <p role="status">Loading halls…</p>}
+    {halls.error && <div role="alert"><p>{halls.error.message}</p><Button variant="secondary" onClick={() => void halls.refetch()}>Retry</Button></div>}
+    <div className="grid gap-4 md:grid-cols-2">
+      {halls.data?.halls.map(hall => <section key={hall.id} className="rounded-lg border p-4">
+        <Heading level="h2">{hall.name}</Heading><p lang="ar" dir="rtl">{hall.name_ar}</p>
+        <Badge>{hall.active ? "Published" : "Draft"}</Badge>{" "}<Badge>{hall.ordering_open ? "Ordering enabled" : "Ordering disabled"}</Badge>
+        <p className="mt-2 break-all text-sm">{hall.id}</p>
+        <Text>Configure venue identity, tables, vendors and payment acceptance before opening service.</Text>
+        <nav aria-label={`${hall.name} workspaces`} className="mt-3 flex flex-wrap gap-3">
+          {[["venue", "Venue & tables"], ["operations", "Operations & vendors"], ["payments", "Payments"], ["settlements", "Settlements"]].map(([path, label]) =>
+            <a className="underline" key={path} href={`${panelWebUrl(import.meta.env.VITE_HALL_WEB_URL)}/${path}?venue_id=${encodeURIComponent(hall.id)}`}>{label}</a>)}
+        </nav>
+      </section>)}
+    </div>
+    <form className="flex max-w-xl flex-col gap-3" onSubmit={event => { event.preventDefault(); create.mutate(); }}>
+      <Heading level="h2">Create a draft hall</Heading>
+      <Label htmlFor="hall-name">Hall name</Label><Input id="hall-name" value={name} onChange={event => setName(event.target.value)} required maxLength={100} />
+      <Label htmlFor="hall-name-ar">Arabic name / الاسم بالعربية</Label><Input id="hall-name-ar" dir="rtl" lang="ar" value={nameAr} onChange={event => setNameAr(event.target.value)} required maxLength={100} />
+      <Label htmlFor="hall-reason">Reason for creating this hall</Label><Input id="hall-reason" value={reason} onChange={event => setReason(event.target.value)} required minLength={3} maxLength={500} />
+      {create.error && <p role="alert">{create.error.message}</p>}
+      {create.isSuccess && <p role="status">Draft created. It is not accepting orders.</p>}
+      <Button type="submit" isLoading={create.isPending} disabled={!halls.data || create.isPending}>Create draft hall</Button>
+    </form>
+  </Container>;
+}

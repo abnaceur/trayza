@@ -1,0 +1,24 @@
+FROM node:24.21.0-alpine AS build
+WORKDIR /app/apps/backend
+COPY apps/backend/ ./
+RUN npm ci
+WORKDIR /app/apps/backend/packages/api
+# Build-only placeholders never become runtime environment variables.
+RUN DATABASE_URL=postgres://build:build@localhost/build REDIS_URL=redis://localhost:6379 JWT_SECRET=build-placeholder-jwt-secret-never-used COOKIE_SECRET=build-placeholder-cookie-secret-never-used HALL_MFA_ENCRYPTION_KEY=build-placeholder-mfa-key-never-used HALL_DISABLE_DASHBOARDS=true MEDUSA_DISABLE_TELEMETRY=true MERCUR_DISABLE_TELEMETRY=true ../../node_modules/.bin/medusa build
+
+FROM node:24.21.0-alpine AS runtime
+ENV XDG_CONFIG_HOME=/tmp/config NODE_ENV=production MEDUSA_DISABLE_TELEMETRY=true MERCUR_DISABLE_TELEMETRY=true HALL_DISABLE_DASHBOARDS=true
+WORKDIR /app
+COPY --from=build --chown=node:node /app/apps/backend/node_modules ./apps/backend/node_modules
+COPY --from=build --chown=node:node /app/apps/backend/packages/api/node_modules ./apps/backend/packages/api/node_modules
+COPY --from=build --chown=node:node /app/apps/backend/packages/api/.medusa/server ./apps/backend/packages/api/.medusa/server
+COPY --from=build --chown=node:node /app/apps/backend/packages/api/package.json ./apps/backend/packages/api/package.json
+COPY --chown=node:node infra/runtime.mjs ./infra/runtime.mjs
+COPY --chown=node:node scripts/monitor.mjs ./scripts/monitor.mjs
+# Compiler executables and package managers are build tools, never runtime services.
+RUN node -e 'const fs=require("fs");const root="/app/apps/backend/node_modules/";for(const p of ["@mercurjs/core/.medusa/server/src/modules/admin-ui","@mercurjs/core/.medusa/server/src/modules/codegen","@mercurjs/core/.medusa/server/src/modules/custom-fields","@mercurjs/core/.medusa/server/src/modules/vendor-ui",... ["auth-emailpass","fulfillment-manual","notification-local","cache-redis","event-bus-redis","locking","file"].map(p=>"@medusajs/"+p+"/dist")])fs.mkdirSync(root+p+"/migrations",{recursive:true})'
+RUN apk upgrade --no-cache && rm -rf /usr/local/lib/node_modules/npm /opt/yarn* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg /app/apps/backend/node_modules/@esbuild /app/apps/backend/node_modules/esbuild/bin /app/apps/backend/node_modules/.bin/esbuild && mkdir -p /data/assets /data/monitor && chown -R node:node /data
+USER node
+EXPOSE 9000
+ENTRYPOINT ["node", "/app/infra/runtime.mjs"]
+CMD ["api"]

@@ -1,0 +1,23 @@
+{
+  "recorded_order": "#1051",
+  "venue": "Al Wahda Mall — development demo",
+  "payment_status": "COMPLETED",
+  "restaurant_tickets": [
+    {
+      "vendor_id": "hv_wahda_papa-johns",
+      "status": "DELIVERED"
+    }
+  ],
+  "chapter_count": 19,
+  "duration_seconds": 309.121,
+  "width": 1920,
+  "height": 1080,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "audio_sample_rate": "48000",
+  "bytes": 13688104,
+  "qr_scan": "Illustrated transition into the actual table URL",
+  "payments": "Mock only; no real money",
+  "narration": "Synthetic en-US-AvaNeural",
+  "credentials_in_final_video": false
+}

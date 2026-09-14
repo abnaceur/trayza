@@ -1,0 +1,19 @@
+/* Shared responsive host styles for both commerce panels. */
+body { -webkit-text-size-adjust: 100%; }
+#root { min-height: 100dvh; }
+#root main, #root form { min-width: 0; }
+#root img { max-width: 100%; }
+#root :focus-visible { outline: 2px solid #245cc5; outline-offset: 3px; }
+#root button, #root a { touch-action: manipulation; }
+#root [data-testid="login-reset-password-link"] { color: #1d4ed8; }
+.dark #root [data-testid="login-reset-password-link"] { color: #93c5fd; }
+#root [role="dialog"] { max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); }
+@media (max-width: 767px) {
+  #root input:not([type="checkbox"]):not([type="radio"]), #root select, #root textarea { font-size: 16px; min-height: 44px; max-width: 100%; }
+  #root button:not([role="checkbox"]):not([role="switch"]), #root nav a { min-height: 44px; }
+  #root h1, #root h2 { overflow-wrap: anywhere; }
+  #root [role="dialog"] { padding-bottom: env(safe-area-inset-bottom); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #root *, #root *::before, #root *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

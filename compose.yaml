@@ -1,0 +1,38 @@
+name: unified-food-hall
+services:
+  mailpit:
+    image: axllent/mailpit:v1.27.8
+    ports: ["127.0.0.1:21025:1025", "127.0.0.1:28025:8025"]
+    environment:
+      MP_MAX_MESSAGES: 200
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: hall
+      POSTGRES_PASSWORD: hall_local_only
+      POSTGRES_DB: hall
+    ports: ["127.0.0.1:25432:5432"]
+    volumes: ["postgres-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hall -d hall"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    ports: ["127.0.0.1:26379:6379"]
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: ["redis-data:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  postgres-data:
+  redis-data:

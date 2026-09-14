@@ -1,0 +1,260 @@
+1
+00:00:00,100 --> 00:00:01,350
+Picture this.
+
+2
+00:00:01,300 --> 00:00:06,287
+Everyone at the table wants something different, but nobody wants to stand in another line.
+
+3
+00:00:06,287 --> 00:00:12,060
+Our food hall brings the experience together, from mall administration to the very last bite.
+
+4
+00:00:12,060 --> 00:00:16,235
+Let's walk through the real application, using simulated payments.
+
+5
+00:00:17,148 --> 00:00:20,421
+First, the hall administrator sets the stage.
+
+6
+00:00:20,371 --> 00:00:23,038
+Here is our configured Al Wahda demo hall.
+
+7
+00:00:23,038 --> 00:00:28,799
+Venue details, operating hours, and fulfillment choices live in one workspace.
+
+8
+00:00:28,799 --> 00:00:35,680
+The administrator reviews the settings and saves changes with a reason, keeping day-to-day operations accountable.
+
+9
+00:00:36,596 --> 00:00:39,559
+Next, let's add a table for this demonstration.
+
+10
+00:00:39,509 --> 00:00:43,968
+We give it English and Arabic labels and assign its seating zone.
+
+11
+00:00:43,968 --> 00:00:51,275
+That small step is the glue: it connects the customer, the restaurant, and the delivery team to the same destination.
+
+12
+00:00:52,204 --> 00:00:54,910
+Now we generate the table's QR code.
+
+13
+00:00:54,860 --> 00:01:00,362
+The administrator can print the card and place it on the table, or replace it when needed.
+
+14
+00:01:00,362 --> 00:01:05,233
+This is a real code from the application, linked to the table we just created.
+
+15
+00:01:06,156 --> 00:01:10,666
+On the restaurant side, the vendor signs into its own workspace.
+
+16
+00:01:10,616 --> 00:01:17,562
+Here, Papa Johns can manage its menu and availability without stepping into another restaurant's kitchen.
+
+17
+00:01:17,562 --> 00:01:21,879
+The menu is connected to what customers actually see and order.
+
+18
+00:01:22,796 --> 00:01:25,631
+Now, put yourself in the customer's seat.
+
+19
+00:01:25,581 --> 00:01:28,570
+Scan the code, open the link, and you're in.
+
+20
+00:01:28,570 --> 00:01:32,359
+This illustrated scan takes us into the actual application.
+
+21
+00:01:32,359 --> 00:01:37,720
+The table is already recognized, and there is no account to create before browsing.
+
+22
+00:01:38,644 --> 00:01:41,401
+The first screen makes the next step clear.
+
+23
+00:01:41,351 --> 00:01:45,372
+Start ordering, choose a restaurant, or explore the menu.
+
+24
+00:01:45,372 --> 00:01:53,581
+The restaurant carousel keeps the choices close at hand, so finding lunch doesn't turn into an endless scrolling expedition.
+
+25
+00:01:54,492 --> 00:01:56,360
+Let's choose Papa Johns.
+
+26
+00:01:56,310 --> 00:02:03,552
+Restaurant and category filters narrow the menu, and selecting a category takes us straight to the dishes.
+
+27
+00:02:03,552 --> 00:02:09,751
+On a phone, the floating filter control keeps those choices within reach without crowding the food.
+
+28
+00:02:10,676 --> 00:02:13,279
+A tap opens the dish details.
+
+29
+00:02:13,229 --> 00:02:18,847
+The customer reviews the price, chooses a quantity, and adds the item to the basket.
+
+30
+00:02:18,847 --> 00:02:21,141
+Clear actions, no guesswork.
+
+31
+00:02:21,141 --> 00:02:24,865
+And adding an item is only a choice, not a payment.
+
+32
+00:02:25,780 --> 00:02:32,055
+The basket brings everything into focus: the item, quantity, tax, and total.
+
+33
+00:02:32,005 --> 00:02:35,510
+Customers can choose collection or table delivery.
+
+34
+00:02:35,510 --> 00:02:38,745
+For this story, let's bring the order to the table.
+
+35
+00:02:38,745 --> 00:02:42,018
+The destination stays attached throughout the journey.
+
+36
+00:02:42,924 --> 00:02:48,568
+Before payment, the customer reviews checkout details and accepts the ordering terms.
+
+37
+00:02:48,518 --> 00:02:51,495
+Contact details are optional in this demo.
+
+38
+00:02:51,495 --> 00:02:57,010
+It is a deliberate handoff: browse freely, review carefully, and then choose to pay.
+
+39
+00:02:57,932 --> 00:03:00,290
+Here we complete a training payment.
+
+40
+00:03:00,240 --> 00:03:03,397
+No card is charged, and no money moves.
+
+41
+00:03:03,397 --> 00:03:08,023
+The application confirms the simulated payment and creates the order.
+
+42
+00:03:08,023 --> 00:03:14,441
+This demonstrates our payment workflow, not a live bank transaction or wallet certification.
+
+43
+00:03:15,364 --> 00:03:18,302
+And there it is, in the restaurant's order queue.
+
+44
+00:03:18,252 --> 00:03:23,703
+The same order reference, the selected dish, and the table destination arrive together.
+
+45
+00:03:23,703 --> 00:03:26,538
+No retyping, no game of telephone.
+
+46
+00:03:26,538 --> 00:03:28,716
+The vendor can get straight to work.
+
+47
+00:03:29,628 --> 00:03:33,313
+The restaurant accepts the order and starts preparing it.
+
+48
+00:03:33,263 --> 00:03:37,941
+Each step changes the order's status, so the experience stays connected.
+
+49
+00:03:37,941 --> 00:03:44,668
+The kitchen knows what comes next, and the customer isn't left wondering whether lunch has disappeared into thin air.
+
+50
+00:03:45,572 --> 00:03:49,618
+When the food is ready, the vendor marks it ready for handoff.
+
+51
+00:03:49,568 --> 00:03:54,645
+Because this order is for table delivery, it moves into the floor team's workflow.
+
+52
+00:03:54,645 --> 00:03:58,589
+The table reference follows the food, right where it belongs.
+
+53
+00:03:59,500 --> 00:04:04,951
+A floor operator claims the ready order and confirms delivery to the correct table.
+
+54
+00:04:04,901 --> 00:04:11,279
+In this development walkthrough, we are recording the software handoff, not a physical food delivery.
+
+55
+00:04:11,279 --> 00:04:14,256
+Pickup uses its own collection flow instead.
+
+56
+00:04:15,180 --> 00:04:18,723
+Back on the customer's phone, the order is complete.
+
+57
+00:04:18,673 --> 00:04:26,354
+The journey has come full circle: one QR code, one checkout, and a connected path from the kitchen to the table.
+
+58
+00:04:26,354 --> 00:04:29,588
+The customer can still view the order and receipt.
+
+59
+00:04:30,500 --> 00:04:34,675
+Finally, the administrator reviews the financial workspace.
+
+60
+00:04:34,625 --> 00:04:40,656
+Orders, vendor allocations, and refund tools are available for operational oversight.
+
+61
+00:04:40,656 --> 00:04:43,091
+These are simulated development records.
+
+62
+00:04:43,091 --> 00:04:49,998
+A settlement report is not a bank payout, and live merchant activation remains a separate launch requirement.
+
+63
+00:04:50,908 --> 00:05:00,328
+That's the experience: administrators organize the hall, customers order with confidence, and restaurants fulfill through their own workspace.
+
+64
+00:05:00,278 --> 00:05:03,512
+Many moving parts, one connected journey.
+
+65
+00:05:03,512 --> 00:05:08,229
+Less friction at every handoff, and more time to enjoy what's on the table.
+

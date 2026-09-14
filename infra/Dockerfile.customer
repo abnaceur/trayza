@@ -1,0 +1,21 @@
+FROM node:24.21.0-alpine AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+COPY packages/ui ./packages/ui
+COPY data ./data
+COPY apps/customer-web ./apps/customer-web
+COPY apps/backend/packages/api/src/modules/hall-ordering/types.ts ./apps/backend/packages/api/src/modules/hall-ordering/types.ts
+RUN npm ci && npm run build:customer
+
+FROM node:24.21.0-alpine AS runtime
+ENV NODE_ENV=production HOSTNAME=0.0.0.0 PORT=3100 NEXT_TELEMETRY_DISABLED=1
+WORKDIR /app
+COPY --from=build --chown=node:node /app/apps/customer-web/.next/standalone ./
+COPY --from=build --chown=node:node /app/apps/customer-web/.next/static ./apps/customer-web/.next/static
+COPY --from=build --chown=node:node /app/apps/customer-web/public ./apps/customer-web/public
+COPY --chown=node:node infra/runtime.mjs ./infra/runtime.mjs
+RUN apk upgrade --no-cache && rm -rf /usr/local/lib/node_modules/npm /opt/yarn* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
+USER node
+EXPOSE 3100
+ENTRYPOINT ["node", "/app/infra/runtime.mjs"]
+CMD ["web"]

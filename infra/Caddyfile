@@ -1,0 +1,65 @@
+{
+  # No access logs: capability URLs and table tokens must not enter logs.
+  admin off
+  servers {
+    timeouts {
+      read_header 10s
+      read_body 15s
+      write 45s
+      idle 60s
+    }
+  }
+}
+{$HALL_WEB_HOST} {
+  request_body {
+    max_size 5MB
+  }
+  encode zstd gzip
+  @panels path /dashboard /dashboard/* /seller /seller/*
+  handle @panels {
+    header {
+      Cache-Control "private, no-store"
+      X-Content-Type-Options "nosniff"
+      Referrer-Policy "no-referrer"
+      Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    }
+    root * /srv/panels
+    @admin path /dashboard /dashboard/*
+    handle @admin {
+      try_files {path} /dashboard/index.html
+      file_server
+    }
+    handle {
+      try_files {path} /seller/index.html
+      file_server
+    }
+  }
+  handle_path /backend/* {
+    # Only authenticated panel/account surfaces. Store checkout and private
+    # infrastructure endpoints are not made public by enabling the panels.
+    @panel_api path /auth/* /admin/* /vendor/* /hall/staff/* /hall/operations/* /hall/auth/*
+    handle @panel_api {
+      reverse_proxy api:9000
+    }
+    handle {
+      respond "Not found" 404
+    }
+  }
+  handle {
+    reverse_proxy web:3100
+  }
+}
+{$HALL_API_HOST} {
+  request_body {
+    max_size 256KB
+  }
+  # The backend is private. Only signed provider callbacks and minimal readiness
+  # are public; all guest/staff operations pass through the fixed web BFF.
+  @public path /hall/payments/webhooks/* /hall/status
+  handle @public {
+    reverse_proxy api:9000
+  }
+  handle {
+    respond "Not found" 404
+  }
+}

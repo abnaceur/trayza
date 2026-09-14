@@ -1,0 +1,82 @@
+{
+  "candidate": "pilot-candidate-2026-09-10",
+  "implementation_commit": "88eaf1c",
+  "environment": "local; Node 24.21.0; mock/provider-contract payments; separate production-mode HTTPS rehearsal",
+  "checks": [
+    {
+      "command": "npm run test:domain",
+      "result": "passed",
+      "tests": 15
+    },
+    {
+      "command": "npm run test:integration",
+      "result": "passed",
+      "suites": 16,
+      "tests": 45,
+      "duration_seconds": 634.884
+    },
+    {
+      "command": "npm run test:staff",
+      "result": "passed",
+      "tests": 16,
+      "duration_minutes": 5.9
+    },
+    {
+      "command": "npm run test:ui",
+      "result": "passed",
+      "tests": 12,
+      "duration_seconds": 33.4
+    },
+    {
+      "command": "npm run lint",
+      "result": "passed"
+    },
+    {
+      "command": "npm run typecheck; npm run typecheck:customer; shared domain tsc",
+      "result": "passed"
+    },
+    {
+      "command": "backend/customer/edge/postgres Docker builds",
+      "result": "passed"
+    },
+    {
+      "command": "native admin/vendor production builds",
+      "result": "passed",
+      "warnings": "Upstream bundle size and optional plugin config warning; native panels are not deployed in pilot containers"
+    },
+    {
+      "command": "production local provisioning, MFA, HTTPS and secure-cookie rehearsal",
+      "result": "passed"
+    },
+    {
+      "command": "metadata-only deployment revision then schema-compatible rollback",
+      "result": "passed"
+    },
+    {
+      "command": "encrypted backup/restore, asset extraction, tamper rejection and non-overwriting recovery export",
+      "result": "passed",
+      "masters": 30,
+      "ledger_entries": 213,
+      "assets": 7,
+      "unbalanced_journals": 0,
+      "restore_ms": 9623
+    },
+    {
+      "command": "load scenario",
+      "result": "passed",
+      "report": "pilot-load-report.json"
+    },
+    {
+      "command": "audits, source secrets and container scans",
+      "result": "high/critical gate passed; residual findings documented",
+      "report": "pilot-security-summary.json"
+    }
+  ],
+  "external_unexecuted": [
+    "remote CI/CD and public DNS/hosting",
+    "approved Tap sandbox capture/webhook/refund",
+    "live merchant/wallet activation and smoke tests",
+    "off-host backup replication and real notification/uptime accounts",
+    "physical venue/staff/Arabic/accessibility rehearsal and actual business metrics"
+  ]
+}

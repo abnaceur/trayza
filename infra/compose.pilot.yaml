@@ -1,0 +1,183 @@
+name: hall-pilot
+x-app: &app
+  restart: unless-stopped
+  init: true
+  read_only: true
+  tmpfs: ["/tmp:rw,noexec,nosuid,size=128m"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  networks: [private]
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "5" }
+services:
+  edge:
+    image: ${HALL_EDGE_IMAGE:?Set versioned edge image}
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid,size=32m"]
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    ports:
+      [
+        "${HALL_BIND_ADDRESS:-0.0.0.0}:${HALL_HTTP_PORT:-80}:80",
+        "${HALL_BIND_ADDRESS:-0.0.0.0}:${HALL_HTTPS_PORT:-443}:443",
+      ]
+    environment:
+      HALL_WEB_HOST: ${HALL_WEB_HOST:?Set web hostname}
+      HALL_API_HOST: ${HALL_API_HOST:?Set API hostname}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [private]
+    depends_on:
+      web: { condition: service_healthy }
+      api: { condition: service_healthy }
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
+  postgres:
+    image: ${HALL_POSTGRES_IMAGE:?Set versioned PostgreSQL image}
+    restart: unless-stopped
+    environment:
+      {
+        POSTGRES_USER: hall,
+        POSTGRES_DB: hall,
+        POSTGRES_PASSWORD_FILE: /run/secrets/db_password,
+      }
+    secrets: [db_password]
+    volumes: ["postgres-data:/var/lib/postgresql/data"]
+    networks: [private]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "hall", "-d", "hall"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: valkey/valkey:9.1.2-alpine
+    restart: unless-stopped
+    command:
+      [
+        "valkey-server",
+        "--appendonly",
+        "yes",
+        "--maxmemory",
+        "512mb",
+        "--maxmemory-policy",
+        "noeviction",
+      ]
+    volumes: ["cache-data:/data"]
+    networks: [private]
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  api:
+    <<: *app
+    image: ${HALL_BACKEND_IMAGE:?Set versioned backend image}
+    command: [api]
+    secrets:
+      - source: backend_env
+        target: hall_env
+    volumes: ["assets:/data/assets"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:9000/hall/status').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      start_period: 90s
+      retries: 5
+  worker:
+    <<: *app
+    image: ${HALL_BACKEND_IMAGE:?Set versioned backend image}
+    command: [worker]
+    secrets:
+      - source: backend_env
+        target: hall_env
+    volumes: ["assets:/data/assets"]
+    depends_on:
+      api: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "node", "/app/infra/runtime.mjs", "worker-health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 150s
+      retries: 3
+  web:
+    <<: *app
+    image: ${HALL_WEB_IMAGE:?Set versioned customer image}
+    secrets:
+      - source: web_env
+        target: hall_env
+    depends_on:
+      api: { condition: service_healthy }
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3100/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+  migrate:
+    <<: *app
+    # Upstream migration discovery creates empty provider directories in its ephemeral layer.
+    read_only: false
+    image: ${HALL_BACKEND_IMAGE:?Set versioned backend image}
+    restart: "no"
+    profiles: [tools]
+    command: [migrate]
+    secrets:
+      - source: backend_env
+        target: hall_env
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+  monitor:
+    <<: *app
+    image: ${HALL_BACKEND_IMAGE:?Set versioned backend image}
+    command: [monitor]
+    profiles: [monitoring]
+    secrets:
+      - source: monitor_env
+        target: hall_env
+    volumes:
+      [
+        "monitor-data:/data/monitor",
+        "${HALL_BACKUP_DIR:-../.hall-backups}:/data/backups:ro",
+      ]
+    depends_on:
+      api: { condition: service_healthy }
+      web: { condition: service_healthy }
+networks:
+  private: {}
+volumes:
+  postgres-data: {}
+  cache-data: {}
+  assets: {}
+  monitor-data: {}
+  caddy-data: {}
+  caddy-config: {}
+secrets:
+  db_password:
+    { file: "${HALL_SECRET_DIR:?Set absolute secret directory}/db-password" }
+  backend_env:
+    { file: "${HALL_SECRET_DIR:?Set absolute secret directory}/backend.env" }
+  web_env: { file: "${HALL_SECRET_DIR:?Set absolute secret directory}/web.env" }
+  monitor_env:
+    { file: "${HALL_SECRET_DIR:?Set absolute secret directory}/monitor.env" }

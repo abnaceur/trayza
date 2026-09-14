@@ -1,0 +1,20 @@
+{
+  "scenario": {
+    "guest_sessions": 100,
+    "kitchen_polling_clients": 100,
+    "checkout_attempts_per_minute": 20,
+    "catalog_items": 500
+  },
+  "duration_ms": 67316,
+  "requests": 2003,
+  "successful_checkouts": 20,
+  "request_p50_ms": 174,
+  "request_p95_ms": 2810,
+  "failures": [],
+  "database_verification": {
+    "masters": 20,
+    "vendor_orders": 60,
+    "capture_journals": 20,
+    "unbalanced_journals": 0
+  }
+}

@@ -1,0 +1,26 @@
+FROM node:24.21.0-alpine AS panels
+WORKDIR /app/apps/backend
+COPY apps/backend/ ./
+RUN npm ci
+RUN DATABASE_URL=postgres://build:build@localhost/build REDIS_URL=redis://localhost:6379 JWT_SECRET=build-placeholder-jwt-secret-never-used COOKIE_SECRET=build-placeholder-cookie-secret-never-used HALL_MFA_ENCRYPTION_KEY=build-placeholder-mfa-key-never-used HALL_DISABLE_DASHBOARDS=true NODE_ENV=development npm run codegen --prefix packages/api
+RUN npm run build --prefix apps/admin && npm run build --prefix apps/vendor
+
+FROM golang:1.27.1-alpine AS build
+WORKDIR /src
+COPY infra/caddy/ ./
+RUN go mod tidy && go mod verify
+RUN CGO_ENABLED=0 go build -trimpath -ldflags='-w -s' -o /caddy .
+
+FROM scratch AS manifests
+COPY --from=build /src/go.mod /src/go.sum /
+
+FROM alpine:3.23 AS runtime
+RUN apk upgrade --no-cache && apk add --no-cache ca-certificates tzdata && addgroup -g 1000 caddy && adduser -D -H -u 1000 -G caddy caddy && mkdir -p /data /config /etc/caddy && chown -R caddy:caddy /data /config /etc/caddy
+COPY --from=build /caddy /usr/bin/caddy
+COPY --from=panels /app/apps/backend/apps/admin/dist /srv/panels/dashboard
+COPY --from=panels /app/apps/backend/apps/vendor/dist /srv/panels/seller
+ENV XDG_CONFIG_HOME=/config XDG_DATA_HOME=/data
+USER caddy
+EXPOSE 80 443
+ENTRYPOINT ["caddy"]
+CMD ["run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]

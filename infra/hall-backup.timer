@@ -1,0 +1,11 @@
+[Unit]
+Description=Hourly food-hall backup
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+RandomizedDelaySec=60
+Unit=hall-backup.service
+
+[Install]
+WantedBy=timers.target

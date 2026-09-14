@@ -1,0 +1,107 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm run check:baseline
+      - run: docker compose config --quiet
+      - run: npm run test:domain
+  foundation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: apps/backend/package-lock.json
+      - run: npm ci --prefix apps/backend
+      - run: npm run setup:local
+      - run: npm run dev:infra
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: node apps/backend/node_modules/typescript/bin/tsc --noEmit
+      - run: npm run test:integration
+      - run: npm run build:backend
+      - run: npm run build --prefix apps/backend/apps/admin
+      - run: npm run build --prefix apps/backend/apps/vendor
+      - if: always()
+        run: docker compose down
+  design:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+      - run: npm run typecheck:customer
+      - run: npm run build:customer
+      - run: npm run test:ui
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: design-browser-report
+          path: playwright-report/
+  staff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            apps/backend/package-lock.json
+      - run: npm ci
+      - run: npm ci --prefix apps/backend
+      - run: npm run setup:local
+      - run: npm run dev:infra
+      - run: npm run db:migrate
+      - run: npm run db:seed
+      - run: npm run setup:operator
+      - run: npm run test:staff
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+      - if: always()
+        run: docker compose down
+  connected:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npm ci --prefix apps/backend
+      - run: npm run setup:local
+      - run: npm run dev:infra
+      - run: npm run db:migrate
+      - run: npm run db:seed
+      - run: npm run setup:operator
+      - run: npm run setup:reem-mall
+      - run: npm run setup:al-wahda-mall
+      - run: npm run test:connected
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+      - if: always()
+        run: docker compose down
+  customer-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f infra/Dockerfile.customer -t hall-customer:verify .
+      - run: docker build -f infra/Dockerfile.edge -t hall-edge:verify .
+      - run: docker run --rm -e HALL_WEB_HOST=order.example.com -e HALL_API_HOST=payments.example.com -v "$PWD/infra/Caddyfile:/etc/caddy/Caddyfile:ro" hall-edge:verify validate --config /etc/caddy/Caddyfile --adapter caddyfile

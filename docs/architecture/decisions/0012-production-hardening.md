@@ -1,0 +1,19 @@
+# ADR 0012 — explicit production boundaries and recovery
+
+Date: 2026-09-10. Status: implementing and verifying.
+
+The pilot runs a modular backend with separate HTTP and worker processes, a customer/staff Next application, PostgreSQL and a Redis-compatible queue/cache. Production Compose uses BSD-licensed Valkey 9.1.2; existing local development Redis data is not replaced. Compatibility must pass the container rehearsal. Native commerce Store routes are denied in production because HallOrdering owns paid food-hall transactions. The public edge exposes only the web application, signed payment callback routes and minimal readiness.
+
+Next pages render dynamically so every document receives a fresh CSP nonce. Production scripts do not use unsafe-eval or unsafe-inline. Inline styles remain allowed for semantic branding tokens, chart sizes and shared controls. Static offline assets are the only service-worker cache. Authentication never enters browser local storage.
+
+Background job success/failure timestamps persist in PostgreSQL. A separate monitor observes worker delays, failed queues, stale payments, API/web availability, memory, local disk and backup age; its SMTP alert transport is independent of the order worker. An external uptime check and off-host monitoring deployment remain required for host/network failure coverage.
+
+Backups encrypt database and asset archives using a separate AES-GCM key. Restoration authenticates both archives before creating a fresh temporary database. Financial records are reconciled after restoration. Keys, deployed configuration versions and provider-side capture/refund history must be available separately; restoring a database alone cannot recover a payment captured after the backup cutoff.
+
+Retention is disabled until explicitly approved. An audited sweep handles at most 100 aged, resolved carts per run, preserves financial snapshots except guest contact and notes, retains financial references and writes an immutable privacy record. Database guards accept only that exact redaction and enforce a minimum 30-day age plus resolved payment/refund/vendor state. Recent refunds and unresolved refund requests retain contact data. Encrypted notification bodies expire while transport history remains. Free text in legally retained staff audit/refund reasons requires separate owner review; it is not silently deleted.
+
+Current primary references (accessed 2026-09-10): [Medusa production deployment](https://docs.medusajs.com/learn/deployment/general), [Medusa configuration](https://docs.medusajs.com/learn/configurations/medusa-config), [Valkey downloads](https://valkey.io/download/), [Node release history](https://nodejs.org/en/blog/release), [Gitleaks releases](https://github.com/gitleaks/gitleaks/releases), [Grype releases](https://github.com/anchore/grype/releases), [Syft releases](https://github.com/anchore/syft/releases). Next CSP implementation follows the bundled, version-matched Next 16.3.4 guide.
+
+The load rehearsal identified pooled-connection starvation: guest cart transactions held the venue lock while requesting a second connection for catalog/fee reads. Quotes now use the transaction connection, guest carts take a shared venue lock plus a per-session/table lock, and catalog projections read native seller status on that same connection. Venue mutations and checkout keep their exclusive consistency boundary. Concurrent-cart regression and load rerun evidence must pass before this change is released.
+
+The optional upstream native dashboards still reference the React Router 6 `json` and `defer` loader helpers. A small Vite compatibility adapter preserves those response semantics on the patched React Router 7.18.2 implementation, rather than restoring a vulnerable router. These native dashboards are not exposed by the pilot production edge; the Hall operational applications provide the pilot staff UI.

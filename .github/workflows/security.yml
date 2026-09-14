@@ -1,0 +1,42 @@
+name: Security and containers
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  release-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc }
+      - run: npm ci
+      - run: npm ci --prefix apps/backend
+      - run: npm audit --audit-level=high
+      - run: npm audit --prefix apps/backend --audit-level=high
+      - run: node scripts/security-tools.mjs
+      - run: .hall-tools/gitleaks git --redact --report-format json --report-path secrets-report.json
+      - run: docker build -f infra/Dockerfile.backend -t hall-backend:ci .
+      - run: docker build -f infra/Dockerfile.customer -t hall-customer:ci .
+      - run: .hall-tools/syft hall-backend:ci -o cyclonedx-json=backend-sbom.json
+      - run: .hall-tools/syft hall-customer:ci -o cyclonedx-json=customer-sbom.json
+      - run: .hall-tools/grype sbom:backend-sbom.json --fail-on high -o json > backend-vulnerabilities.json
+      - run: .hall-tools/grype sbom:customer-sbom.json --fail-on high -o json > customer-vulnerabilities.json
+      - run: docker build -f infra/Dockerfile.edge -t hall-edge:ci .
+      - run: docker build -f infra/Dockerfile.postgres -t hall-postgres:ci .
+      - run: docker pull valkey/valkey:9.1.2-alpine
+      - run: |
+          for name in edge postgres; do
+            .hall-tools/syft hall-$name:ci -o cyclonedx-json=$name-sbom.json
+            .hall-tools/grype sbom:$name-sbom.json --fail-on high -o json > $name-vulnerabilities.json
+          done
+          .hall-tools/syft valkey/valkey:9.1.2-alpine -o cyclonedx-json=cache-sbom.json
+          .hall-tools/grype sbom:cache-sbom.json --fail-on high -o json > cache-vulnerabilities.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-security-evidence
+          path: |
+            *-sbom.json
+            *-vulnerabilities.json
+            secrets-report.json

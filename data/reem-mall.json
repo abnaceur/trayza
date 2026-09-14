@@ -1,0 +1,2671 @@
+{
+  "venueId": "hall_reem_mall",
+  "name": "Reem Mall",
+  "address": "Al Reem Island, Abu Dhabi",
+  "directorySource": "https://www.reemmall.ae/dine/",
+  "researchedAt": "2026-09-10",
+  "demo": true,
+  "restaurants": [
+    {
+      "slug": "punjab-grill",
+      "name": "Punjab Grill",
+      "cuisine": "Indian",
+      "accent": "#754520",
+      "layout": "editorial",
+      "sourceUrl": "https://punjabgrill.me/wp-content/uploads/2026/08/Punjab-Grill-Ala-Carte-Menu.pdf",
+      "sourceBranch": "Official Abu Dhabi menu fallback; Reem branch not confirmed",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Small plates",
+          "name": "Papad Platter",
+          "priceFils": 3800
+        },
+        {
+          "category": "Small plates",
+          "name": "Watermelon & Sprouts Chaat",
+          "priceFils": 5500
+        },
+        {
+          "category": "Small plates",
+          "name": "Palak Patta Chaat",
+          "priceFils": 5300
+        },
+        {
+          "category": "Small plates",
+          "name": "Aloo Channa Chaat",
+          "priceFils": 5300
+        },
+        {
+          "category": "Small plates",
+          "name": "Punjabi Samosa, Chutney Trio",
+          "priceFils": 5500
+        },
+        {
+          "category": "Small plates",
+          "name": "Cauliflower 65",
+          "priceFils": 6000
+        }
+      ]
+    },
+    {
+      "slug": "jamies-italian",
+      "name": "Jamie’s Italian",
+      "cuisine": "Italian",
+      "accent": "#175d55",
+      "layout": "trattoria",
+      "sourceUrl": "https://www.jamiesitalian.ae/en/ji-dubai-hills-mall/menu/MENU/",
+      "sourceBranch": "Dubai Hills Mall fallback",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Salads",
+          "name": "Caesar Salad",
+          "priceFils": 5900
+        },
+        {
+          "category": "Salads",
+          "name": "Super Bowl",
+          "priceFils": 6900
+        },
+        {
+          "category": "Pizza",
+          "name": "Margherita",
+          "priceFils": 6400
+        },
+        {
+          "category": "Pizza",
+          "name": "Pepperoni",
+          "priceFils": 6900
+        },
+        {
+          "category": "Pizza",
+          "name": "Quattro Formaggi",
+          "priceFils": 7400
+        },
+        {
+          "category": "Pasta",
+          "name": "Beautiful Beef Lasagne",
+          "priceFils": 7400
+        },
+        {
+          "category": "Mains",
+          "name": "Chicken Milanese",
+          "priceFils": 10900
+        },
+        {
+          "category": "Mains",
+          "name": "Super Salmon",
+          "priceFils": 9900
+        }
+      ]
+    },
+    {
+      "slug": "shawarmary",
+      "name": "Shawarmary",
+      "cuisine": "Shawarma",
+      "accent": "#a1361f",
+      "layout": "street",
+      "sourceUrl": "https://shawarmary.com/menu-2/",
+      "sourceBranch": "UAE brand menu fallback",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Sandwiches",
+          "name": "Beefary — regular",
+          "priceFils": 1500
+        },
+        {
+          "category": "Sandwiches",
+          "name": "Chickary — regular",
+          "priceFils": 1400
+        },
+        {
+          "category": "Sandwiches",
+          "name": "Chickary Saj",
+          "priceFils": 1900
+        },
+        {
+          "category": "Sandwiches",
+          "name": "Falafel Saj",
+          "priceFils": 1400
+        },
+        {
+          "category": "Sides",
+          "name": "Fries — medium",
+          "priceFils": 1200
+        },
+        {
+          "category": "Desserts",
+          "name": "Rice Pudding",
+          "priceFils": 1500
+        }
+      ]
+    },
+    {
+      "slug": "eln-deli-bakery",
+      "name": "EL & N Deli & Bakery",
+      "cuisine": "Bakery",
+      "accent": "#953458",
+      "layout": "cafe",
+      "sourceUrl": "https://deliveroo.ae/en/menu/Abu%20Dhabi/al-reem-island/the-el-n-deli-and-bakery-reem-mall",
+      "sourceBranch": "Reem Mall",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Pastries",
+          "name": "Plain Croissant",
+          "priceFils": 1200
+        },
+        {
+          "category": "Pastries",
+          "name": "Pain Au Chocolate",
+          "priceFils": 1500
+        },
+        {
+          "category": "Pastries",
+          "name": "Almond Croissant",
+          "priceFils": 2000
+        },
+        {
+          "category": "Pastries",
+          "name": "Double Chocolate Cruffin",
+          "priceFils": 2500
+        },
+        {
+          "category": "Croissants",
+          "name": "Supreme Round Pistachio",
+          "priceFils": 3000
+        },
+        {
+          "category": "Coffee",
+          "name": "Caffe Latte",
+          "priceFils": 2900
+        },
+        {
+          "category": "Coffee",
+          "name": "Americano",
+          "priceFils": 2400
+        },
+        {
+          "category": "Coffee",
+          "name": "Cappuccino",
+          "priceFils": 2900
+        }
+      ]
+    },
+    {
+      "slug": "art-of-dum",
+      "name": "Art Of Dum",
+      "cuisine": "Indian",
+      "accent": "#793d32",
+      "layout": "editorial",
+      "sourceUrl": "https://www.opentable.com/r/art-of-dum-reem-mall-abu-dhabi",
+      "sourceBranch": "Reem Mall",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Soups",
+          "name": "Dal Shorba",
+          "priceFils": 3200
+        },
+        {
+          "category": "Soups",
+          "name": "Dum Ka Ras",
+          "priceFils": 3200
+        },
+        {
+          "category": "Soups",
+          "name": "Chittor Babu Chicken Soup",
+          "priceFils": 3900
+        }
+      ]
+    },
+    {
+      "slug": "pho-ha-noi",
+      "name": "Pho Ha Noi",
+      "cuisine": "Vietnamese",
+      "accent": "#36583e",
+      "layout": "garden",
+      "sourceUrl": "https://www.talabat.com/uae/restaurant/737790/pho-ha-noi-mussafah?aid=6484",
+      "sourceBranch": "Mussafah fallback",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Noodle soup",
+          "name": "Vietnamese Beef Noodle Soup",
+          "priceFils": 4700
+        },
+        {
+          "category": "Starters",
+          "name": "Steamed Edamame",
+          "priceFils": 2000
+        },
+        {
+          "category": "Starters",
+          "name": "Crispy Coconut Shrimp",
+          "priceFils": 5500
+        },
+        {
+          "category": "Starters",
+          "name": "Chicken Spring Roll",
+          "priceFils": 4000
+        },
+        {
+          "category": "Starters",
+          "name": "Chicken Satay",
+          "priceFils": 4800
+        },
+        {
+          "category": "Noodles",
+          "name": "Pad Thai Shrimp",
+          "priceFils": 5500
+        }
+      ]
+    },
+    {
+      "slug": "ocean-basket",
+      "name": "Ocean Basket",
+      "cuisine": "Seafood",
+      "accent": "#145875",
+      "layout": "coastal",
+      "sourceUrl": "https://www.talabat.com/uae/restaurant/784829/ocean-basket-reem-island?aid=1492",
+      "sourceBranch": "Reem Island listing",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Fish",
+          "name": "Famous Fish & Chips",
+          "priceFils": 8900
+        },
+        {
+          "category": "Fish",
+          "name": "Barramundi",
+          "priceFils": 7900
+        },
+        {
+          "category": "Prawns",
+          "name": "Prawn Special — 12 pieces",
+          "priceFils": 8900
+        },
+        {
+          "category": "Calamari",
+          "name": "Calamari",
+          "priceFils": 8900
+        },
+        {
+          "category": "Pasta",
+          "name": "Salmon Alfredo Penne",
+          "priceFils": 7900
+        },
+        {
+          "category": "Pasta",
+          "name": "Seafood Arabiata",
+          "priceFils": 7900
+        }
+      ]
+    },
+    {
+      "slug": "papparoti",
+      "name": "PappaRoti",
+      "cuisine": "Bakery",
+      "accent": "#664029",
+      "layout": "cafe",
+      "sourceUrl": "https://deliveroo.ae/en/menu/dubai/deira/papparoti-deira",
+      "sourceBranch": "Deira fallback",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Buns",
+          "name": "Signature Bun",
+          "priceFils": 2100
+        },
+        {
+          "category": "Desserts",
+          "name": "Kunafa Cheese",
+          "priceFils": 2900
+        },
+        {
+          "category": "Desserts",
+          "name": "Kunafa Cream",
+          "priceFils": 2900
+        },
+        {
+          "category": "Desserts",
+          "name": "Kunafa Cheese Lotus",
+          "priceFils": 3500
+        },
+        {
+          "category": "Drinks",
+          "name": "Strawberry Matcha",
+          "priceFils": 2800
+        },
+        {
+          "category": "Drinks",
+          "name": "Milkshake",
+          "priceFils": 3250
+        }
+      ]
+    },
+    {
+      "slug": "vietnamese-pho",
+      "name": "Vietnamese Pho",
+      "cuisine": "Vietnamese",
+      "accent": "#326452",
+      "layout": "garden",
+      "sourceUrl": "https://deliveroo.ae/ar/menu/Abu%2520Dhabi/al-reem-island/vietnamese-pho-al-reem-island",
+      "sourceBranch": "Reem Mall",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Pho",
+          "name": "Rare Beef Pho",
+          "priceFils": 5000
+        },
+        {
+          "category": "Pho",
+          "name": "Crispy Chicken Pho",
+          "priceFils": 4500
+        },
+        {
+          "category": "Pho",
+          "name": "Vegetarian Noodle Soup",
+          "priceFils": 4000
+        },
+        {
+          "category": "Mains",
+          "name": "Grilled Chicken Rice",
+          "priceFils": 4800
+        },
+        {
+          "category": "Mains",
+          "name": "Sweet and Sour Prawns",
+          "priceFils": 5200
+        },
+        {
+          "category": "Mains",
+          "name": "Black Pepper Beef",
+          "priceFils": 6700
+        }
+      ]
+    },
+    {
+      "slug": "burger-bliss",
+      "name": "Burger Bliss",
+      "cuisine": "Burgers",
+      "accent": "#983922",
+      "layout": "street",
+      "sourceUrl": "https://deliveroo.ae/en/menu/abu-dhabi/al-reem-island/burger-bliss-reem-island",
+      "sourceBranch": "Reem Island listing",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Beef burgers",
+          "name": "Swiss Mushroom",
+          "priceFils": 3400
+        },
+        {
+          "category": "Beef burgers",
+          "name": "Melted King Brisket",
+          "priceFils": 3600
+        },
+        {
+          "category": "Beef burgers",
+          "name": "Smashed",
+          "priceFils": 3200
+        },
+        {
+          "category": "Beef burgers",
+          "name": "Wagyu",
+          "priceFils": 3400
+        },
+        {
+          "category": "Chicken burgers",
+          "name": "Korean Chicken",
+          "priceFils": 3000
+        },
+        {
+          "category": "Sides",
+          "name": "Skinny Fries",
+          "priceFils": 900
+        },
+        {
+          "category": "Sides",
+          "name": "Cheese Fries",
+          "priceFils": 1200
+        },
+        {
+          "category": "Sides",
+          "name": "Dynamite Shrimps",
+          "priceFils": 2400
+        }
+      ]
+    },
+    {
+      "slug": "sizzle-grill",
+      "name": "Sizzle Grill",
+      "cuisine": "Grills",
+      "accent": "#813922",
+      "layout": "street",
+      "sourceUrl": "https://deliveroo.ae/en/menu/abu-dhabi/al-reem-island/sizzle-grill-reem-island",
+      "sourceBranch": "Reem Island listing",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Skewers",
+          "name": "Chicken Shish Tawouk — 200g",
+          "priceFils": 2000
+        },
+        {
+          "category": "Skewers",
+          "name": "Meat Shish Kofta — 150g",
+          "priceFils": 2200
+        },
+        {
+          "category": "Grill",
+          "name": "Beef Ribeye Steak — 250g",
+          "priceFils": 4000
+        },
+        {
+          "category": "Grill",
+          "name": "BBQ Half Chicken",
+          "priceFils": 3500
+        },
+        {
+          "category": "Shawarma",
+          "name": "Chicken Shawarma",
+          "priceFils": 1300
+        },
+        {
+          "category": "Shawarma",
+          "name": "Arabic Chicken Shawarma",
+          "priceFils": 2400
+        },
+        {
+          "category": "Sides",
+          "name": "Falafel Plate",
+          "priceFils": 1400
+        }
+      ]
+    },
+    {
+      "slug": "amina",
+      "name": "Amina Restaurant",
+      "cuisine": "Emirati",
+      "accent": "#75442e",
+      "layout": "editorial",
+      "sourceUrl": "https://qr.emenu.ae/amina/",
+      "sourceBranch": "Reem Mall official digital menu",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Breakfast",
+          "name": "Greek Chocolate Mousse",
+          "priceFils": 5700
+        },
+        {
+          "category": "Breakfast",
+          "name": "Greek Peach Mousse",
+          "priceFils": 5700
+        },
+        {
+          "category": "Breakfast",
+          "name": "Labneh & Zaatar Flatbread",
+          "priceFils": 5600
+        },
+        {
+          "category": "Breakfast",
+          "name": "Meat Flatbread",
+          "priceFils": 5900
+        },
+        {
+          "category": "Breakfast",
+          "name": "Egg & Tomato",
+          "priceFils": 4700
+        },
+        {
+          "category": "Breakfast",
+          "name": "Baked Egg Fasolia",
+          "priceFils": 4900
+        },
+        {
+          "category": "Breakfast",
+          "name": "Granola",
+          "priceFils": 4700
+        },
+        {
+          "category": "Breakfast",
+          "name": "French Toast",
+          "priceFils": 6000
+        },
+        {
+          "category": "Breakfast",
+          "name": "Egg Benedict",
+          "priceFils": 4900
+        },
+        {
+          "category": "Breakfast",
+          "name": "Truffle Omellete",
+          "priceFils": 5900
+        },
+        {
+          "category": "Breakfast",
+          "name": "Balaleet With Egg",
+          "priceFils": 4900
+        },
+        {
+          "category": "Breakfast",
+          "name": "Turkish  Egg",
+          "priceFils": 5800
+        },
+        {
+          "category": "Breakfast",
+          "name": "Acai Bowl",
+          "priceFils": 5900
+        },
+        {
+          "category": "Breakfast",
+          "name": "Keema Hamsa",
+          "priceFils": 4900
+        },
+        {
+          "category": "PIZZA'S",
+          "name": "Homemade Truffle Pizza",
+          "priceFils": 8000
+        },
+        {
+          "category": "PIZZA'S",
+          "name": "MARGHERITA PIZZA",
+          "priceFils": 7500
+        },
+        {
+          "category": "PIZZA'S",
+          "name": "PEPPERONI PIZZA",
+          "priceFils": 8000
+        },
+        {
+          "category": "PIZZA'S",
+          "name": "Shrimp Pizza",
+          "priceFils": 8500
+        },
+        {
+          "category": "PIZZA'S",
+          "name": "Cinnamon Apple Danish Crepe",
+          "priceFils": 3900
+        },
+        {
+          "category": "Croissants",
+          "name": "Plain Croissant",
+          "priceFils": 1800
+        },
+        {
+          "category": "Croissants",
+          "name": "Chocolate Croissant",
+          "priceFils": 2500
+        },
+        {
+          "category": "Croissants",
+          "name": "Flat Almonds Croissant",
+          "priceFils": 2500
+        },
+        {
+          "category": "Croissants",
+          "name": "Zaatar Croissant",
+          "priceFils": 2500
+        },
+        {
+          "category": "Breakfast Sandwich",
+          "name": "Turkey Sandwich",
+          "priceFils": 4700
+        },
+        {
+          "category": "Breakfast Sandwich",
+          "name": "Smoked Salmon Croissant Sandwich",
+          "priceFils": 5500
+        },
+        {
+          "category": "Breakfast Sandwich",
+          "name": "Egg Croissant Sandwich",
+          "priceFils": 5100
+        },
+        {
+          "category": "Breakfast Sandwich",
+          "name": "Croissant Benedict",
+          "priceFils": 5100
+        },
+        {
+          "category": "On the Toast",
+          "name": "Avocado Toast",
+          "priceFils": 4900
+        },
+        {
+          "category": "On the Toast",
+          "name": "Beetroot Toast",
+          "priceFils": 5900
+        },
+        {
+          "category": "Soup",
+          "name": "Mushroom Soup",
+          "priceFils": 4500
+        },
+        {
+          "category": "Soup",
+          "name": "Bone Broth Soup",
+          "priceFils": 6900
+        },
+        {
+          "category": "Soup",
+          "name": "Onion Soup",
+          "priceFils": 4500
+        },
+        {
+          "category": "Soup",
+          "name": "Lentil Soup",
+          "priceFils": 4200
+        },
+        {
+          "category": "Salad",
+          "name": "MAMA AMINA SALAD",
+          "priceFils": 6300
+        },
+        {
+          "category": "Salad",
+          "name": "Peach Burrata Salad",
+          "priceFils": 7238
+        },
+        {
+          "category": "Salad",
+          "name": "Tex-Mix Corn Salad",
+          "priceFils": 5700
+        },
+        {
+          "category": "Salad",
+          "name": "Corn Salad",
+          "priceFils": 6700
+        },
+        {
+          "category": "Salad",
+          "name": "Quinoa Salad",
+          "priceFils": 6500
+        },
+        {
+          "category": "Salad",
+          "name": "Egg Plant Salad",
+          "priceFils": 6300
+        },
+        {
+          "category": "Salad",
+          "name": "Caesar Salad",
+          "priceFils": 6700
+        },
+        {
+          "category": "Appetizer",
+          "name": "Keema Fries",
+          "priceFils": 5900
+        },
+        {
+          "category": "Appetizer",
+          "name": "Kibbeh",
+          "priceFils": 5500
+        },
+        {
+          "category": "Appetizer",
+          "name": "Musakhan",
+          "priceFils": 4900
+        },
+        {
+          "category": "Appetizer",
+          "name": "Warak Enab Mama Amina",
+          "priceFils": 4667
+        },
+        {
+          "category": "Appetizer",
+          "name": "Dynamite Shrimp",
+          "priceFils": 6500
+        },
+        {
+          "category": "Appetizer",
+          "name": "Calamari",
+          "priceFils": 5800
+        },
+        {
+          "category": "Appetizer",
+          "name": "Truffle Fries",
+          "priceFils": 4300
+        },
+        {
+          "category": "Appetizer",
+          "name": "Chicken Bites",
+          "priceFils": 5200
+        },
+        {
+          "category": "Appetizer",
+          "name": "Feta Cheese Platter",
+          "priceFils": 9500
+        },
+        {
+          "category": "Appetizer",
+          "name": "Sambooza- Short Ribs and Cheese",
+          "priceFils": 5500
+        },
+        {
+          "category": "Appetizer",
+          "name": "Chicken Madrooba",
+          "priceFils": 8200
+        },
+        {
+          "category": "Dip & Hamzat",
+          "name": "Moutabal",
+          "priceFils": 3500
+        },
+        {
+          "category": "Dip & Hamzat",
+          "name": "Muhammara",
+          "priceFils": 4500
+        },
+        {
+          "category": "Dip & Hamzat",
+          "name": "Classic Hummus",
+          "priceFils": 3500
+        },
+        {
+          "category": "Dip & Hamzat",
+          "name": "Beetroot Hummus",
+          "priceFils": 3500
+        },
+        {
+          "category": "Dip & Hamzat",
+          "name": "Saffron Hummus",
+          "priceFils": 3500
+        },
+        {
+          "category": "Main Course",
+          "name": "Meat Majboos",
+          "priceFils": 9500
+        },
+        {
+          "category": "Main Course",
+          "name": "Chicken Majboos",
+          "priceFils": 8900
+        },
+        {
+          "category": "Main Course",
+          "name": "Biryani Chicken",
+          "priceFils": 8600
+        },
+        {
+          "category": "Main Course",
+          "name": "Biryani Shrimp",
+          "priceFils": 8900
+        },
+        {
+          "category": "Main Course",
+          "name": "Fish & Chips",
+          "priceFils": 8000
+        },
+        {
+          "category": "Pasta & Risotto",
+          "name": "Penne Arabiatta",
+          "priceFils": 6900
+        },
+        {
+          "category": "Pasta & Risotto",
+          "name": "Rigatoni Pasta",
+          "priceFils": 6500
+        },
+        {
+          "category": "Pasta & Risotto",
+          "name": "Macaroni Bechamel",
+          "priceFils": 5000
+        },
+        {
+          "category": "Pasta & Risotto",
+          "name": "Saffron Risotto",
+          "priceFils": 8500
+        },
+        {
+          "category": "Pasta & Risotto",
+          "name": "Truffle Risotto",
+          "priceFils": 7900
+        },
+        {
+          "category": "Charcoal Grill",
+          "name": "Saffron Sheesh  Tawook",
+          "priceFils": 8900
+        },
+        {
+          "category": "Charcoal Grill",
+          "name": "Chicken Tikka",
+          "priceFils": 8200
+        },
+        {
+          "category": "Charcoal Grill",
+          "name": "Beef Kebab",
+          "priceFils": 8900
+        },
+        {
+          "category": "Charcoal Grill",
+          "name": "Chicken Kebab",
+          "priceFils": 8200
+        },
+        {
+          "category": "Charcoal Grill",
+          "name": "Lamb Chops",
+          "priceFils": 8900
+        },
+        {
+          "category": "Charcoal Grill",
+          "name": "Lemon Tikka",
+          "priceFils": 8200
+        },
+        {
+          "category": "Charcoal Grill",
+          "name": "Charcoal Grilled Fish",
+          "priceFils": 8500
+        },
+        {
+          "category": "Charcoal Grill",
+          "name": "Family Platter",
+          "priceFils": 19500
+        },
+        {
+          "category": "Charcoal Grill",
+          "name": "Kebab Platter",
+          "priceFils": 8500
+        },
+        {
+          "category": "Burger",
+          "name": "Chicken Slider",
+          "priceFils": 6000
+        },
+        {
+          "category": "Burger",
+          "name": "Beef Slider",
+          "priceFils": 6800
+        },
+        {
+          "category": "Burger",
+          "name": "Truffle Beef Burger",
+          "priceFils": 7000
+        },
+        {
+          "category": "Burger",
+          "name": "Crispy Chicken Burger",
+          "priceFils": 6500
+        },
+        {
+          "category": "Burger",
+          "name": "Classic Burger",
+          "priceFils": 6500
+        },
+        {
+          "category": "Burger",
+          "name": "Mushroom Burger",
+          "priceFils": 7000
+        },
+        {
+          "category": "Desserts",
+          "name": "Asseeda",
+          "priceFils": 5500
+        },
+        {
+          "category": "Desserts",
+          "name": "Chocolate Molten Cake",
+          "priceFils": 5500
+        },
+        {
+          "category": "Desserts",
+          "name": "Coconut Raspberry Cake",
+          "priceFils": 5400
+        },
+        {
+          "category": "Desserts",
+          "name": "Mango Sago",
+          "priceFils": 5400
+        },
+        {
+          "category": "Desserts",
+          "name": "Raspberry Croissant",
+          "priceFils": 5500
+        },
+        {
+          "category": "Desserts",
+          "name": "Tiramisu",
+          "priceFils": 5700
+        },
+        {
+          "category": "Desserts",
+          "name": "Carrot Cake",
+          "priceFils": 5700
+        },
+        {
+          "category": "Desserts",
+          "name": "Honey Cake",
+          "priceFils": 4700
+        },
+        {
+          "category": "Desserts",
+          "name": "Pecan Cake",
+          "priceFils": 5500
+        },
+        {
+          "category": "Desserts",
+          "name": "Pecan Cheesecake",
+          "priceFils": 5500
+        },
+        {
+          "category": "Desserts",
+          "name": "Pistachio Milk Cake",
+          "priceFils": 5200
+        },
+        {
+          "category": "Desserts",
+          "name": "Saffron Milk Cake",
+          "priceFils": 5200
+        },
+        {
+          "category": "Classic Coffees",
+          "name": "Single Espresso",
+          "priceFils": 1800
+        },
+        {
+          "category": "Classic Coffees",
+          "name": "Double Espresso",
+          "priceFils": 2400
+        },
+        {
+          "category": "Classic Coffees",
+          "name": "Single Macchiato",
+          "priceFils": 1800
+        },
+        {
+          "category": "Classic Coffees",
+          "name": "Double Macchiato",
+          "priceFils": 2400
+        },
+        {
+          "category": "Classic Coffees",
+          "name": "Black Americano",
+          "priceFils": 2300
+        },
+        {
+          "category": "Classic Coffees",
+          "name": "Iced Americano",
+          "priceFils": 2300
+        },
+        {
+          "category": "Classic Coffees",
+          "name": "Cappuccino",
+          "priceFils": 2600
+        },
+        {
+          "category": "Classic Coffees",
+          "name": "Café Latte",
+          "priceFils": 2600
+        },
+        {
+          "category": "Classic Coffees",
+          "name": "Iced Latte",
+          "priceFils": 3000
+        },
+        {
+          "category": "Classic Coffees",
+          "name": "Flat White",
+          "priceFils": 2600
+        },
+        {
+          "category": "Classic Coffees",
+          "name": "Piccolo",
+          "priceFils": 2500
+        },
+        {
+          "category": "Classic Coffees",
+          "name": "Cortado",
+          "priceFils": 2500
+        },
+        {
+          "category": "Flavoured Hot Coffees",
+          "name": "Tiramisu Latte",
+          "priceFils": 3600
+        },
+        {
+          "category": "Flavoured Hot Coffees",
+          "name": "Red Velvet Latte",
+          "priceFils": 3600
+        },
+        {
+          "category": "Flavoured Hot Coffees",
+          "name": "Saffron Latte",
+          "priceFils": 3700
+        },
+        {
+          "category": "Flavoured Hot Coffees",
+          "name": "Vanilla Latte",
+          "priceFils": 3500
+        },
+        {
+          "category": "Flavoured Hot Coffees",
+          "name": "Karak Latte",
+          "priceFils": 3300
+        },
+        {
+          "category": "Flavoured Hot Coffees",
+          "name": "Salted Caramel Latte",
+          "priceFils": 3500
+        },
+        {
+          "category": "Flavoured Iced Coffees",
+          "name": "Iced Tiramisu Latte",
+          "priceFils": 3700
+        },
+        {
+          "category": "Flavoured Iced Coffees",
+          "name": "Salted Caramel Iced Shaken",
+          "priceFils": 3600
+        },
+        {
+          "category": "Flavoured Iced Coffees",
+          "name": "Iced Red Velvet",
+          "priceFils": 3700
+        },
+        {
+          "category": "Flavoured Iced Coffees",
+          "name": "Iced Spanish Latte",
+          "priceFils": 3500
+        },
+        {
+          "category": "Flavoured Iced Coffees",
+          "name": "Iced Matcha",
+          "priceFils": 3600
+        },
+        {
+          "category": "Flavoured Iced Coffees",
+          "name": "Iced Vanilla Latte",
+          "priceFils": 3600
+        },
+        {
+          "category": "Signatured Drinks",
+          "name": "Matcha Latte",
+          "priceFils": 3500
+        },
+        {
+          "category": "Signatured Drinks",
+          "name": "Spanish Cortado",
+          "priceFils": 2600
+        },
+        {
+          "category": "Signatured Drinks",
+          "name": "Spanish Latte",
+          "priceFils": 3400
+        },
+        {
+          "category": "Signatured Drinks",
+          "name": "Hot Chocolate",
+          "priceFils": 4000
+        },
+        {
+          "category": "Milkshakes & Gelato",
+          "name": "Chocolate Gelato",
+          "priceFils": 1500
+        },
+        {
+          "category": "Milkshakes & Gelato",
+          "name": "Strawberry Gelato",
+          "priceFils": 1500
+        },
+        {
+          "category": "Milkshakes & Gelato",
+          "name": "Vanilla Milkshakes",
+          "priceFils": 3000
+        },
+        {
+          "category": "Milkshakes & Gelato",
+          "name": "Chocolate Milkshakes",
+          "priceFils": 3500
+        },
+        {
+          "category": "Milkshakes & Gelato",
+          "name": "Strawberry Milkshakes",
+          "priceFils": 3500
+        },
+        {
+          "category": "Milkshakes & Gelato",
+          "name": "Cookies And Cream Milkshakes",
+          "priceFils": 3800
+        },
+        {
+          "category": "Milkshakes & Gelato",
+          "name": "Affogato",
+          "priceFils": 3300
+        },
+        {
+          "category": "Milkshakes & Gelato",
+          "name": "Vanilla Gelato",
+          "priceFils": 1500
+        },
+        {
+          "category": "Milkshakes & Gelato",
+          "name": "Karak Shake",
+          "priceFils": 3500
+        },
+        {
+          "category": "Fresh Juice",
+          "name": "Orange",
+          "priceFils": 3000
+        },
+        {
+          "category": "Fresh Juice",
+          "name": "Watermelon",
+          "priceFils": 3000
+        },
+        {
+          "category": "Fresh Juice",
+          "name": "Pineapple",
+          "priceFils": 3500
+        },
+        {
+          "category": "Fresh Juice",
+          "name": "Carrot",
+          "priceFils": 3000
+        },
+        {
+          "category": "Fresh Juice",
+          "name": "Mint Lemonade",
+          "priceFils": 3000
+        },
+        {
+          "category": "Fresh Juice",
+          "name": "Mix Juice",
+          "priceFils": 3500
+        },
+        {
+          "category": "Herbal Tea's",
+          "name": "English Breakfast Tea",
+          "priceFils": 2500
+        },
+        {
+          "category": "Herbal Tea's",
+          "name": "Earl Grey Tea",
+          "priceFils": 2500
+        },
+        {
+          "category": "Herbal Tea's",
+          "name": "Jasmin Tea",
+          "priceFils": 2500
+        },
+        {
+          "category": "Herbal Tea's",
+          "name": "Chamommile Tea",
+          "priceFils": 2500
+        },
+        {
+          "category": "Herbal Tea's",
+          "name": "Green Mint Tea",
+          "priceFils": 2500
+        },
+        {
+          "category": "Special Tea's",
+          "name": "Afternoon Tea",
+          "priceFils": 19500
+        },
+        {
+          "category": "Special Tea's",
+          "name": "Ginger Tea",
+          "priceFils": 2800
+        },
+        {
+          "category": "Special Tea's",
+          "name": "Lemon Mint Tea",
+          "priceFils": 2800
+        },
+        {
+          "category": "Special Tea's",
+          "name": "Butterfly Pea Tea",
+          "priceFils": 2800
+        },
+        {
+          "category": "Iced Tea's",
+          "name": "Blue Island Iced Tea",
+          "priceFils": 3500
+        },
+        {
+          "category": "Iced Tea's",
+          "name": "Hibiscus Iced Tea",
+          "priceFils": 3000
+        },
+        {
+          "category": "Mojito's",
+          "name": "Brazilian Lemonade",
+          "priceFils": 3500
+        },
+        {
+          "category": "Mojito's",
+          "name": "Passion Fruit Mojito",
+          "priceFils": 3500
+        },
+        {
+          "category": "Mojito's",
+          "name": "Strawberry Mojito",
+          "priceFils": 3500
+        },
+        {
+          "category": "Mojito's",
+          "name": "Raspberry Mojito",
+          "priceFils": 3500
+        },
+        {
+          "category": "Mocktails",
+          "name": "Watermelon / Strawberry Daiquiri",
+          "priceFils": 3200
+        },
+        {
+          "category": "Mocktails",
+          "name": "Piña Colada",
+          "priceFils": 3500
+        },
+        {
+          "category": "Healthy Smoothies",
+          "name": "Acai Smoothies",
+          "priceFils": 4500
+        },
+        {
+          "category": "Bottled Beverages",
+          "name": "Still Water",
+          "priceFils": 1800
+        },
+        {
+          "category": "Bottled Beverages",
+          "name": "Sparkling Water",
+          "priceFils": 1800
+        },
+        {
+          "category": "Bottled Beverages",
+          "name": "Coca-cola Regular",
+          "priceFils": 1800
+        },
+        {
+          "category": "Bottled Beverages",
+          "name": "Coca-cola Zero/Light",
+          "priceFils": 1800
+        },
+        {
+          "category": "Bottled Beverages",
+          "name": "Sprite",
+          "priceFils": 1800
+        },
+        {
+          "category": "Bottled Beverages",
+          "name": "Organic Coconut Water",
+          "priceFils": 2500
+        }
+      ]
+    },
+    {
+      "slug": "grandiosa",
+      "name": "Grandiosa",
+      "cuisine": "Pizza",
+      "accent": "#9b2f32",
+      "layout": "trattoria",
+      "sourceUrl": "https://www.talabat.com/uae/restaurant/712144/grandiosa-reem-island?aid=1439",
+      "sourceBranch": "Reem Island listing",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Pizza",
+          "name": "Margherita",
+          "priceFils": 3500
+        },
+        {
+          "category": "Pizza",
+          "name": "Romana",
+          "priceFils": 4500
+        },
+        {
+          "category": "Pizza",
+          "name": "Quattro Stagioni",
+          "priceFils": 4500
+        },
+        {
+          "category": "Pizza",
+          "name": "3 Salami",
+          "priceFils": 4500
+        },
+        {
+          "category": "Pizza",
+          "name": "Tartufo",
+          "priceFils": 4500
+        },
+        {
+          "category": "Pizza",
+          "name": "Grandiosa",
+          "priceFils": 4500
+        }
+      ]
+    },
+    {
+      "slug": "spices-by-nature",
+      "name": "Spices By Nature",
+      "cuisine": "Indian",
+      "accent": "#72601c",
+      "layout": "garden",
+      "sourceUrl": "https://spicesbynature.com/spices-menu/",
+      "sourceBranch": "Official brand menu; prices not published",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Biryani",
+          "name": "Chicken Biriyani",
+          "priceFils": null
+        },
+        {
+          "category": "Biryani",
+          "name": "Mutton Biriyani",
+          "priceFils": null
+        },
+        {
+          "category": "Biryani",
+          "name": "Vegetable Biriyani",
+          "priceFils": null
+        },
+        {
+          "category": "Curries",
+          "name": "Butter Chicken",
+          "priceFils": null
+        },
+        {
+          "category": "Curries",
+          "name": "Palak Paneer",
+          "priceFils": null
+        },
+        {
+          "category": "Curries",
+          "name": "Dal Makhani",
+          "priceFils": null
+        },
+        {
+          "category": "Drinks",
+          "name": "Mango Lassi",
+          "priceFils": null
+        },
+        {
+          "category": "Desserts",
+          "name": "Gulab Jamun",
+          "priceFils": null
+        }
+      ]
+    },
+    {
+      "slug": "wed-cafe",
+      "name": "Wed Café",
+      "cuisine": "Café",
+      "accent": "#725073",
+      "layout": "cafe",
+      "sourceUrl": "https://deliveroo.ae/en/menu/abu-dhabi/al-reem-island/wed-cafe-abn",
+      "sourceBranch": "Al Reem Island listing",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Hot coffee",
+          "name": "Espresso",
+          "priceFils": 2000
+        },
+        {
+          "category": "Hot coffee",
+          "name": "Americano",
+          "priceFils": 1800
+        },
+        {
+          "category": "Hot coffee",
+          "name": "Spanish Latte",
+          "priceFils": 2800
+        },
+        {
+          "category": "Hot coffee",
+          "name": "Arabic Coffee",
+          "priceFils": 2500
+        },
+        {
+          "category": "Hot coffee",
+          "name": "Café Latte",
+          "priceFils": 2500
+        },
+        {
+          "category": "Hot coffee",
+          "name": "Cappuccino",
+          "priceFils": 2500
+        },
+        {
+          "category": "Hot coffee",
+          "name": "Signature Wed",
+          "priceFils": 3000
+        }
+      ]
+    },
+    {
+      "slug": "jj-chicken",
+      "name": "JJ Chicken",
+      "cuisine": "Chicken",
+      "accent": "#9c3825",
+      "layout": "street",
+      "sourceUrl": "https://jjchicken.com/menu/",
+      "sourceBranch": "Official UAE brand menu; prices not published",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Starters",
+          "name": "Chicken Soup",
+          "priceFils": null
+        },
+        {
+          "category": "Starters",
+          "name": "Lentil Soup",
+          "priceFils": null
+        },
+        {
+          "category": "Salads",
+          "name": "Fattoush",
+          "priceFils": null
+        },
+        {
+          "category": "Salads",
+          "name": "Tabbouleh",
+          "priceFils": null
+        },
+        {
+          "category": "Sandwiches",
+          "name": "Chicken Halloumi Sandwich",
+          "priceFils": null
+        },
+        {
+          "category": "Sandwiches",
+          "name": "Shish Tawook Sandwich",
+          "priceFils": null
+        },
+        {
+          "category": "Mains",
+          "name": "Grilled Chicken Breast Platter",
+          "priceFils": null
+        }
+      ]
+    },
+    {
+      "slug": "aishazza",
+      "name": "Aishazza",
+      "cuisine": "Central Asian",
+      "accent": "#485875",
+      "layout": "editorial",
+      "sourceUrl": "https://aishazza.com/en/menu",
+      "sourceBranch": "JLT Dubai fallback",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Soups",
+          "name": "Mampar",
+          "priceFils": 3200
+        },
+        {
+          "category": "Soups",
+          "name": "Lentil Soup",
+          "priceFils": 2800
+        },
+        {
+          "category": "Soups",
+          "name": "Dumpling Soup",
+          "priceFils": 3800
+        },
+        {
+          "category": "Soups",
+          "name": "Pumpkin Soup",
+          "priceFils": 3200
+        },
+        {
+          "category": "Soups",
+          "name": "Lagman Soup",
+          "priceFils": 3600
+        },
+        {
+          "category": "Soups",
+          "name": "Borscht",
+          "priceFils": 3200
+        },
+        {
+          "category": "Soups",
+          "name": "Solyanka",
+          "priceFils": 2800
+        }
+      ]
+    },
+    {
+      "slug": "kfc",
+      "name": "KFC",
+      "cuisine": "Chicken",
+      "accent": "#ae2334",
+      "layout": "street",
+      "sourceUrl": "https://deliveroo.ae/en/menu/abu-dhabi/al-zahiyah/kfc-tourist-club-area",
+      "sourceBranch": "Tourist Club Area fallback",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Chicken meals",
+          "name": "Dinner Meal — medium",
+          "priceFils": 3900
+        },
+        {
+          "category": "Chicken meals",
+          "name": "Super Dinner Meal — medium",
+          "priceFils": 4400
+        },
+        {
+          "category": "Chicken meals",
+          "name": "Dinner Strips — medium",
+          "priceFils": 3900
+        },
+        {
+          "category": "Wrap meals",
+          "name": "Twister Meal — medium",
+          "priceFils": 2600
+        },
+        {
+          "category": "Wrap meals",
+          "name": "Twister Box — medium",
+          "priceFils": 3400
+        },
+        {
+          "category": "Buckets",
+          "name": "8 Pieces Loaded Bucket",
+          "priceFils": 7900
+        }
+      ]
+    },
+    {
+      "slug": "sandwich-express",
+      "name": "Sandwich Express",
+      "cuisine": "Sandwiches",
+      "accent": "#5a681c",
+      "layout": "street",
+      "sourceUrl": "https://deliveroo.ae/ar/menu/abu-dhabi/al-reem-island/sandwich-express-restaurant",
+      "sourceBranch": "Al Reem Island listing",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Shawarma",
+          "name": "Chicken Shawarma — small",
+          "priceFils": 1500
+        },
+        {
+          "category": "Shawarma",
+          "name": "Chicken Shawarma — large",
+          "priceFils": 2200
+        },
+        {
+          "category": "Shawarma",
+          "name": "Beef Shawarma — small",
+          "priceFils": 1500
+        },
+        {
+          "category": "Subs",
+          "name": "Jumbo Fajita Sandwich",
+          "priceFils": 3200
+        },
+        {
+          "category": "Subs",
+          "name": "Jumbo Francisco Sandwich",
+          "priceFils": 3000
+        },
+        {
+          "category": "Subs",
+          "name": "Jumbo Philly Cheese Steak",
+          "priceFils": 3600
+        },
+        {
+          "category": "Starters",
+          "name": "Hummus",
+          "priceFils": 2000
+        },
+        {
+          "category": "Starters",
+          "name": "Fattoush",
+          "priceFils": 2000
+        }
+      ]
+    },
+    {
+      "slug": "peets-coffee",
+      "name": "Peets Coffee",
+      "cuisine": "Coffee",
+      "accent": "#514133",
+      "layout": "cafe",
+      "sourceUrl": "https://deliveroo.ae/menu/Dubai/arabian-ranches-3/peets-coffee-arabian-ranches-3-35107",
+      "sourceBranch": "Arabian Ranches 3 fallback",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Hot coffee",
+          "name": "Americano",
+          "priceFils": 2200
+        },
+        {
+          "category": "Hot coffee",
+          "name": "Latte",
+          "priceFils": 2400
+        },
+        {
+          "category": "Hot coffee",
+          "name": "Cappuccino",
+          "priceFils": 2400
+        },
+        {
+          "category": "Hot coffee",
+          "name": "Havana Cappuccino",
+          "priceFils": 3200
+        },
+        {
+          "category": "Hot coffee",
+          "name": "Flat White",
+          "priceFils": 2400
+        },
+        {
+          "category": "Matcha",
+          "name": "Classic Matcha Latte",
+          "priceFils": 3200
+        }
+      ]
+    },
+    {
+      "slug": "chinese-palace",
+      "name": "Chinese Palace",
+      "cuisine": "Chinese",
+      "accent": "#913329",
+      "layout": "street",
+      "sourceUrl": "https://deliveroo.ae/en/menu/Abu%20Dhabi/al-reem-island/chinese-palace-reem-mall",
+      "sourceBranch": "Reem Mall",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Combos",
+          "name": "Smart Combo",
+          "priceFils": 3800
+        },
+        {
+          "category": "Combos",
+          "name": "Single Combo",
+          "priceFils": 3200
+        },
+        {
+          "category": "Chicken",
+          "name": "Orange Chicken",
+          "priceFils": 3200
+        },
+        {
+          "category": "Chicken",
+          "name": "Szechuan Chili Chicken",
+          "priceFils": 3200
+        },
+        {
+          "category": "Beef",
+          "name": "Chili Beef",
+          "priceFils": 3500
+        },
+        {
+          "category": "Seafood",
+          "name": "Butterfly Prawns — 7 pieces",
+          "priceFils": 3800
+        }
+      ]
+    },
+    {
+      "slug": "dolce-pop",
+      "name": "Dolce Pop",
+      "cuisine": "Bubble tea",
+      "accent": "#814477",
+      "layout": "cafe",
+      "sourceUrl": "https://deliveroo.ae/menu/abu-dhabi/al-reem-island/dolce-pop-sweets",
+      "sourceBranch": "Al Reem Island listing",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Milk tea",
+          "name": "Original Milk Tea",
+          "priceFils": 3000
+        },
+        {
+          "category": "Milk tea",
+          "name": "Chocolate Milk Tea",
+          "priceFils": 3000
+        },
+        {
+          "category": "Milk tea",
+          "name": "Okinawa Milk Tea",
+          "priceFils": 3000
+        },
+        {
+          "category": "Milk tea",
+          "name": "Taro Milk Tea",
+          "priceFils": 3000
+        },
+        {
+          "category": "Fruit tea",
+          "name": "Passion Fruit Green Tea",
+          "priceFils": 3000
+        },
+        {
+          "category": "Fruit tea",
+          "name": "Peach Lychee Green Tea",
+          "priceFils": 3200
+        }
+      ]
+    },
+    {
+      "slug": "sushi-library",
+      "name": "Sushi Library",
+      "cuisine": "Japanese",
+      "accent": "#304c6c",
+      "layout": "coastal",
+      "sourceUrl": "https://www.talabat.com/uae/restaurant/745417/sushi-library-reem-island?aid=1487",
+      "sourceBranch": "Reem Island listing",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Sushi boxes",
+          "name": "16 Pieces Cooked Sushi Box",
+          "priceFils": 7900
+        },
+        {
+          "category": "Sushi boxes",
+          "name": "12 Pieces Epic Box",
+          "priceFils": 7400
+        },
+        {
+          "category": "Meals",
+          "name": "Samurai Solo Meal",
+          "priceFils": 5400
+        },
+        {
+          "category": "Meals",
+          "name": "Movie Night Combo",
+          "priceFils": 6900
+        },
+        {
+          "category": "Starters",
+          "name": "Crispy Soy Chicken",
+          "priceFils": 2700
+        }
+      ]
+    },
+    {
+      "slug": "bangkok-city",
+      "name": "Bangkok City",
+      "cuisine": "Thai",
+      "accent": "#765326",
+      "layout": "garden",
+      "sourceUrl": "https://deliveroo.ae/en/menu/Abu%20Dhabi/al-reem-island/bangkok-city-reem-mall",
+      "sourceBranch": "Reem Mall",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Noodles",
+          "name": "Pad Thai Gai",
+          "priceFils": 4500
+        },
+        {
+          "category": "Noodles",
+          "name": "Pad Thai Goong",
+          "priceFils": 5200
+        },
+        {
+          "category": "Noodles",
+          "name": "Pad Thai Je",
+          "priceFils": 4500
+        },
+        {
+          "category": "Noodles",
+          "name": "Pad Thai Neua",
+          "priceFils": 5200
+        },
+        {
+          "category": "Noodles",
+          "name": "Pad Kee Mao Gai",
+          "priceFils": 4500
+        },
+        {
+          "category": "Noodles",
+          "name": "Pad Seeiw Gai",
+          "priceFils": 4500
+        },
+        {
+          "category": "Soups",
+          "name": "Tom Yum Noodles in a Bowl",
+          "priceFils": 5800
+        }
+      ]
+    },
+    {
+      "slug": "levanturk",
+      "name": "Levanturk",
+      "cuisine": "Turkish & Lebanese",
+      "accent": "#8a3530",
+      "layout": "editorial",
+      "sourceUrl": "https://www.talabat.com/uae/restaurant/750545/levanturk-restaurant-reem-island?aid=6485",
+      "sourceBranch": "Reem Island listing",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Grills",
+          "name": "Lamb Ribs",
+          "priceFils": 9400
+        },
+        {
+          "category": "Grills",
+          "name": "Mixed Grills",
+          "priceFils": 10500
+        },
+        {
+          "category": "Grills",
+          "name": "Cop Shish",
+          "priceFils": 7200
+        },
+        {
+          "category": "Pide",
+          "name": "Cheese Pide",
+          "priceFils": 3200
+        },
+        {
+          "category": "Pide",
+          "name": "Sujuk Pide",
+          "priceFils": 4400
+        },
+        {
+          "category": "Starters",
+          "name": "Kibbeh",
+          "priceFils": 3800
+        },
+        {
+          "category": "Soups",
+          "name": "Lentil Soup",
+          "priceFils": 2400
+        }
+      ]
+    },
+    {
+      "slug": "the-lodge",
+      "name": "The Lodge",
+      "cuisine": "International",
+      "accent": "#315d69",
+      "layout": "coastal",
+      "sourceUrl": "https://maf-skidubai-aut.sitefinity.cloud/docs/default-source/default-document-library/lodge-main-menu-v11-color-corrected.pdf",
+      "sourceBranch": "Snow Abu Dhabi official menu",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Breakfast",
+          "name": "Smashed Avocado on Toast",
+          "priceFils": 4900
+        },
+        {
+          "category": "Breakfast",
+          "name": "The Lodge Grilled Breakfast",
+          "priceFils": 6800
+        },
+        {
+          "category": "Hot dogs",
+          "name": "Classic Hot Dog",
+          "priceFils": 3200
+        },
+        {
+          "category": "Snacks",
+          "name": "Crispy Calamari",
+          "priceFils": 4000
+        },
+        {
+          "category": "Snacks",
+          "name": "Mozzarella Sticks",
+          "priceFils": 3200
+        },
+        {
+          "category": "Burgers",
+          "name": "Buffalo Chicken Burger",
+          "priceFils": 3600
+        },
+        {
+          "category": "Burgers",
+          "name": "Cheese Burger",
+          "priceFils": 3800
+        },
+        {
+          "category": "Burgers",
+          "name": "BBQ Brisket Burger",
+          "priceFils": 4200
+        },
+        {
+          "category": "Pizza",
+          "name": "Margherita",
+          "priceFils": 4200
+        },
+        {
+          "category": "Pizza",
+          "name": "Pepperoni",
+          "priceFils": 4800
+        }
+      ]
+    },
+    {
+      "slug": "cold-stone",
+      "name": "Cold Stone",
+      "cuisine": "Ice cream",
+      "accent": "#963045",
+      "layout": "cafe",
+      "sourceUrl": "https://coldstonearabia.com/menu/signature-creation/",
+      "sourceBranch": "Official regional menu; prices not published",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Signature creations",
+          "name": "Chocolate Devotion",
+          "priceFils": null
+        },
+        {
+          "category": "Signature creations",
+          "name": "Founders Favourite",
+          "priceFils": null
+        },
+        {
+          "category": "Signature creations",
+          "name": "Cheesecake Fantasy",
+          "priceFils": null
+        },
+        {
+          "category": "Signature creations",
+          "name": "Our Strawberry Blonde",
+          "priceFils": null
+        },
+        {
+          "category": "Signature creations",
+          "name": "Oreo Overload",
+          "priceFils": null
+        },
+        {
+          "category": "Signature creations",
+          "name": "Birthday Cake Remix",
+          "priceFils": null
+        }
+      ]
+    },
+    {
+      "slug": "boost",
+      "name": "Boost",
+      "cuisine": "Juices",
+      "accent": "#416529",
+      "layout": "garden",
+      "sourceUrl": "https://www.boostjuice.ae/en/our-drinks/",
+      "sourceBranch": "Official UAE drink menu; prices not published",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Smoothies",
+          "name": "Mango Pash",
+          "priceFils": null
+        },
+        {
+          "category": "Smoothies",
+          "name": "Mango Magic",
+          "priceFils": null
+        },
+        {
+          "category": "Crushes",
+          "name": "Mango Tango Crush",
+          "priceFils": null
+        },
+        {
+          "category": "Smoothies",
+          "name": "Pink Paradise",
+          "priceFils": null
+        }
+      ]
+    },
+    {
+      "slug": "butcher-shop-grill",
+      "name": "The Butcher Shop & Grill",
+      "cuisine": "Steakhouse",
+      "accent": "#544a32",
+      "layout": "editorial",
+      "sourceUrl": "https://deliveroo.ae/en/menu/Abu%20Dhabi/al-reem-island/the-butcher-shop-and-grill-reem-mall",
+      "sourceBranch": "Reem Mall",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Steaks",
+          "name": "South African Fillet — 200g",
+          "priceFils": 13400
+        },
+        {
+          "category": "Steaks",
+          "name": "South African Rib-Eye — 250g",
+          "priceFils": 12400
+        },
+        {
+          "category": "Steaks",
+          "name": "South African Rump — 250g",
+          "priceFils": 9900
+        },
+        {
+          "category": "Espetada",
+          "name": "Chicken Espetada",
+          "priceFils": 9400
+        },
+        {
+          "category": "Espetada",
+          "name": "Beef Espetada",
+          "priceFils": 11900
+        },
+        {
+          "category": "Mains",
+          "name": "Grilled Salmon",
+          "priceFils": 12900
+        },
+        {
+          "category": "Desserts",
+          "name": "Malva Pudding",
+          "priceFils": 3900
+        }
+      ]
+    },
+    {
+      "slug": "new-shanghai",
+      "name": "New Shanghai",
+      "cuisine": "Chinese",
+      "accent": "#94352e",
+      "layout": "editorial",
+      "sourceUrl": "https://www.talabat.com/uae/restaurant/728205/new-shanghai-reem-mall-reem-island?aid=1482",
+      "sourceBranch": "Reem Mall",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Mains",
+          "name": "Sweet and Sour Chicken",
+          "priceFils": 6900
+        },
+        {
+          "category": "Noodles",
+          "name": "Shanghai Stir Fried Noodles",
+          "priceFils": 4700
+        }
+      ]
+    },
+    {
+      "slug": "costa-coffee",
+      "name": "Costa Coffee",
+      "cuisine": "Coffee",
+      "accent": "#84253d",
+      "layout": "cafe",
+      "sourceUrl": "https://www.costacoffee.ae/docs/costadeliverymenu.pdf",
+      "sourceBranch": "Official UAE delivery menu (2024); prices not published",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Coffee",
+          "name": "Latte",
+          "priceFils": null
+        },
+        {
+          "category": "Coffee",
+          "name": "Flat White",
+          "priceFils": null
+        },
+        {
+          "category": "Coffee",
+          "name": "Cappuccino",
+          "priceFils": null
+        },
+        {
+          "category": "Coffee",
+          "name": "Americano",
+          "priceFils": null
+        },
+        {
+          "category": "Coffee",
+          "name": "Spanish Latte",
+          "priceFils": null
+        },
+        {
+          "category": "Sandwiches",
+          "name": "Chicken Tikka Wrap",
+          "priceFils": null
+        },
+        {
+          "category": "Sandwiches",
+          "name": "Tuna Melt Toastie",
+          "priceFils": null
+        }
+      ]
+    },
+    {
+      "slug": "eataly",
+      "name": "Eataly",
+      "cuisine": "Italian",
+      "accent": "#575f35",
+      "layout": "trattoria",
+      "sourceUrl": "https://www.eatalyarabia.com/ContentFiles/1173Menu.pdf?v=12853",
+      "sourceBranch": "Reem Mall official menu",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Pizza",
+          "name": "Pizza Pomodorini, Carciofi e Nduja",
+          "priceFils": 7400
+        },
+        {
+          "category": "Pasta",
+          "name": "Trofie Pesto al Tavolo",
+          "priceFils": 7400
+        },
+        {
+          "category": "Salads",
+          "name": "Chicken Caesar Salad",
+          "priceFils": 5900
+        },
+        {
+          "category": "Salads",
+          "name": "Shrimp Caesar Salad",
+          "priceFils": 6900
+        },
+        {
+          "category": "Salads",
+          "name": "Goat Cheese Salad",
+          "priceFils": 6400
+        },
+        {
+          "category": "Salads",
+          "name": "Burrata Salad",
+          "priceFils": 7900
+        },
+        {
+          "category": "Starters",
+          "name": "Bruschetta con Burrata",
+          "priceFils": 5400
+        }
+      ]
+    },
+    {
+      "slug": "tim-hortons",
+      "name": "Tim Hortons",
+      "cuisine": "Coffee",
+      "accent": "#98352f",
+      "layout": "cafe",
+      "sourceUrl": "https://deliveroo.ae/en/menu/abu-dhabi/al-rayhan-north/tim-hortons-mushrif-mall",
+      "sourceBranch": "Mushrif Mall, Abu Dhabi fallback",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Coffee",
+          "name": "Tims French Vanilla",
+          "priceFils": 2000
+        },
+        {
+          "category": "Coffee",
+          "name": "Original Blend Coffee",
+          "priceFils": 1400
+        },
+        {
+          "category": "Coffee",
+          "name": "Latte",
+          "priceFils": 1800
+        },
+        {
+          "category": "Coffee",
+          "name": "Spanish Latte",
+          "priceFils": 2400
+        },
+        {
+          "category": "Cold drinks",
+          "name": "Iced Capp",
+          "priceFils": 2200
+        },
+        {
+          "category": "Sandwiches",
+          "name": "Grilled Cheese Turkey",
+          "priceFils": 2500
+        },
+        {
+          "category": "Sandwiches",
+          "name": "Caesar Wrap",
+          "priceFils": 1600
+        },
+        {
+          "category": "Donuts",
+          "name": "Chocolate Dip",
+          "priceFils": 800
+        }
+      ]
+    },
+    {
+      "slug": "paul",
+      "name": "PAUL",
+      "cuisine": "French",
+      "accent": "#373b45",
+      "layout": "editorial",
+      "sourceUrl": "https://deliveroo.ae/en/menu/abu-dhabi/al-reem-island/paul-bakery-and-restaurant-reem-mall",
+      "sourceBranch": "Reem Mall",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Sandwiches",
+          "name": "Smoked Turkey Sandwich",
+          "priceFils": 5400
+        },
+        {
+          "category": "Sandwiches",
+          "name": "Spicy Tuna and Avocado Sandwich",
+          "priceFils": 5900
+        },
+        {
+          "category": "Mains",
+          "name": "Grilled Beef Tenderloin",
+          "priceFils": 12400
+        },
+        {
+          "category": "Breakfast",
+          "name": "Triple Avocado Smash",
+          "priceFils": 6200
+        },
+        {
+          "category": "Breakfast",
+          "name": "Chia Pudding Mango",
+          "priceFils": 4400
+        },
+        {
+          "category": "Pasta",
+          "name": "Pappardelle Bolognese",
+          "priceFils": 6900
+        }
+      ]
+    },
+    {
+      "slug": "wagamama",
+      "name": "Wagamama",
+      "cuisine": "Japanese",
+      "accent": "#963329",
+      "layout": "street",
+      "sourceUrl": "https://deliveroo.ae/en/menu/abu-dhabi/al-reem-island/wagamama-al-reem-mall",
+      "sourceBranch": "Reem Mall",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Curry",
+          "name": "Chicken Katsu Curry",
+          "priceFils": 8400
+        },
+        {
+          "category": "Curry",
+          "name": "Firecracker Chicken",
+          "priceFils": 7400
+        },
+        {
+          "category": "Ramen",
+          "name": "Chicken Ramen",
+          "priceFils": 7300
+        },
+        {
+          "category": "Ramen",
+          "name": "Tantanmen Beef Brisket Ramen",
+          "priceFils": 8200
+        },
+        {
+          "category": "Donburi",
+          "name": "Teriyaki Chicken Donburi",
+          "priceFils": 7500
+        },
+        {
+          "category": "Noodles",
+          "name": "Teriyaki Sirloin Steak Soba",
+          "priceFils": 8400
+        }
+      ]
+    },
+    {
+      "slug": "bateel",
+      "name": "Bateel",
+      "cuisine": "Mediterranean",
+      "accent": "#4e5c30",
+      "layout": "garden",
+      "sourceUrl": "https://deliveroo.ae/en/menu/abu-dhabi/al-reem-island/cafe-bateel-reem-mall",
+      "sourceBranch": "Reem Mall",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Bakery",
+          "name": "Plain Croissant",
+          "priceFils": 2000
+        },
+        {
+          "category": "Bakery",
+          "name": "Cheese Croissant",
+          "priceFils": 2200
+        },
+        {
+          "category": "Bakery",
+          "name": "Almond Croissant",
+          "priceFils": 2400
+        },
+        {
+          "category": "Soups",
+          "name": "Roasted Pumpkin",
+          "priceFils": 5900
+        },
+        {
+          "category": "Soups",
+          "name": "Italian Bean Zuppa",
+          "priceFils": 5700
+        },
+        {
+          "category": "Mains",
+          "name": "Grilled Scottish Salmon & Quinoa",
+          "priceFils": 14200
+        },
+        {
+          "category": "Mains",
+          "name": "Wagyu Steak Frites",
+          "priceFils": 16400
+        },
+        {
+          "category": "Sandwiches",
+          "name": "Chicken Club",
+          "priceFils": 8400
+        },
+        {
+          "category": "Pasta",
+          "name": "Rigatoni Alla Bolognese",
+          "priceFils": 9400
+        }
+      ]
+    },
+    {
+      "slug": "mcdonalds",
+      "name": "McDonald’s",
+      "cuisine": "Burgers",
+      "accent": "#96501c",
+      "layout": "street",
+      "sourceUrl": "https://www.mcdonalds.com/ae/en-ae/full-menu.html",
+      "sourceBranch": "Official UAE menu; prices not published",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Burgers",
+          "name": "Big Mac",
+          "priceFils": null
+        },
+        {
+          "category": "Burgers",
+          "name": "Big Tasty",
+          "priceFils": null
+        },
+        {
+          "category": "Burgers",
+          "name": "Quarter Pounder with Cheese",
+          "priceFils": null
+        },
+        {
+          "category": "Burgers",
+          "name": "Double Cheeseburger",
+          "priceFils": null
+        },
+        {
+          "category": "Breakfast",
+          "name": "Egg McMuffin",
+          "priceFils": null
+        },
+        {
+          "category": "Breakfast",
+          "name": "Hash Browns",
+          "priceFils": null
+        }
+      ]
+    },
+    {
+      "slug": "caribou-coffee",
+      "name": "Caribou Coffee",
+      "cuisine": "Coffee",
+      "accent": "#296377",
+      "layout": "cafe",
+      "sourceUrl": "https://deliveroo.ae/en/menu/dubai/dubai-business-bay/caribou-coffee-bay-avenue",
+      "sourceBranch": "Bay Avenue Dubai fallback",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Coffee",
+          "name": "Americano",
+          "priceFils": 1800
+        },
+        {
+          "category": "Coffee",
+          "name": "Latte",
+          "priceFils": 2100
+        },
+        {
+          "category": "Coffee",
+          "name": "Cappuccino",
+          "priceFils": 2100
+        },
+        {
+          "category": "Coffee",
+          "name": "Mocha",
+          "priceFils": 2300
+        },
+        {
+          "category": "Coffee",
+          "name": "Spanish Latte",
+          "priceFils": 2500
+        },
+        {
+          "category": "Signature",
+          "name": "Turtle Mocha",
+          "priceFils": 2500
+        },
+        {
+          "category": "Bakery",
+          "name": "Almond Croissant",
+          "priceFils": 1700
+        },
+        {
+          "category": "Sandwiches",
+          "name": "Chicken Avocado Toastie",
+          "priceFils": 3000
+        }
+      ]
+    },
+    {
+      "slug": "subway",
+      "name": "Subway",
+      "cuisine": "Sandwiches",
+      "accent": "#3f692f",
+      "layout": "garden",
+      "sourceUrl": "https://www.subway.com/en-ae/menunutrition/menu/sandwiches",
+      "sourceBranch": "Official UAE menu; prices not published",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Sandwiches",
+          "name": "Chicken Teriyaki",
+          "priceFils": null
+        },
+        {
+          "category": "Sandwiches",
+          "name": "Chicken Tikka",
+          "priceFils": null
+        },
+        {
+          "category": "Sandwiches",
+          "name": "Italian B.M.T.",
+          "priceFils": null
+        },
+        {
+          "category": "Sandwiches",
+          "name": "Steak & Cheese",
+          "priceFils": null
+        },
+        {
+          "category": "Sandwiches",
+          "name": "Tuna",
+          "priceFils": null
+        },
+        {
+          "category": "Sandwiches",
+          "name": "Veggie Delite",
+          "priceFils": null
+        },
+        {
+          "category": "Sandwiches",
+          "name": "Veggie Patty",
+          "priceFils": null
+        }
+      ]
+    },
+    {
+      "slug": "papa-johns",
+      "name": "Papa Johns",
+      "cuisine": "Pizza",
+      "accent": "#296448",
+      "layout": "trattoria",
+      "sourceUrl": "https://www.papajohns.ae/menu",
+      "sourceBranch": "Official UAE menu",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Pizza",
+          "name": "Margherita — small 8 inch",
+          "priceFils": 2900
+        },
+        {
+          "category": "Pizza",
+          "name": "Margherita — medium 10 inch",
+          "priceFils": 4500
+        },
+        {
+          "category": "Pizza",
+          "name": "Margherita — large 13 inch",
+          "priceFils": 6200
+        }
+      ]
+    },
+    {
+      "slug": "gelato-divino",
+      "name": "Gelato Divino",
+      "cuisine": "Ice cream",
+      "accent": "#694775",
+      "layout": "cafe",
+      "sourceUrl": "https://deliveroo.ae/ar/menu/Abu%20Dhabi/al-reem-island/gelato-divino-reem-mall",
+      "sourceBranch": "Reem Mall",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Gelato",
+          "name": "Piccolo Cup — 1 scoop",
+          "priceFils": 2000
+        },
+        {
+          "category": "Gelato",
+          "name": "Classico Cup — 2 scoops",
+          "priceFils": 3000
+        },
+        {
+          "category": "Gelato",
+          "name": "Divino Cup — 3 scoops",
+          "priceFils": 4000
+        },
+        {
+          "category": "Gelato",
+          "name": "Lusso Cup — 4 scoops",
+          "priceFils": 5000
+        },
+        {
+          "category": "Family packs",
+          "name": "Family Pack — 500ml",
+          "priceFils": 9000
+        },
+        {
+          "category": "Family packs",
+          "name": "Family Pack — 1000ml",
+          "priceFils": 15000
+        }
+      ]
+    },
+    {
+      "slug": "la-zona",
+      "name": "La Zona Cafe",
+      "cuisine": "Italian",
+      "accent": "#38626a",
+      "layout": "trattoria",
+      "sourceUrl": "https://deliveroo.ae/en/menu/abu-dhabi/al-reem-island/la-zona-cafe",
+      "sourceBranch": "Al Reem Island listing",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Breakfast",
+          "name": "Classic Egg Benedict",
+          "priceFils": 3900
+        },
+        {
+          "category": "Breakfast",
+          "name": "Italian Special",
+          "priceFils": 6700
+        },
+        {
+          "category": "Breakfast",
+          "name": "Avocado Toast",
+          "priceFils": 3900
+        },
+        {
+          "category": "Bakery",
+          "name": "Plain Croissant",
+          "priceFils": 1000
+        },
+        {
+          "category": "Bakery",
+          "name": "Cheese Croissant",
+          "priceFils": 1500
+        },
+        {
+          "category": "Bakery",
+          "name": "Almond Croissant",
+          "priceFils": 1500
+        }
+      ]
+    },
+    {
+      "slug": "chatime",
+      "name": "Chatime",
+      "cuisine": "Bubble tea",
+      "accent": "#663a7d",
+      "layout": "cafe",
+      "sourceUrl": "https://www.chatime-uae.com/copy-of-menu",
+      "sourceBranch": "Official UAE menu; prices not published",
+      "coverage": "selection",
+      "items": [
+        {
+          "category": "Milk tea",
+          "name": "Pearl Milk Tea",
+          "priceFils": null
+        },
+        {
+          "category": "Milk tea",
+          "name": "Jasmine Green Milk Tea",
+          "priceFils": null
+        },
+        {
+          "category": "Milk tea",
+          "name": "Matcha Red Bean Milk Tea",
+          "priceFils": null
+        },
+        {
+          "category": "Milk tea",
+          "name": "Grass Jelly Milk Tea",
+          "priceFils": null
+        },
+        {
+          "category": "Milk tea",
+          "name": "Taro Pudding Milk Tea",
+          "priceFils": null
+        }
+      ]
+    }
+  ]
+}

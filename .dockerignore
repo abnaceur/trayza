@@ -1,0 +1,16 @@
+.git
+**/node_modules
+**/.env
+**/.env.*
+**/.next
+**/.medusa
+**/.turbo
+**/dist
+**/uploads
+**/private
+.hall-*
+test-results
+playwright-report
+docs/design/screenshots
+docs/evidence
+**/*.log

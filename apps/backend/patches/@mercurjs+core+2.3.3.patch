@@ -1,0 +1,98 @@
+diff --git a/node_modules/@mercurjs/core/.medusa/server/src/api/utils/ensure-seller-middleware.js b/node_modules/@mercurjs/core/.medusa/server/src/api/utils/ensure-seller-middleware.js
+index 5da074a..c139578 100644
+--- a/node_modules/@mercurjs/core/.medusa/server/src/api/utils/ensure-seller-middleware.js
++++ b/node_modules/@mercurjs/core/.medusa/server/src/api/utils/ensure-seller-middleware.js
+@@ -14,16 +14,19 @@ async function ensureSellerMiddleware(req, res, next) {
+     const query = req.scope.resolve(utils_1.ContainerRegistrationKeys.QUERY);
+     const { data: sellerMembers } = await query.graph({
+         entity: "seller_member",
+-        fields: ["id", "seller_id", "member_id", "role_id", "seller.*"],
++        fields: ["id", "seller_id", "member_id", "role_id", "seller.*", "member.is_active"],
+         filters: {
+             seller_id: sellerId,
+             member_id: memberId,
+         },
+-    }, { cache: { enable: true } });
++    }, { cache: { enable: false } });
+     if (!sellerMembers.length) {
+         return next(new utils_1.MedusaError(utils_1.MedusaError.Types.NOT_ALLOWED, "You are not a member of this seller account"));
+     }
+     const sellerMember = sellerMembers[0];
++    if (!sellerMember.role_id || !sellerMember.member?.is_active || sellerMember.seller.status !== types_1.SellerStatus.OPEN) {
++        return next(new utils_1.MedusaError(utils_1.MedusaError.Types.NOT_ALLOWED, "VENDOR_ACCESS_REVOKED"));
++    }
+     req.seller_context = {
+         seller_id: sellerId,
+         seller_member: sellerMember,
+@@ -36,10 +39,8 @@ async function ensureSellerMiddleware(req, res, next) {
+     await (0, ensure_seller_default_roles_1.ensureSellerDefaultRoles)(rbacService);
+     req.auth_context.app_metadata = {
+         ...req.auth_context.app_metadata,
+-        // Members predating RBAC have no role. Route policy checks reject an actor
+-        // with an empty role list outright, so fall back to the administration role
+-        // rather than locking them out of their own store.
+-        roles: [sellerMember.role_id || types_1.SellerRole.SELLER_ADMINISTRATION],
++        // Explicit current membership is required; never infer administrator access.
++        roles: [sellerMember.role_id],
+     };
+     next();
+ }
+diff --git a/node_modules/@mercurjs/core/.medusa/server/src/api/utils/resolve-admin-roles-middleware.js b/node_modules/@mercurjs/core/.medusa/server/src/api/utils/resolve-admin-roles-middleware.js
+index 4e0ce7b..bf4b429 100644
+--- a/node_modules/@mercurjs/core/.medusa/server/src/api/utils/resolve-admin-roles-middleware.js
++++ b/node_modules/@mercurjs/core/.medusa/server/src/api/utils/resolve-admin-roles-middleware.js
+@@ -15,9 +15,7 @@ exports.SUPER_ADMIN_ROLE_ID = "role_super_admin";
+  * enforcement current, and mirrors what `ensureSellerMiddleware` already does
+  * on the vendor side.
+  *
+- * A user with no roles falls back to super admin rather than being denied.
+- * Route policy checks reject an actor with an empty role list outright, so
+- * without this fallback every admin predating RBAC would lose access.
++ * Access requires a current explicit database role assignment.
+  */
+ async function resolveAdminRolesMiddleware(req, _res, next) {
+     const actorId = req.auth_context?.actor_id;
+@@ -33,22 +31,23 @@ async function resolveAdminRolesMiddleware(req, _res, next) {
+             entity: "user",
+             fields: ["rbac_roles.id"],
+             filters: { id: actorId },
+-        }, { cache: { enable: true } });
++        }, { cache: { enable: false } });
+         roles = (data?.[0]?.rbac_roles ?? [])
+             .map((role) => role.id)
+             .filter(Boolean);
+     }
+     catch {
+         // The user <-> role link only exists while the rbac flag is on. Treat a
+-        // failed lookup the same as "no roles assigned".
++        // failed lookup the same as "no roles assigned" and deny access.
++    }
++    // Current database links are authoritative. Missing links, lookup failure and
++    // stale token claims cannot grant privileges.
++    if (!roles.length) {
++        return next(new utils_1.MedusaError(utils_1.MedusaError.Types.NOT_ALLOWED, "ADMIN_ROLE_REQUIRED"));
+     }
+-    // The link is the source of truth, but fall back to whatever the token
+-    // carries so callers that assign roles outside the link keep working.
+-    const tokenRoles = req.auth_context.app_metadata?.roles ?? [];
+-    const resolved = roles.length ? roles : tokenRoles;
+     req.auth_context.app_metadata = {
+         ...req.auth_context.app_metadata,
+-        roles: resolved.length ? resolved : [exports.SUPER_ADMIN_ROLE_ID],
++        roles,
+     };
+     return next();
+ }
+diff --git a/node_modules/@mercurjs/core/.medusa/server/src/workflows/cart/workflows/complete-cart-with-split-orders.js b/node_modules/@mercurjs/core/.medusa/server/src/workflows/cart/workflows/complete-cart-with-split-orders.js
+index 2f5c454..3671b4f 100644
+--- a/node_modules/@mercurjs/core/.medusa/server/src/workflows/cart/workflows/complete-cart-with-split-orders.js
++++ b/node_modules/@mercurjs/core/.medusa/server/src/workflows/cart/workflows/complete-cart-with-split-orders.js
+@@ -28,7 +28,7 @@ exports.completeCartWithSplitOrdersWorkflow = (0, workflows_sdk_1.createWorkflow
+     });
+     const [orderGroup, cartData] = (0, workflows_sdk_1.parallelize)((0, core_flows_1.useQueryGraphStep)({
+         entity: "order_group",
+-        fields: ["cart_id"],
++        fields: ["id", "cart_id"],
+         filters: { cart_id: input.cart_id },
+         options: {
+             isList: false,
