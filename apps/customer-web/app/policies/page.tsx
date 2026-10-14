@@ -75,7 +75,7 @@ export default async function Policies({
       lang={ar ? "ar" : "en"}
       dir={ar ? "rtl" : "ltr"}
     >
-      <a href="/">courtyard</a>
+      <a href="/" className="wordmark">Trayza</a>
       <h1>{t("Ordering information", "معلومات الطلب")}</h1>
       <p className="ui-banner">
         {t(

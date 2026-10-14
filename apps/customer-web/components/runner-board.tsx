@@ -125,7 +125,7 @@ export default function RunnerBoard() {
     >
       <header className="ops-header">
         <a href="/staff" className="wordmark">
-          courtyard<span>{t("Floor service", "خدمة الصالة")}</span>
+          Trayza<span>{t("Floor service", "خدمة الصالة")}</span>
         </a>
         <div className="ops-actions">
           <Badge tone={connected ? "success" : "warning"}>

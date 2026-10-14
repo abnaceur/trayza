@@ -7,7 +7,7 @@ export default function Design() {
     <Suspense
       fallback={
         <main id="main" tabIndex={-1} className="page">
-          <h1>Courtyard</h1>
+          <h1>Trayza</h1>
           <p>Loading design reference…</p>
         </main>
       }

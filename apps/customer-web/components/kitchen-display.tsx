@@ -211,7 +211,7 @@ export default function KitchenDisplay() {
     >
       <header className="kds-live-header">
         <a href="/staff" className="wordmark">
-          courtyard<span>{t("Kitchen display", "شاشة المطبخ")}</span>
+          Trayza<span>{t("Kitchen display", "شاشة المطبخ")}</span>
         </a>
         <div className="ops-actions">
           <Badge tone={connected ? "success" : "warning"}>

@@ -183,7 +183,7 @@ export default function MenuWorkspace() {
     >
       <header className="ops-header">
         <a className="wordmark" href="/staff">
-          Courtyard<span> · {t("Kitchen workspace", "مساحة المطعم")}</span>
+          Trayza<span> · {t("Kitchen workspace", "مساحة المطعم")}</span>
         </a>
         <Button variant="secondary" onClick={() => setAr(!ar)}>
           {ar ? "English" : "العربية"}

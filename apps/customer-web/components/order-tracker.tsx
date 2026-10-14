@@ -148,7 +148,7 @@ export default function OrderTracker({ id }: { id: string }) {
     >
       <header className="ops-header">
         <a href="/" className="wordmark">
-          courtyard
+          Trayza
           <span>
             {t("Every kitchen. One table.", "كل المطاعم. طاولة واحدة.")}
           </span>

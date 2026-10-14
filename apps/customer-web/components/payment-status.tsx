@@ -71,7 +71,7 @@ export default function PaymentStatus({ id }: { id: string }) {
     >
       <header className="ops-header">
         <a className="wordmark" href="/">
-          courtyard
+          Trayza
           <span>
             {t("One table. Every kitchen.", "طاولة واحدة. كل المطاعم.")}
           </span>

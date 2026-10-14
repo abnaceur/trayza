@@ -412,7 +412,7 @@ export default function GuestOrdering({ token }: { token: string }) {
               catalog.venue.name
             )
           ) : (
-            "courtyard"
+            "Trayza"
           )}
           <span>
             {t("Every kitchen. One table.", "كل المطاعم. طاولة واحدة.")}
@@ -790,7 +790,7 @@ export default function GuestOrdering({ token }: { token: string }) {
           </>
         )}
         <footer className="guest-footer">
-          <span>courtyard</span>
+          <span>Trayza</span>
           <a href={ar ? "/policies?lang=ar" : "/policies"}>
             {t("Ordering information & privacy", "معلومات الطلب والخصوصية")}
           </a>

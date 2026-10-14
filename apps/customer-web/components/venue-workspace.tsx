@@ -178,7 +178,7 @@ export default function VenueWorkspace() {
     );
     const a = document.createElement("a");
     a.href = url;
-    a.download = "courtyard-table-qr-cards.html";
+    a.download = "trayza-table-qr-cards.html";
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
@@ -192,7 +192,7 @@ export default function VenueWorkspace() {
     >
       <header className="ops-header">
         <a className="wordmark" href="/staff">
-          Courtyard<span> · {t("Venue workspace", "إدارة القاعة")}</span>
+          Trayza<span> · {t("Venue workspace", "إدارة القاعة")}</span>
         </a>
         <Button variant="secondary" onClick={() => setAr(!ar)}>
           {ar ? "English" : "العربية"}

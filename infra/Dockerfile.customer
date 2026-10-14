@@ -5,6 +5,8 @@ COPY packages/ui ./packages/ui
 COPY data ./data
 COPY apps/customer-web ./apps/customer-web
 COPY apps/backend/packages/api/src/modules/hall-ordering/types.ts ./apps/backend/packages/api/src/modules/hall-ordering/types.ts
+COPY apps/backend/packages/api/src/lib/restaurant-theme.ts ./apps/backend/packages/api/src/lib/restaurant-theme.ts
+COPY apps/backend/apps/restaurant-appearance.tsx ./apps/backend/apps/restaurant-appearance.tsx
 RUN npm ci && npm run build:customer
 
 FROM node:24.21.0-alpine AS runtime

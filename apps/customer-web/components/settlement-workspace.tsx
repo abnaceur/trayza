@@ -210,7 +210,7 @@ export default function SettlementWorkspace() {
     >
       <header className="ops-header">
         <a href="/staff" className="wordmark">
-          courtyard<span>{t("Daily settlement", "التسوية اليومية")}</span>
+          Trayza<span>{t("Daily settlement", "التسوية اليومية")}</span>
         </a>
         <Button variant="ghost" onClick={() => setAr(!ar)}>
           {ar ? "English" : "العربية"}

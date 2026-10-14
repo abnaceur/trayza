@@ -48,7 +48,7 @@ export default function ScanArrival({ token }: { token: string }) {
       lang={ar ? "ar" : "en"}
     >
       <header className="ops-header">
-        <a href="/">Courtyard</a>
+        <a href="/" className="wordmark">{ar ? "تريزا" : "Trayza"}</a>
         <Button variant="secondary" onClick={() => setAr(!ar)}>
           {ar ? "English" : "العربية"}
         </Button>

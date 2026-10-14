@@ -1026,7 +1026,7 @@ export default function Prototype() {
                   const url = URL.createObjectURL(blob);
                   const a = document.createElement("a");
                   a.href = url;
-                  a.download = "courtyard-sample-statement.csv";
+                  a.download = "trayza-sample-statement.csv";
                   a.click();
                   setTimeout(() => URL.revokeObjectURL(url), 1000);
                 }}

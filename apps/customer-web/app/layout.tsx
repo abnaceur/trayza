@@ -10,9 +10,14 @@ import "@fontsource/noto-sans-arabic/600.css";
 import "@hall/ui/tokens.css";
 import "./globals.css";
 export const metadata: Metadata = {
-  title: "Courtyard · Every kitchen, one table",
+  title: "Trayza · Every kitchen, one table",
   description:
     "Scan your table, choose from every kitchen, and follow your order.",
+  applicationName: "Trayza",
+  icons: {
+    icon: "/icons/trayza-32.png",
+    apple: "/icons/trayza-180.png",
+  },
   robots: { index: false, follow: false },
 };
 export default async function Layout({

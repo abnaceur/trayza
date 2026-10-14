@@ -6,7 +6,7 @@ import { Button, Card, Field, Badge, Dialog } from "@hall/ui";
 import StaffTeam from "./staff-team";
 const words = {
   en: {
-    brand: "courtyard",
+    brand: "Trayza",
     staff: "STAFF ACCESS",
     title: "A good service starts here.",
     intro: "Sign in to your venue or kitchen account.",
@@ -59,7 +59,7 @@ const words = {
     confirmAction: "Confirm",
   },
   ar: {
-    brand: "كورت يارد",
+    brand: "تريزا",
     staff: "دخول الموظفين",
     title: "خدمة مميزة تبدأ هنا.",
     intro: "سجّل الدخول إلى حساب القاعة أو المطبخ.",

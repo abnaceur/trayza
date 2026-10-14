@@ -103,7 +103,7 @@ export default function RoutingMonitor() {
     >
       <header className="ops-header">
         <a href="/staff" className="wordmark">
-          courtyard<span>{t("Venue operations", "إدارة القاعة")}</span>
+          Trayza<span>{t("Venue operations", "إدارة القاعة")}</span>
         </a>
         <Button variant="ghost" onClick={() => setAr(!ar)}>
           {ar ? "English" : "العربية"}

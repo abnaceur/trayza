@@ -249,7 +249,7 @@ export async function POST(
       path = "/auth/mfa/factors";
       payload = {
         provider: "totp",
-        issuer: "Courtyard Food Hall",
+        issuer: "Trayza",
         label: "Staff account",
       };
       break;

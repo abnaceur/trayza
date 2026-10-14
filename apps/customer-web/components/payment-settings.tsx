@@ -154,7 +154,7 @@ export default function PaymentSettings() {
     >
       <header className="ops-header">
         <a href="/staff" className="wordmark">
-          courtyard<span>{t("Payment settings", "إعدادات الدفع")}</span>
+          Trayza<span>{t("Payment settings", "إعدادات الدفع")}</span>
         </a>
         <Button variant="ghost" onClick={() => setAr(!ar)}>
           {ar ? "English" : "العربية"}
