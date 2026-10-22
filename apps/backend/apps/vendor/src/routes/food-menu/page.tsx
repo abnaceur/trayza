@@ -31,6 +31,7 @@ export const config: RouteConfig = {
 };
 type Vendor = { id: string; venue_id: string; name: string };
 type Menu = {
+  pagination: { total: number };
   assets: { id: string; url: string }[];
   profile: Extract<MenuCommand["command"], { type: "profile" }> & AppearanceProfile & {
     closed: boolean;
@@ -95,6 +96,7 @@ export default function FoodMenuPage() {
   const queryClient = useQueryClient();
   const [vendorId, setVendorId] = useState("");
   const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
   const [editing, setEditing] = useState<FoodItem | null>(null);
   const pending = useRef<{ body: string; key: string } | null>(null);
   const access = useQuery({
@@ -118,9 +120,9 @@ export default function FoodMenuPage() {
     venue_id: vendor?.venue_id || "",
   };
   const menu = useQuery({
-    queryKey: ["hall-menu", scope.vendor_id, scope.venue_id],
+    queryKey: ["hall-menu", scope.vendor_id, scope.venue_id, page, search],
     queryFn: async () =>
-      (await client.hall.operations.menu.query(scope)) as Menu,
+      (await client.hall.operations.menu.query({ ...scope, ...{ limit: "24", offset: String((page - 1) * 24), q: search } })) as Menu,
     enabled: !!vendor,
     retry: false,
   });
@@ -203,6 +205,7 @@ export default function FoodMenuPage() {
               value={vendor?.id}
               onValueChange={(id) => {
                 setVendorId(id);
+                setPage(1);
                 setEditing(null);
               }}
             >
@@ -305,16 +308,12 @@ export default function FoodMenuPage() {
                 id="hall-search"
                 data-testid="hall-search"
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={(e) => { setSearch(e.target.value); setPage(1); }}
                 placeholder={t("Search by dish name")}
               />
             </div>
             <div className="mt-4 flex flex-col divide-y">
-              {data.items
-                .filter((i) =>
-                  i.name.toLowerCase().includes(search.trim().toLowerCase()),
-                )
-                .map((item) => (
+              {data.items.map((item) => (
                   <div
                     key={item.id}
                     className="flex flex-wrap items-center justify-between gap-3 py-4"
@@ -343,9 +342,12 @@ export default function FoodMenuPage() {
                     </Button>
                   </div>
                 ))}
-              {!data.items.some((i) =>
-                i.name.toLowerCase().includes(search.trim().toLowerCase()),
-              ) && <Text className="py-4">{t("No matching menu items.")}</Text>}
+              {!data.items.length && <Text className="py-4">{t("No matching menu items.")}</Text>}
+              <nav aria-label={ar ? "صفحات المنتجات" : "Menu item pages"} className="flex items-center justify-between gap-4 py-4">
+                <Button variant="secondary" disabled={page === 1 || menu.isFetching} onClick={() => setPage(page - 1)}>{ar ? "السابق" : "Previous"}</Button>
+                <span>{ar ? "الصفحة" : "Page"} {page} / {Math.max(1, Math.ceil(data.pagination.total / 24))} · {data.pagination.total}</span>
+                <Button variant="secondary" disabled={page * 24 >= data.pagination.total || menu.isFetching} onClick={() => setPage(page + 1)}>{ar ? "التالي" : "Next"}</Button>
+              </nav>
             </div>
           </Container>
           {editing && (

@@ -1,3 +1,4 @@
+import { placeCashierOrder } from "./cashier-order";
 import { randomUUID } from "node:crypto";
 import {
   createStep,
@@ -14,6 +15,11 @@ const step = createStep(
   "hall-process-payment",
   async (input: { attempt_id: string }, { container }) => {
     const db = accessDb(container);
+    const initial = await db("hall_payment_attempt").where({id:input.attempt_id}).first();
+    if (initial?.provider === "cashier") {
+      const {result} = await placeCashierOrder(container).run({throwOnError:true,input});
+      return new StepResponse(result);
+    }
     await db.transaction(async (trx) => {
       await trx.raw("select pg_advisory_xact_lock(hashtextextended(?,0))", [
         `payment-submit:${input.attempt_id}`,

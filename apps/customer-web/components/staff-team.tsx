@@ -1,4 +1,5 @@
 "use client";
+import { RemoteList } from "./pagination";
 import { nameFor } from "../lib/menu-types";
 import { useEffect, useState } from "react";
 import { Button, Field, Dialog, Badge } from "@hall/ui";
@@ -290,7 +291,7 @@ export default function StaffTeam({
           )}
         </p>
       )}
-      {rows.map((row) => (
+      <RemoteList<Row> operation="assignments" scope={query} field="assignments" refreshKey={rows} ar={ar} render={(row) => (
         <div key={row.id} className="staff-team-row">
           <div>
             <strong>{row.email || row.actor_id}</strong>
@@ -310,12 +311,12 @@ export default function StaffTeam({
             </Button>
           )}
         </div>
-      ))}
+      )} />
       <h3>{text("Invitations", "الدعوات")}</h3>
       {!invites.length && (
         <p>{text("No invitations yet.", "لا توجد دعوات بعد.")}</p>
       )}
-      {invites.map((i) => (
+      <RemoteList<Invitation> operation="invitations" scope={query} field="invitations" refreshKey={invites} ar={ar} render={(i) => (
         <div key={i.id} className="staff-team-row">
           <span>{i.email}</span>
           <Badge tone={i.delivery === "failed" ? "danger" : "neutral"}>
@@ -339,7 +340,7 @@ export default function StaffTeam({
             </Button>
           )}
         </div>
-      ))}
+      )} />
       <Dialog
         closeLabel={text("Close", "إغلاق")}
         open={!!revoke || !!cancelInvite}

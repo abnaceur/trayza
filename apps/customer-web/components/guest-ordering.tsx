@@ -1,4 +1,5 @@
 "use client";
+import { PaginatedList } from "./pagination";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ShoppingBag, Clock3, MapPin, SlidersHorizontal } from "lucide-react";
 import { Button, Badge, Card, Dialog, Field, Money } from "@hall/ui";
@@ -33,9 +34,7 @@ export default function GuestOrdering({ token }: { token: string }) {
     sessionStorage.removeItem("hall-reorder-notice");
   }, []);
   const [vendorId, setVendorId] = useState(""),
-    [allRestaurants, setAllRestaurants] = useState(false),
     [categoryPanel, setCategoryPanel] = useState(false),
-    [visibleCount, setVisibleCount] = useState(48),
     [categoryId, setCategoryId] = useState(""),
     [query, setQuery] = useState(""),
     [cuisine, setCuisine] = useState(""),
@@ -56,7 +55,6 @@ export default function GuestOrdering({ token }: { token: string }) {
     pending = useRef<{ body: string; key: string } | null>(null);
   const openedSelection = useRef(false);
   useEffect(() => {
-    setVisibleCount(48);
   }, [vendorId, categoryId, query, cuisine, diet, exclude]);
   useEffect(() => {
     if (!catalog || !view || openedSelection.current) return;
@@ -115,6 +113,7 @@ export default function GuestOrdering({ token }: { token: string }) {
   };
   const apply = ([c, v]: [PublicCatalog, GuestCartView]) => {
     setCatalog(c);
+    if (c.vendors.length === 1) setVendorId(c.vendors[0].id);
     setView(v);
     setFresh(true);
     setError("");
@@ -335,7 +334,12 @@ export default function GuestOrdering({ token }: { token: string }) {
           `/q/${token}`,
         );
       } catch {}
-      location.assign(`/payment/${payment.id}`);
+      if (payment.provider === "cashier" && payment.order_id) {
+        try {
+          const access = await guestCall<any>("order-access", { master_id: payment.order_id });
+          location.assign(`/track/${access.order_id}#token=${access.issued_tracking}`);
+        } catch { location.assign(`/payment/${payment.id}`); }
+      } else location.assign(`/payment/${payment.id}`);
     } catch (e) {
       setError(e instanceof GuestError ? e.code : "TEMPORARILY_UNAVAILABLE");
       if (e instanceof GuestError && e.status === 409) {
@@ -349,7 +353,7 @@ export default function GuestOrdering({ token }: { token: string }) {
       setBusy(false);
     }
   };
-  const selectedVendor = catalog?.vendors.find((v) => v.id === vendorId),
+  const selectedVendor = catalog?.vendors.find((v) => v.id === vendorId) || (catalog?.vendors.length === 1 ? catalog.vendors[0] : undefined),
     count = view?.cart.items.reduce((n, i) => n + i.quantity, 0) || 0;
   const scrollToDishes = () => {
     setCategoryPanel(false);
@@ -386,6 +390,7 @@ export default function GuestOrdering({ token }: { token: string }) {
       id="main"
       tabIndex={-1}
       className="guest-ordering"
+      data-single-restaurant={catalog?.vendors.length === 1}
       data-theme={selectedVendor?.theme || "fresh"}
       style={
         {
@@ -512,7 +517,7 @@ export default function GuestOrdering({ token }: { token: string }) {
             <section className="guest-hero">
               <div>
                 <p className="eyebrow">
-                  {t("WELCOME TO YOUR FOOD HALL", "أهلاً بك في قاعة الطعام")}
+                  {t(catalog.vendors.length === 1 ? "FRESHLY MADE, JUST FOR YOU" : "WELCOME TO YOUR FOOD HALL", "أهلاً وسهلاً بك")}
                 </p>
                 <h1>
                   {t(
@@ -526,6 +531,7 @@ export default function GuestOrdering({ token }: { token: string }) {
                     "اختر أطباقك وأضفها للسلة، ثم استلمها أو اطلب توصيلها إلى طاولتك.",
                   )}
                 </p>
+                {selectedVendor?.payment_method === "cashier" && <p className="cashier-notice">{t("Order here · Pay at the cashier", "اطلب هنا · ادفع عند الكاشير")}</p>}
                 <span className="guest-venue-name">
                   {ar ? catalog.venue.name_ar : catalog.venue.name}
                 </span>
@@ -547,17 +553,14 @@ export default function GuestOrdering({ token }: { token: string }) {
                 )}
               </p>
             )}
-            <section aria-labelledby="kitchens-title">
+            {catalog.vendors.length > 1 && <section aria-labelledby="kitchens-title">
               <div className="guest-section-heading">
                 <h2 id="kitchens-title">
                   {t("Choose a restaurant", "اختر مطعمك")}
                 </h2>
-                <Button variant="ghost" aria-expanded={allRestaurants} onClick={() => setAllRestaurants(!allRestaurants)}>
-                  {allRestaurants ? t("Show less", "عرض أقل") : t(`View all ${catalog.vendors.length}`, `عرض الكل (${catalog.vendors.length})`)}
-                </Button>
               </div>
-              <div className={`guest-vendors ${allRestaurants ? "guest-vendors-expanded" : "guest-vendors-rail"}`}>
-                {catalog.vendors.map((v, i) => (
+              <div className="guest-vendors guest-vendors-expanded">
+                <PaginatedList items={catalog.vendors} ar={ar} render={(v, i) => (
                   <button
                     className={`guest-vendor ${vendorId === v.id ? "selected" : ""}`}
                     key={v.id}
@@ -565,7 +568,6 @@ export default function GuestOrdering({ token }: { token: string }) {
                     onClick={() => {
                       setVendorId(vendorId === v.id ? "" : v.id);
                       setCategoryId("");
-                      setAllRestaurants(false);
                       document.getElementById("order-menu")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
                     }}
                   >
@@ -588,9 +590,9 @@ export default function GuestOrdering({ token }: { token: string }) {
                           : t("Closed", "مغلق")}
                     </span>
                   </button>
-                ))}
+                )} />
               </div>
-            </section>
+            </section>}
             <section id="order-menu" aria-labelledby="menu-title">
               <div className="guest-section-heading">
                 <h2 id="menu-title">
@@ -600,7 +602,7 @@ export default function GuestOrdering({ token }: { token: string }) {
                       : selectedVendor.name
                     : t("Explore the menu", "تصفح القائمة")}
                 </h2>
-                {vendorId && (
+                {vendorId && catalog.vendors.length > 1 && (
                   <Button
                     variant="ghost"
                     onClick={() => {
@@ -613,13 +615,13 @@ export default function GuestOrdering({ token }: { token: string }) {
                 )}
               </div>
               <div className="guest-search-row guest-order-search">
-                <Field label={t("Search the food hall", "البحث في القاعة")}>
+                <Field label={t("Search the menu", "ابحث في القائمة")}>
                   <input
                     type="search"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder={t(
-                      "Dishes, kitchens, something delicious…",
+                      "Search dishes or drinks…",
                       "أطباق، مطاعم، شيء لذيذ…",
                     )}
                   />
@@ -634,6 +636,10 @@ export default function GuestOrdering({ token }: { token: string }) {
                   )}
                 </Button>
               </div>
+              {catalog.vendors.length === 1 && <nav className="guest-category-rail" aria-label={t("Browse categories", "تصفح الفئات")}>
+                <button aria-pressed={!categoryId} onClick={() => {setCategoryId(""); scrollToDishes();}}>{t("All dishes", "كل الأطباق")}</button>
+                {catalog.categories.map(c => <button key={c.id} aria-pressed={categoryId === c.id} onClick={() => {setCategoryId(c.id); scrollToDishes();}}>{ar ? c.name_ar : c.name}</button>)}
+              </nav>}
               <div className="guest-mobile-category-toggle">
                 <Button variant="secondary" aria-expanded={categoryPanel} aria-controls="order-category-panel" onClick={() => setCategoryPanel(!categoryPanel)}>
                   <SlidersHorizontal size={18} aria-hidden="true" /> {t("Categories & filters", "الفئات والتصفية")}
@@ -719,7 +725,7 @@ export default function GuestOrdering({ token }: { token: string }) {
                 </div>
               ) : (
                 <div className="guest-food-grid">
-                  {found.slice(0, visibleCount).map((item) => {
+                  <PaginatedList items={found} ar={ar} resetKey={query + cuisine + categoryId + vendorId + diet.join() + exclude.join()} render={(item) => {
                     const vendor = catalog.vendors.find(
                       (v) => v.id === item.vendor_id,
                     );
@@ -770,14 +776,10 @@ export default function GuestOrdering({ token }: { token: string }) {
                         </div>
                       </button>
                     );
-                  })}
+                  }} />
                 </div>
               )}
-              {found.length > visibleCount && (
-                <Button onClick={() => setVisibleCount(count => count + 48)}>
-                  {t("Show more dishes", "عرض المزيد من الأطباق")} ({Math.min(visibleCount, found.length)} / {found.length})
-                </Button>
-              )}
+
               <p className="guest-pricing-note">
                 {t(
                   "Displayed item prices include VAT. Check item details for allergens and available options.",

@@ -146,7 +146,8 @@ const step = createStep(
       const all = await trx("hall_vendor_order")
         .where({ master_id: master.id })
         .select("status");
-      const state = masterState(all.map((r) => r.status as VendorState));
+      const aggregate = masterState(all.map((r) => r.status as VendorState));
+      const state = aggregate === "PAID" && master.payment_status === "unpaid" ? "PLACED" : aggregate;
       await trx("hall_master_order")
         .where({ id: master.id })
         .update({
@@ -154,6 +155,8 @@ const step = createStep(
           version: master.version + 1,
           updated_at: now,
         });
+      if (master.payment_method === "cashier" && master.payment_status === "unpaid" && all.every(r => ["CANCELLED", "REJECTED"].includes(r.status)))
+        await trx("hall_payment_attempt").where({id:master.attempt_id,provider:"cashier",status:"pending"}).update({status:"cancelled",updated_at:now});
       await trx("hall_order_audit").insert({
         id: `hoa_${randomUUID()}`,
         venue_id: order.venue_id,
@@ -173,6 +176,7 @@ const step = createStep(
         }),
       });
       if (
+        master.payment_status !== "unpaid" &&
         c.action === "transition" &&
         ["REJECTED", "CANCELLED"].includes(c.status)
       ) {

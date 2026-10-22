@@ -1,0 +1,189 @@
+{
+  "mode": "built-in image_gen edit",
+  "prompt": "Use case: precise-object-edit. This is ONE restaurant menu photo atlas edit target containing a fixed grid of 4 columns by 3 rows (12 equal cells). Restore this exact atlas to high-quality clear food photography at 3072x2304 pixels. Keep the exact 4x3 grid and all twelve dishes in the same cells, with generous blank white margins between them. Each cell's dish must preserve its original identity, ingredients, plate or glass, shape, arrangement, proportions, camera angle and garnish. Remove only scan noise, glare, paper texture, blur and stray printed numbers/text. Do not add or omit dishes; do not swap cells; no new ingredients, no creative reinterpretation, no decorative backgrounds, no text or watermark. Retain entirely blank cells if any. This atlas will be sliced into individual menu photographs, so no dish can cross a cell boundary.",
+  "notes": "Prompts additionally request removal of neighboring fragments and preservation of drinks and blank cells. Outputs are regenerated illustrations, not pixel-identical photographs.",
+  "outputs": [
+    {
+      "sheet": 1,
+      "path": "data/eat-and-drink/restoration/generated/sheet-01.png",
+      "sha256": "1e47bfd6309566761e1bb9c8a2eabe4a2469b2ea98d7687d38da7889d092c52d",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "sheet": 2,
+      "path": "data/eat-and-drink/restoration/generated/sheet-02.png",
+      "sha256": "54b2e18f5a1a7336363f1aa7df525d1038d2a4a8df82b8cdc76bdefd0b7e4274",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "sheet": 3,
+      "path": "data/eat-and-drink/restoration/generated/sheet-03.png",
+      "sha256": "95c654d43c1436cffec7e8d42019b98aff38b2d6bb2d83f3de8799c4f1f06fa9",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "sheet": 4,
+      "path": "data/eat-and-drink/restoration/generated/sheet-04.png",
+      "sha256": "77cc090e6a4b13fadd2686405a7b44a854079af4e46f15a94c2fc64ca03a29ae",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "sheet": 5,
+      "path": "data/eat-and-drink/restoration/generated/sheet-05.png",
+      "sha256": "45fd445105e191fb4e08dfc0a16e0958743a6da29d29b77e7f107bd478d2969e",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "sheet": 6,
+      "path": "data/eat-and-drink/restoration/generated/sheet-06.png",
+      "sha256": "a94356dd677c10d5ed3545092c9f4d8392804bcee9925e48a59cf9b144a199a2",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "sheet": 7,
+      "path": "data/eat-and-drink/restoration/generated/sheet-07.png",
+      "sha256": "e00ed687c83a52db4f0f5e8ae07a2d39e253307ddd5ad799f59b180e46581b73",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "sheet": 8,
+      "path": "data/eat-and-drink/restoration/generated/sheet-08.png",
+      "sha256": "20dfc760e2a6a354629a4c36f5aab102b628895573213dd9b9b2f7a65fbb294d",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "sheet": 9,
+      "path": "data/eat-and-drink/restoration/generated/sheet-09.png",
+      "sha256": "7cebb3f49f5381ae082114d7dfd81f47a0b7c5bc743e9a7a22d9111df4f56293",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "sheet": 10,
+      "path": "data/eat-and-drink/restoration/generated/sheet-10.png",
+      "sha256": "5b632e0c9392d484ed19193ee4ed44f1249f14de3f652b9cbac0c3e61d6310e8",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "sheet": 11,
+      "path": "data/eat-and-drink/restoration/generated/sheet-11.png",
+      "sha256": "bd7f5b8614e599d3fe7a56f879aea9ecbd5ee94d3967d3e13a6c18bfd9692f49",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "sheet": 12,
+      "path": "data/eat-and-drink/restoration/generated/sheet-12.png",
+      "sha256": "605ca96afecd93d15e0fba30c4a3fb449a6a738201cf0725d9ef2cf2e46f8cd6",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "sheet": 13,
+      "path": "data/eat-and-drink/restoration/generated/sheet-13.png",
+      "sha256": "1e888fc82bf3641c4c05eb86c3d7c0f7650cd380526fb663560612793ead9f4e",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "sheet": 14,
+      "path": "data/eat-and-drink/restoration/generated/sheet-14.png",
+      "sha256": "55fef42baf97b65596844f09509e4a51514d64f1a7097b9ab7d5b76c4d086778",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "sheet": 15,
+      "path": "data/eat-and-drink/restoration/generated/sheet-15.png",
+      "sha256": "ed8f2ba53c8717ff2c7980979a4f84d6615746cd89fa8b1853e8cb5b0f0430b9",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "sheet": 16,
+      "path": "data/eat-and-drink/restoration/generated/sheet-16.png",
+      "sha256": "8d4f2d0b5c9b7ba8c4ee434adba2b1a626136e1cb0efbd743c67dfbabe2d7382",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "sheet": 17,
+      "path": "data/eat-and-drink/restoration/generated/sheet-17.png",
+      "sha256": "fa301ea5b9586092c9a1ac29d1fcf9c899d7ec0638003163fa0e9914d995c893",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "sheet": 18,
+      "path": "data/eat-and-drink/restoration/generated/sheet-18.png",
+      "sha256": "42386b0ae604e3626fddf1065511047f9117d223d9105f4dd404b32d51dbe065",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "sheet": 19,
+      "path": "data/eat-and-drink/restoration/generated/sheet-19.png",
+      "sha256": "10da93356de7ffb9938c7b1e9101ba4214e3019fe6f6cd319afb45af445ef9df",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "sheet": 20,
+      "path": "data/eat-and-drink/restoration/generated/sheet-20.png",
+      "sha256": "71aaeed2e8e511264b212d617110bce473dbea046772317e3f9af8e5ef434e69",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "sheet": 21,
+      "path": "data/eat-and-drink/restoration/generated/sheet-21.png",
+      "sha256": "104acdca54a8928f8702934e45aa4ba4c92f646fd9bc3044735eda37e4c99794",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "sheet": 22,
+      "path": "data/eat-and-drink/restoration/generated/sheet-22.png",
+      "sha256": "2cd64b8977c0e396210fa242846efddd82b959e1e9252a188b03ca56c21912ed",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "sheet": 23,
+      "path": "data/eat-and-drink/restoration/generated/sheet-23.png",
+      "sha256": "44bc11a1d0094aa4a4baf597b341c44cec32b20c0a558303c67c15912e747914",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "sheet": 24,
+      "path": "data/eat-and-drink/restoration/generated/sheet-24.png",
+      "sha256": "8a3fc09e429744bcdd89f48744e7a6a965960bc70ea9548644e8b72bf7063052",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "sheet": 25,
+      "path": "data/eat-and-drink/restoration/generated/sheet-25.png",
+      "sha256": "d005a6e4a37a6f2780cc025b6b4a7818176236c94a4e886c4b3e9660d2c36993",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "sheet": 26,
+      "path": "data/eat-and-drink/restoration/generated/sheet-26.png",
+      "sha256": "4661699fdce78ce268653f1251d2ad725431900c23387b76456954b0a9a4d46c",
+      "width": 1448,
+      "height": 1086
+    }
+  ]
+}

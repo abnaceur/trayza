@@ -6,9 +6,9 @@ import { Button, Badge, Card, Dialog, Field } from "@hall/ui";
 import {
   operationCall,
   OperationError,
-  readAllOrders,
   opMessage,
 } from "../lib/operations-client";
+import { Pagination, usePage } from "./pagination";
 import { useServiceSession } from "./use-service-session";
 import { useOperationQueue } from "./use-operation-queue";
 export default function RunnerBoard() {
@@ -27,26 +27,30 @@ export default function RunnerBoard() {
       items: any[];
     } | null>(null),
     [reason, setReason] = useState("");
-  const fetching = useRef(false),
-    current = useRef(venue),
+  const paging = usePage(venue);
+  const [total, setTotal] = useState(0);
+  const queryKey = `${venue}:${paging.page}`;
+  const currentQuery = useRef(queryKey);
+  currentQuery.current = queryKey;
+  const current = useRef(venue),
     t = (en: string, arabic: string) => (ar ? arabic : en);
   current.current = venue;
   const refresh = async () => {
-    if (!venue || fetching.current) return;
-    fetching.current = true;
+    if (!venue) return;
     try {
-      const rows = await readAllOrders("runner", { venue_id: venue });
-      if (current.current !== venue) return;
-      setOrders(rows);
+      const result = await operationCall("runner", { venue_id: venue, limit: paging.size, offset: paging.offset });
+      if (currentQuery.current !== queryKey) return;
+      setTotal(result.pagination.total);
+      if (paging.page > 1 && paging.offset >= result.pagination.total) { paging.setPage(Math.max(1, Math.ceil(result.pagination.total / paging.size))); return; }
+      setOrders(result.orders);
       setConnected(true);
       setError(0);
     } catch (e) {
+      if (currentQuery.current !== queryKey) return;
       const code = e instanceof OperationError ? e.status : 503;
       setConnected(false);
       setError(code);
       if (code === 401 || code === 403) setOrders([]);
-    } finally {
-      fetching.current = false;
     }
   };
   useServiceSession(renew);
@@ -103,7 +107,7 @@ export default function RunnerBoard() {
       window.removeEventListener("offline", offline);
       window.removeEventListener("online", refresh);
     };
-  }, [venue]);
+  }, [venue, paging.page]);
   const groups = [...new Set(orders.map((o) => o.master_id))].map((id) => ({
     id,
     items: orders.filter((o) => o.master_id === id),
@@ -177,6 +181,7 @@ export default function RunnerBoard() {
       <Button variant="secondary" onClick={() => void refresh()}>
         {t("Refresh orders", "تحديث الطلبات")}
       </Button>
+      <Pagination page={paging.page} total={total} onChange={paging.setPage} ar={ar} disabled={!!queue.pending} />
       <div className="runner-grid">
         {groups.map((g) => {
           const first = g.items[0],

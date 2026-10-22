@@ -89,9 +89,10 @@ const step = createStep(
       const quote = await quoteCart(container, cart, d.token, trx);
       if (quote.issues.includes("SINGLE_RESTAURANT_REQUIRED"))
         throw new MedusaError(MedusaError.Types.INVALID_DATA, "SINGLE_RESTAURANT_REQUIRED");
-      const config = await restaurantPaymentConfiguration(trx, cart.venue_id,
+      const cashier = quote.payment_method === "cashier";
+      const config = cashier ? null : await restaurantPaymentConfiguration(trx, cart.venue_id,
         quote.vendors.length === 1 ? quote.vendors[0].id : null);
-      if (!config) {
+      if (!config && !cashier) {
         if (
           await trx("hall_payment_configuration")
             .where({ venue_id: cart.venue_id })
@@ -100,7 +101,7 @@ const step = createStep(
           throw err("PAYMENT_PROVIDER_NOT_CONFIGURED");
         assertMockAllowed();
       }
-      const provider = config?.provider || "mock";
+      const provider = cashier ? "cashier" : config?.provider || "mock";
       if (provider === "mock") assertMockAllowed();
       if (
         !context.ordering_open ||
@@ -152,7 +153,7 @@ const step = createStep(
           venue_id: cart.venue_id,
           provider,
           configuration_id: config?.id || null,
-          status: provider === "mock" ? "pending" : "created",
+          status: provider === "mock" || cashier ? "pending" : "created",
           external_id: external,
           amount_fils: quote.total_fils,
           currency: "AED",
@@ -181,8 +182,8 @@ const step = createStep(
         venue_id: cart.venue_id,
         attempt_id: id,
         actor_id: "guest",
-        event: "payment.pending",
-        reason: "Guest requested hosted checkout",
+        event: cashier ? "cashier.order_requested" : "payment.pending",
+        reason: cashier ? "Guest chose payment at the restaurant cashier" : "Guest requested hosted checkout",
       });
       return attempt;
     });

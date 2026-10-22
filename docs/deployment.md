@@ -1,8 +1,12 @@
 # Deployment
 
-Status: production-mode local HTTPS deployment rehearsed; public hosting and real-provider staging remain external gates.
+Current deployment: https://app.trayza.tech (customer) and https://api.trayza.tech (restricted API), managed by `/opt/production/trayza/compose.yaml`. Eat & Drink is imported with its menu and 12 QR tables; table ordering is enabled with payment at the cashier. See [Eat & Drink release evidence and handoff](eat-and-drink.md).
 
-Local dependencies: npm run dev:infra. Project name unified-food-hall, isolated volumes and loopback ports 25432/26379. Public staging/production not configured. Require HTTPS/domain/secret manager/private data services and versioned release with migration rollback evidence. Do not deploy this local-password Compose file to production.
+The bilingual landing page, plan enquiries and interactive demo were deployed to https://trayza.tech on 21 October 2026. Staff and restaurant links use the application host. See [marketing release evidence, image versions and rollback configuration](marketing.md#production-release--21-october-2026). Recurring subscription billing remains assisted.
+
+The billing application was deployed on 22 October 2026. Platform administrators can add Stripe credentials at https://app.trayza.tech/billing-settings. See [billing deployment evidence and rollback configuration](marketing.md#production-billing-release--22-october-2026). Self-service subscriptions are deployed at https://app.trayza.tech/subscribe and have passed real Stripe sandbox acceptance. The configured key and billing mode are sandbox; live API/webhook credentials and a deliberate switch of API/worker billing mode are required for real charges. See [self-service deployment evidence](marketing.md#production-self-service-release--22-october-2026).
+
+Local dependencies: npm run dev:infra. Project name unified-food-hall, isolated volumes and loopback ports 25432/26379. The production deployment uses separate private data services and secrets under `/etc/trayza/`; local development is isolated. Require HTTPS/domain/secret manager/private data services and versioned release with migration rollback evidence. Do not deploy this local-password Compose file to production.
 
 ## Staff lifecycle configuration
 
@@ -40,4 +44,4 @@ The edge pins Caddy and Go dependencies; the PostgreSQL image keeps the upstream
 
 Application rollback: close new ordering in the venue UI, retain existing kitchen service, take an encrypted backup, record current image IDs and restore the previously tested backend/web image references in the Compose environment. Run `up -d --wait api worker web edge` and verify readiness, staff access and open-order convergence. Only use this for schema-compatible changes. Never run destructive down-migrations over captured transactions. For an incompatible migration, restore into a separate database and compare all provider captures/refunds since the backup before changing traffic; follow the recovery runbook. A database rollback is not permission to repeat a charge. Keep old images until the service and reconciliation rehearsal passes.
 
-The CI workflows execute builds/tests/security checks when pushed to a configured Git host. No repository remote, registry or deployment account has been supplied, so no remote CI/CD execution or Internet publication is claimed.
+The CI workflows execute builds/tests/security checks when pushed to a configured Git host. Remote CI/CD is not configured in this checkout. The Eat & Drink customer release was built, scanned, backed up and deployed directly on the existing Trayza host; its production acceptance is recorded in the restaurant handoff.

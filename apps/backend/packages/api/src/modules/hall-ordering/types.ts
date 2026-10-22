@@ -47,6 +47,7 @@ export type PublicVendor = {
   status: "open" | "busy" | "closed";
   accepting_orders: boolean;
   payment_ready?: boolean;
+  payment_method?: "cashier" | "online";
   prep_minutes: number;
   table_delivery: boolean;
   pickup: boolean;
@@ -95,6 +96,7 @@ export type CartQuotedLine = CartInputLine & {
   issues: string[];
 };
 export type CartQuote = {
+  payment_method?: "cashier" | "online";
   payment_configuration_id?: string | null;
   service_fee_vat_fils?: number;
   policy?: {

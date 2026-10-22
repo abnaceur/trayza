@@ -34,7 +34,7 @@ const step = createStep(
         );
       const expiry = Math.min(
         Date.now() + 72 * 3600000,
-        new Date(order.paid_at).getTime() + 7 * 86400000,
+        new Date(order.created_at).getTime() + 7 * 86400000,
       );
       if (expiry <= Date.now())
         throw new MedusaError(

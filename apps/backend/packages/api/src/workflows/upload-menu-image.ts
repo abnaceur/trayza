@@ -1,3 +1,4 @@
+import { requireBillingFeature } from "../lib/billing/access";
 import { mkdir, writeFile, unlink } from "node:fs/promises";
 import path from "node:path";
 import { randomUUID, createHash } from "node:crypto";
@@ -62,6 +63,7 @@ const upload = createStep(
         .first())
     )
       throw forbidden();
+    await requireBillingFeature(db, d.vendor_id, "menu");
     const source = Buffer.from(d.base64, "base64");
     const jpeg = source[0] === 0xff && source[1] === 0xd8 && source[2] === 0xff;
     const png = source

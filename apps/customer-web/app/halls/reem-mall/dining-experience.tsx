@@ -107,9 +107,8 @@ export function DiningExperience({
             payment.
           </p>
           <p>
-            {hallName} research menus remain closed until restaurant approval
-            and hall setup are complete. No demo basket is submitted as a real
-            order.
+            Use the QR from your own table at {hallName} so the restaurant can
+            deliver your order to the right place.
           </p>
           <label htmlFor="table-qr">Table QR link</label>
           <input

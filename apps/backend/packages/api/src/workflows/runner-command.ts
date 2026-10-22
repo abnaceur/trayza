@@ -153,7 +153,8 @@ const step = createStep(
       const all = await trx("hall_vendor_order")
           .where({ master_id: master.id })
           .select("status"),
-        state = masterState(all.map((r) => r.status as VendorState));
+        aggregate = masterState(all.map((r) => r.status as VendorState)),
+        state = master.payment_status === "unpaid" && aggregate === "PAID" ? "PLACED" : aggregate;
       await trx("hall_master_order")
         .where({ id: master.id })
         .update({

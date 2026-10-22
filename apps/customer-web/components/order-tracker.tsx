@@ -198,6 +198,7 @@ export default function OrderTracker({ id }: { id: string }) {
                   : order.table_label}
             </p>
             <Badge tone="success">{stateLabel(order.status, ar)}</Badge>
+            {order.payment_method === "cashier" && <p className="cashier-notice">{order.payment_status === "paid" ? t("Payment received at the cashier. Thank you!", "تم استلام الدفع عند الكاشير. شكراً لك!") : ["CANCELLED", "REJECTED"].includes(order.status) ? t("Order cancelled. No payment was collected.", "تم إلغاء الطلب. لم يتم تحصيل أي مبلغ.") : t("Your order has been sent to the kitchen. Please pay at the cashier.", "تم إرسال طلبك إلى المطبخ. يرجى الدفع عند الكاشير.")}</p>}
             {order.demo && (
               <p className="ui-banner">
                 {t(
@@ -231,7 +232,7 @@ export default function OrderTracker({ id }: { id: string }) {
               </Button>
             )}
             <Button variant="ghost" onClick={() => window.print()}>
-              {t("Print receipt", "طباعة الإيصال")}
+              {order.payment_status === "unpaid" ? t("Print order summary", "طباعة ملخص الطلب") : t("Print receipt", "طباعة الإيصال")}
             </Button>
           </div>
           <div className="tracking-kitchens">
@@ -315,7 +316,7 @@ export default function OrderTracker({ id }: { id: string }) {
           </div>
           <Card className="tracking-receipt">
             <h2>
-              {order.document?.kind === "tax_invoice"
+              {order.document?.kind === "order_summary" ? t("Order summary · Payment due", "ملخص الطلب · بانتظار الدفع") : order.document?.kind === "tax_invoice"
                 ? t("Tax invoice", "فاتورة ضريبية")
                 : t("Payment receipt", "إيصال الدفع")}
             </h2>
@@ -351,7 +352,7 @@ export default function OrderTracker({ id }: { id: string }) {
                 dateStyle: "medium",
                 timeStyle: "short",
                 timeZone: "Asia/Dubai",
-              }).format(new Date(order.paid_at))}
+              }).format(new Date(order.placed_at || order.paid_at))}
             </p>
             <dl className="ui-breakdown">
               <div>

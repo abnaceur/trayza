@@ -18,6 +18,8 @@ const HallVendorMenu = model.define("hall_vendor_menu", {
   paused_until: model.dateTime().nullable(),
   pause_reason: model.text().default(""),
   closed: model.boolean().default(false),
+  checkout_mode: model.enum(["online", "cashier"]).default("online"),
+  cashier_menu_hash: model.text().nullable(),
   closed_dates: model.json().default([] as unknown as Record<string, unknown>),
   hours: model.json().default({}),
   table_delivery: model.boolean().default(true),

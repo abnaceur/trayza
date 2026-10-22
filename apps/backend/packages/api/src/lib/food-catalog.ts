@@ -5,8 +5,10 @@ import { qrContext } from "./qr-context";
 import { isOpenAt } from "./venue-schema";
 import { MedusaError } from "@medusajs/framework/utils";
 import type { FoodItem } from "./menu-schema";
+import { cashierAuthorized } from "./cashier-menu";
 import { menuApprovalRequired } from "./menu-review";
 import { restaurantPaymentReady } from "./payments/catalog-readiness";
+import { locationFeatureMap } from "./billing/access";
 export async function publicFoodCatalog(
   container: MedusaContainer,
   venueId: string,
@@ -66,6 +68,7 @@ async function catalogForContext(
     })
     .select("v.id");
   const ids = vendors.map((v) => v.id);
+  const subscriptionFeatures = await locationFeatureMap(db, ids);
   const [profiles, categories, items, assets]: [
     any[],
     { id: string; vendor_id: string; name: string; name_ar: string; position: number }[],
@@ -89,7 +92,6 @@ async function catalogForContext(
       .whereNull("deleted_at")
       .orderBy("position"),
     db("hall_food_item")
-      .modify((query) => { if (options.summary) query.whereRaw("false"); })
       .whereIn("vendor_id", ids)
       .where({ active: true })
       .whereNull("deleted_at")
@@ -130,13 +132,15 @@ async function catalogForContext(
     },
     table: { label: context.table.label, label_ar: context.table.label_ar },
     ordering_open: context.ordering_open,
-    references,
+    references: references.filter(r => subscriptionFeatures.get(r.vendor_id)?.includes("menu")),
     vendors: profiles.map((p) => {
-      const paymentReady = restaurantPaymentReady(paymentConfigurations, p.vendor_id, process.env.NODE_ENV, process.env.HALL_ENABLE_MOCK === "true");
+      const cashier = cashierAuthorized(p, items);
+      const paymentReady = cashier || (p.checkout_mode !== "cashier" && restaurantPaymentReady(paymentConfigurations, p.vendor_id, process.env.NODE_ENV, process.env.HALL_ENABLE_MOCK === "true"));
       const closed =
+          !subscriptionFeatures.get(p.vendor_id)?.includes("ordering") ||
           !paymentReady ||
           p.closed ||
-          (menuApprovalRequired() && p.review_status !== "approved") ||
+          (!cashier && menuApprovalRequired() && p.review_status !== "approved") ||
           !isOpenAt(p.hours, new Date(), p.closed_dates || []) ||
           !context.ordering_open,
         paused = p.paused_until && new Date(p.paused_until).getTime() > now,
@@ -160,7 +164,9 @@ async function catalogForContext(
         accent_color: p.appearance?.accent_color || null,
         status: closed ? "closed" : paused ? "busy" : "open",
         accepting_orders: !closed && !paused,
+        subscription_ordering: !!subscriptionFeatures.get(p.vendor_id)?.includes("ordering"),
         payment_ready: paymentReady,
+        payment_method: p.checkout_mode === "cashier" ? "cashier" : "online",
         prep_minutes: prep,
         table_delivery:
           p.table_delivery && (context.profile?.table_delivery ?? true),
@@ -169,7 +175,7 @@ async function catalogForContext(
         pickup_instructions_ar: p.pickup_instructions_ar,
       };
     }),
-    categories: categories.map((c) => ({
+    categories: categories.filter(c => subscriptionFeatures.get(c.vendor_id)?.includes("menu")).map((c) => ({
       id: c.id,
       vendor_id: c.vendor_id,
       name: c.name,
@@ -177,7 +183,7 @@ async function catalogForContext(
       position: c.position,
     })),
     items: items
-      .filter((i) => categoryIds.has(i.category_id))
+      .filter((i) => categoryIds.has(i.category_id) && subscriptionFeatures.get(i.vendor_id)?.includes("menu"))
       .map((i) => ({
         id: i.id,
         vendor_id: i.vendor_id,

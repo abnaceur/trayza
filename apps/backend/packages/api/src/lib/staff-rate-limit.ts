@@ -17,6 +17,7 @@ export function staffRateLimit(
       window = Math.floor(now / 900000);
     const path = req.originalUrl.split("?")[0];
     const reset = path.endsWith("reset-request");
+    const signup = path.endsWith("subscribe-register");
     const body = req.body as { email?: unknown; token?: unknown };
     const email =
       typeof body?.email === "string"
@@ -28,14 +29,14 @@ export function staffRateLimit(
     );
     const values: Array<[string, number]> = [
       [
-        `ip:${req.socket.remoteAddress || "unknown"}:${reset ? "reset" : "auth"}`,
-        reset ? 60 : 300,
+        `ip:${req.socket.remoteAddress || "unknown"}:${reset ? "reset" : signup ? "signup" : "auth"}`,
+        reset ? 60 : signup ? 40 : 300,
       ],
     ];
     if (email)
       values.push([
-        `email:${email}:${reset ? "reset" : "auth"}`,
-        reset ? 3 : 20,
+        `email:${email}:${reset ? "reset" : signup ? "signup" : "auth"}`,
+        reset ? 3 : signup ? 8 : 20,
       ]);
     for (const [value, limit] of values) {
       const id = createHmac("sha256", key)

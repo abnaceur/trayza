@@ -6,10 +6,11 @@ import { Button, Badge, Card, Dialog, Field } from "@hall/ui";
 import {
   operationCall,
   OperationError,
-  readAllOrders,
   stateLabel,
   opMessage,
 } from "../lib/operations-client";
+import { Pagination, usePage } from "./pagination";
+import KitchenOrderCard from "./kitchen-order-card";
 import { useServiceSession } from "./use-service-session";
 import { useOperationQueue } from "./use-operation-queue";
 type Vendor = { id: string; venue_id: string; name: string };
@@ -37,9 +38,15 @@ export default function KitchenDisplay() {
     } | null>(null),
     [reason, setReason] = useState(""),
     [minutes, setMinutes] = useState(15);
+  const paging = usePage(vendorId + ":" + tab);
+  const [total, setTotal] = useState(0), [totals, setTotals] = useState<Record<string, number>>({});
+  const [menuSearch, setMenuSearch] = useState("");
+  const menuPaging = usePage(vendorId + ":" + menuSearch);
+  const queryKey = `${vendorId}:${tab}:${paging.page}`;
+  const currentQuery = useRef(queryKey);
+  currentQuery.current = queryKey;
   const audio = useRef<AudioContext | null>(null),
     known = useRef(new Set<string>()),
-    fetching = useRef(false),
     device = useRef(""),
     lastHeartbeat = useRef(0),
     testEvent = useRef(""),
@@ -49,11 +56,14 @@ export default function KitchenDisplay() {
     scope = { venue_id: vendor?.venue_id || "", vendor_id: vendorId };
   currentVendor.current = vendorId;
   const refresh = async () => {
-    if (!vendor || fetching.current) return;
-    fetching.current = true;
+    if (!vendor) return;
     try {
-      const rows = await readAllOrders("orders", scope);
-      if (currentVendor.current !== vendorId) return;
+      const result = await operationCall("orders", { ...scope, status: tab, limit: paging.size, offset: paging.offset });
+      if (currentQuery.current !== queryKey) return;
+      const rows: any[] = result.orders;
+      setTotal(result.pagination.total);
+      setTotals(result.totals);
+      if (paging.page > 1 && paging.offset >= result.pagination.total) { paging.setPage(Math.max(1, Math.ceil(result.pagination.total / paging.size))); return; }
       const unseen = rows.filter(
         (o) => o.status === "NEW" && !known.current.has(o.id),
       );
@@ -67,7 +77,7 @@ export default function KitchenDisplay() {
         oscillator.start();
         oscillator.stop(audio.current.currentTime + 0.3);
       }
-      known.current = new Set(rows.map((o) => o.id));
+      rows.forEach((o) => known.current.add(o.id));
       setOrders(rows);
       setConnected(true);
       setError(0);
@@ -78,6 +88,7 @@ export default function KitchenDisplay() {
           label: "Kitchen tablet",
           seen: rows.slice(0, 100).map((o) => o.id),
         });
+        if (currentQuery.current !== queryKey) return;
         if (
           heartbeat.test_event &&
           heartbeat.test_event !== testEvent.current
@@ -100,10 +111,9 @@ export default function KitchenDisplay() {
           late_seconds: heartbeat.late_seconds,
         });
         lastHeartbeat.current = Date.now();
-        const nextMenu = await operationCall("menu", scope);
-        if (currentVendor.current === vendorId) setMenu(nextMenu);
       }
     } catch (e) {
+      if (currentQuery.current !== queryKey) return;
       const code = e instanceof OperationError ? e.status : 503;
       setConnected(false);
       setError(code);
@@ -111,8 +121,6 @@ export default function KitchenDisplay() {
         setOrders([]);
         setMenu(null);
       }
-    } finally {
-      fetching.current = false;
     }
   };
   useServiceSession(renew);
@@ -163,8 +171,6 @@ export default function KitchenDisplay() {
   }, [ar]);
   useEffect(() => {
     setOrders([]);
-    setMenu(null);
-    known.current.clear();
     lastHeartbeat.current = 0;
     void refresh();
     const tick = setInterval(() => {
@@ -180,7 +186,24 @@ export default function KitchenDisplay() {
       window.removeEventListener("offline", offline);
       window.removeEventListener("online", online);
     };
-  }, [vendorId, sound]);
+  }, [vendorId, sound, paging.page, tab]);
+  useEffect(() => { known.current.clear(); setMenu(null); }, [vendorId]);
+  useEffect(() => {
+    let current = true;
+    const load = () => {
+      if (vendor) void operationCall("menu", { ...scope, limit: menuPaging.size, offset: menuPaging.offset, q: menuSearch }).then(value => {
+        if (!current) return;
+        if (menuPaging.page > 1 && menuPaging.offset >= value.pagination.total) {
+          menuPaging.setPage(Math.max(1, Math.ceil(value.pagination.total / menuPaging.size)));
+          return;
+        }
+        setMenu(value);
+      }).catch(() => {});
+    };
+    load();
+    const timer = setInterval(load, 5000);
+    return () => { current = false; clearInterval(timer); };
+  }, [vendorId, menuSearch, menuPaging.page]);
   const act = (o: any, status: string, why?: string) =>
     queue.enqueue("order-save", {
       id: o.id,
@@ -339,6 +362,9 @@ export default function KitchenDisplay() {
                 ? t("Resume ordering", "استئناف الطلبات")
                 : t("Pause for 15 minutes", "إيقاف لمدة ١٥ دقيقة")}
             </Button>
+            <Field label={t("Search menu items", "البحث في المنتجات")}>
+              <input type="search" value={menuSearch} onChange={e => setMenuSearch(e.target.value)} placeholder={t("Search all items…", "ابحث في كل المنتجات…")} />
+            </Field>
             <Field label={t("Mark an item sold out", "تحديد منتج نافد")}>
               <select
                 value=""
@@ -369,6 +395,7 @@ export default function KitchenDisplay() {
                   ))}
               </select>
             </Field>
+            <Pagination page={menuPaging.page} total={menu.pagination.total} onChange={menuPaging.setPage} ar={ar} disabled={!!queue.pending} label={t("Menu item pages", "صفحات المنتجات")} />
           </>
         )}
       </div>
@@ -387,165 +414,41 @@ export default function KitchenDisplay() {
                   ? t("Completed", "المكتملة")
                   : stateLabel(state, ar)}{" "}
               ·{" "}
-              {
-                orders.filter((o) =>
-                  state === "active"
-                    ? !done.includes(o.status)
-                    : state === "completed"
-                      ? done.includes(o.status)
-                      : o.status === state,
-                ).length
-              }
+              {totals[state] || 0}
             </Button>
           ),
         )}
       </nav>
+      <Pagination page={paging.page} total={total} onChange={paging.setPage} ar={ar} disabled={!!queue.pending} />
       <div className="kds-live-grid">
         {visible.map((o) => {
           const age = Math.max(
               0,
-              Math.floor((now - Date.parse(o.paid_at)) / 60000),
+              Math.floor((now - Date.parse(o.placed_at || o.paid_at)) / 60000),
             ),
             late =
               !done.includes(o.status) &&
               (o.status === "NEW"
-                ? (now - Date.parse(o.paid_at)) / 1000 >
+                ? (now - Date.parse(o.placed_at || o.paid_at)) / 1000 >
                   thresholds.acknowledgement_seconds
                 : age > o.prep_minutes + thresholds.late_seconds / 60);
           return (
-            <Card key={o.id} className={`live-ticket ${late ? "late" : ""}`}>
-              <header>
-                <h2>#{o.number}</h2>
-                <Badge
-                  tone={
-                    o.status === "NEW"
-                      ? "warning"
-                      : o.status === "READY"
-                        ? "success"
-                        : ""
-                  }
-                >
-                  {stateLabel(o.status, ar)}
-                </Badge>
-              </header>
-              <strong>
-                {o.fulfillment === "pickup"
-                  ? t("Counter pickup", "استلام من المطعم")
-                  : ar
-                    ? o.table_label_ar
-                    : o.table_label}
-              </strong>
-              <p className="ticket-age">
-                {t(
-                  `${age} min since payment · estimate ${o.prep_minutes} min`,
-                  `${age} دقيقة منذ الدفع · التقدير ${o.prep_minutes} دقيقة`,
-                )}{" "}
-                {late && <strong>{t("Late", "متأخر")}</strong>}
-              </p>
-              <ul className="ticket-items">
-                {o.lines.map((l: any) => (
-                  <li key={l.line_id}>
-                    <strong>
-                      {l.quantity} × {ar ? l.name_ar : l.name}
-                    </strong>
-                    <p>
-                      {l.modifiers
-                        .map((m: any) => (ar ? m.name_ar : m.name))
-                        .join(" · ")}
-                    </p>
-                    {l.notes && (
-                      <p className="ticket-note">
-                        {t("Note:", "ملاحظة:")} {l.notes}
-                      </p>
-                    )}
-                  </li>
-                ))}
-              </ul>
-              <div className="ticket-actions">
-                {o.status === "NEW" && (
-                  <>
-                    <Button
-                      disabled={!!queue.pending}
-                      onClick={() => void act(o, "ACCEPTED")}
-                    >
-                      {t("Accept order", "قبول الطلب")}
-                    </Button>
-                    <Button
-                      variant="danger"
-                      disabled={!!queue.pending}
-                      onClick={() => {
-                        setDialog({ order: o, kind: "reject" });
-                        setReason("");
-                      }}
-                    >
-                      {t("Reject", "رفض")}
-                    </Button>
-                  </>
-                )}
-                {o.status === "ACCEPTED" && (
-                  <Button
-                    disabled={!!queue.pending}
-                    onClick={() => void act(o, "PREPARING")}
-                  >
-                    {t("Start preparing", "بدء التحضير")}
-                  </Button>
-                )}
-                {o.status === "PREPARING" && (
-                  <Button
-                    disabled={!!queue.pending}
-                    onClick={() => void act(o, "READY")}
-                  >
-                    {t("Mark ready", "تحديد كجاهز")}
-                  </Button>
-                )}
-                {o.status === "READY" && o.fulfillment === "pickup" && (
-                  <Button
-                    disabled={!!queue.pending}
-                    onClick={() => void act(o, "COLLECTED")}
-                  >
-                    {t("Confirm collected", "تأكيد الاستلام")}
-                  </Button>
-                )}
-                {!done.includes(o.status) && (
-                  <Button
-                    variant="ghost"
-                    disabled={!!queue.pending}
-                    onClick={() => {
-                      setDialog({ order: o, kind: "estimate" });
-                      setMinutes(o.prep_minutes);
-                      setReason("");
-                    }}
-                  >
-                    {t("Adjust time", "تعديل الوقت")}
-                  </Button>
-                )}
-                <Button
-                  variant="ghost"
-                  disabled={!!queue.pending}
-                  onClick={() => {
-                    setDialog({ order: o, kind: "request" });
-                    setReason("");
-                  }}
-                >
-                  {t("Request refund or cancellation", "طلب استرداد أو إلغاء")}
-                </Button>
-                <Button
-                  variant="ghost"
-                  onClick={(e) => {
-                    const ticket = e.currentTarget.closest(
-                      ".live-ticket",
-                    ) as HTMLElement;
-                    ticket.dataset.printSelected = "true";
-                    document.body.dataset.printTicket = o.id;
-                    window.print();
-                    delete document.body.dataset.printTicket;
-                    delete ticket.dataset.printSelected;
-                  }}
-                >
-                  {t("Print ticket", "طباعة التذكرة")}
-                </Button>
-              </div>
-            </Card>
+            <KitchenOrderCard
+              key={o.id}
+              order={o}
+              ar={ar}
+              age={age}
+              late={late}
+              completed={done.includes(o.status)}
+              disabled={!!queue.pending}
+              pending={queue.pending?.body.id === o.id}
+              onTransition={(status) => void act(o, status)}
+              onDialog={(kind) => {
+                setDialog({ order: o, kind });
+                setReason("");
+                if (kind === "estimate") setMinutes(o.prep_minutes);
+              }}
+            />
           );
         })}
       </div>
@@ -575,8 +478,8 @@ export default function KitchenDisplay() {
           <h2>{t("You’re all caught up.", "أنت على اطلاع بكل الطلبات.")}</h2>
           <p>
             {t(
-              "New paid orders will appear here automatically.",
-              "ستظهر الطلبات المدفوعة الجديدة هنا تلقائياً.",
+              "New orders will appear here automatically.",
+              "ستظهر الطلبات الجديدة هنا تلقائياً.",
             )}
           </p>
         </Card>

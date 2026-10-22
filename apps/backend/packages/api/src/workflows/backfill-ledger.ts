@@ -11,6 +11,7 @@ const step = createStep(
   async (input: { limit?: number }, { container }) => {
     const db = accessDb(container),
       orders = await db("hall_master_order as o")
+        .where("o.payment_status", "paid")
         .whereNotExists(
           db("hall_ledger_journal as j")
             .select("j.id")

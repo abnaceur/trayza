@@ -4,7 +4,7 @@ const HallPaymentAttempt = model.define("hall_payment_attempt", {
   cart_id: model.text(),
   session_id: model.text(),
   venue_id: model.text(),
-  provider: model.enum(["mock", "tap"]),
+  provider: model.enum(["mock", "tap", "cashier"]),
   configuration_id: model.text().nullable(),
   status: model
     .enum(["created", "pending", "captured", "failed", "cancelled", "review"])

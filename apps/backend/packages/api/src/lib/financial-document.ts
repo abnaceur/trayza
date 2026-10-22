@@ -17,13 +17,13 @@ export function financialDocument(
       /^\d{15}$/.test(s.merchant_trn) &&
       order.amount_fils <= 1000000;
   return {
-    kind: tax ? "tax_invoice" : "receipt",
-    number: `${tax ? "INV" : "RCPT"}-${order.number}`,
+    kind: order.payment_status === "unpaid" ? "order_summary" : tax ? "tax_invoice" : "receipt",
+    number: `${order.payment_status === "unpaid" ? "ORDER" : tax ? "INV" : "RCPT"}-${order.number}`,
     supplier: s?.merchant_legal_name || attempt.snapshot.venue.name,
     address: s?.merchant_address || "",
     trn: s?.merchant_trn || "",
     support_email: s?.merchant_support_email || "",
-    issued_at: order.paid_at,
+    issued_at: order.paid_at || order.created_at,
     vat_fils: order.quote.vat_fils + (order.quote.service_fee_vat_fils || 0),
     credits: journals.map((j) => ({
       number: `CN-${j.refund_id}`,

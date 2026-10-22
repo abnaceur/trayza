@@ -70,8 +70,14 @@ export async function staffCall(
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
-  if (!r.ok) throw new Error(String(r.status));
-  return r.json();
+  const data = await r.json();
+  if (!r.ok)
+    throw new Error(
+      data.code === "SUBSCRIPTION_FEATURE_REQUIRED"
+        ? data.code
+        : String(r.status),
+    );
+  return data;
 }
 
 export const nameFor = (

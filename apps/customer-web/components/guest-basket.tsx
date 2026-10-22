@@ -30,7 +30,7 @@ export default function GuestBasket({
   const t = (en: string, arabic: string) => (ar ? arabic : en),
     cart = view.cart,
     q = cart.quote,
-    policyUrl = `/policies?${new URLSearchParams({ lang: ar ? "ar" : "en", ...(q.payment_configuration_id ? { configuration_id: q.payment_configuration_id } : {}) })}`;
+    policyUrl = `/policies?${new URLSearchParams({ lang: ar ? "ar" : "en", ...(q.payment_method === "cashier" ? { payment: "cashier" } : {}), ...(q.payment_configuration_id ? { configuration_id: q.payment_configuration_id } : {}) })}`;
   const [review, setReview] = useState(false),
     [name, setName] = useState(cart.contact.name),
     [phone, setPhone] = useState(cart.contact.phone),
@@ -217,6 +217,7 @@ export default function GuestBasket({
           }}
         >
           <h3>{t("Your order details", "تفاصيل طلبك")}</h3>
+          {q.payment_method === "cashier" && <p className="cashier-notice">{t("Pay at the cashier. Your order goes straight to the kitchen when you place it. No online payment is required.", "ادفع عند الكاشير. يُرسل طلبك مباشرةً إلى المطبخ عند تأكيده. لا يلزم الدفع عبر الإنترنت.")}</p>}
           <p>
             {t(
               "No account needed. Contact details are optional.",
@@ -297,7 +298,7 @@ export default function GuestBasket({
             )}
           </label>
           <Button type="submit" disabled={busy || !q.valid || !terms}>
-            {t("Continue to payment", "المتابعة إلى الدفع")}
+            {q.payment_method === "cashier" ? t("Place order · Pay at cashier", "تأكيد الطلب · الدفع عند الكاشير") : t("Continue to payment", "المتابعة إلى الدفع")}
           </Button>
 
         </form>

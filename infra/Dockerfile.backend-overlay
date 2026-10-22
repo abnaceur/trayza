@@ -1,0 +1,6 @@
+# Reuse the deployed dependency layer only when backend manifests are unchanged.
+# Context: a clean copy of the freshly compiled .medusa/server directory.
+# Pin BASE_IMAGE to the previously scanned runtime's immutable image ID.
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+COPY --chown=node:node server/ /app/apps/backend/packages/api/.medusa/server/

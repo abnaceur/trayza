@@ -99,7 +99,8 @@ export async function quoteCart(
     connection || accessDb(container), cart.venue_id,
     vendors.length === 1 ? vendors[0].id : null,
   );
-  const settings = configuration?.settings;
+  const cashier = vendors.length === 1 && catalog.vendors.find(v => v.id === vendors[0].id)?.payment_method === "cashier";
+  const settings = cashier ? null : configuration?.settings;
   const fee = priceFoodSelection(
     {
       price_fils: settings?.service_fee_fils || 0,
@@ -119,7 +120,8 @@ export async function quoteCart(
   if (total_fils > 100000000) issues.push("ORDER_LIMIT_EXCEEDED");
   const snapshot = {
     currency: "AED",
-    payment_configuration_id: configuration?.id || null,
+    payment_method: cashier ? "cashier" as const : "online" as const,
+    payment_configuration_id: cashier ? null : configuration?.id || null,
     service_fee_vat_fils: lines.length ? fee.vat_fils : 0,
     policy: settings
       ? {

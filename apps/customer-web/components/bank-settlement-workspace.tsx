@@ -1,4 +1,5 @@
 "use client";
+import { RemoteList } from "./pagination";
 import { useEffect, useState, useRef } from "react";
 import { Button, Card, Field, Money } from "@hall/ui";
 import { staffCall } from "../lib/menu-types";
@@ -165,7 +166,7 @@ export default function BankSettlementWorkspace() {
               )}
             </p>
           )}
-          {availableStatements.map((s) => (
+          <RemoteList<any> operation="bank-settlements" scope={{ venue_id: venue }} field="statements" refreshKey={availableStatements} ar={ar} render={(s) => (
             <p key={s.id} style={{ overflowWrap: "anywhere" }}>
               {s.reference} ·{" "}
               <Money amount={s.net_fils} locale={ar ? "ar" : "en"} />{" "}
@@ -180,7 +181,7 @@ export default function BankSettlementWorkspace() {
                 {t("Use this statement", "استخدام هذا الكشف")}
               </Button>
             </p>
-          ))}
+          )} />
         </Card>
         <form
           onSubmit={(e) => {
@@ -272,7 +273,7 @@ export default function BankSettlementWorkspace() {
             </Button>
           </Card>
         </form>
-        {records.map((r) => (
+        <RemoteList<any> operation="bank-settlements" scope={{ venue_id: venue }} field="records" refreshKey={records} ar={ar} render={(r) => (
           <Card key={r.id}>
             <h2>{r.reference}</h2>
             <p>
@@ -312,7 +313,7 @@ export default function BankSettlementWorkspace() {
               </div>
             )}
           </Card>
-        ))}
+        )} />
       </div>
     </main>
   );

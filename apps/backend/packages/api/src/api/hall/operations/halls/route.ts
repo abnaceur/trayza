@@ -1,3 +1,4 @@
+import { listPagination } from "../../../../lib/list-pagination";
 import type { AuthenticatedMedusaRequest, MedusaResponse } from "@medusajs/framework/http";
 import { MedusaError } from "@medusajs/framework/utils";
 import { requirePermission } from "../../../../lib/staff-access";
@@ -6,12 +7,15 @@ import { createHall, createHallSchema } from "../../../../workflows/create-hall"
 
 export async function GET(req: AuthenticatedMedusaRequest, res: MedusaResponse) {
   await requirePermission(req, "platform.manage", { venueId: null, vendorId: null });
-  const halls = await accessDb(req.scope)("hall_venue as v")
+  const page = listPagination(req.query);
+  const query = accessDb(req.scope)("hall_venue as v")
     .leftJoin("hall_venue_profile as p", "p.venue_id", "v.id")
-    .whereNull("v.deleted_at").orderBy("v.name")
+    .whereNull("v.deleted_at");
+  const total = Number((await query.clone().count({ count: "v.id" }).first())?.count || 0);
+  const halls = await query.orderBy("v.name").orderBy("v.id").limit(page.limit).offset(page.offset)
     .select("v.id", "v.name", "v.active", "p.name_ar", "p.ordering_open");
   res.setHeader("Cache-Control", "no-store");
-  res.json({ halls });
+  res.json({ halls, pagination: { total, limit: page.limit, offset: page.offset } });
 }
 export async function POST(req: AuthenticatedMedusaRequest, res: MedusaResponse) {
   const data = createHallSchema.safeParse(req.body);

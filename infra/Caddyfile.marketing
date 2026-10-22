@@ -1,0 +1,16 @@
+# Optional: import this file from Caddyfile after setting HALL_MARKETING_HOST.
+# Route the apex marketing host to the same web image. App links stay on the
+# existing application host, where staff cookies and origin checks are scoped.
+{$HALL_MARKETING_HOST} {
+  encode zstd gzip
+  request_body {
+    max_size 12KB
+  }
+  @marketing path / /demo /marketing-privacy /api/enquiries /api/billing-plans /_next/* /brand/* /images/trayza-shared-table.webp /icons/* /sw.js /offline.html /offline.css
+  handle @marketing {
+    reverse_proxy web:3100
+  }
+  handle {
+    redir {$HALL_WEB_ORIGIN}{uri} 302
+  }
+}

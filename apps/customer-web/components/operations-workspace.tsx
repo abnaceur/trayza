@@ -1,4 +1,5 @@
 "use client";
+import { Pagination, usePage, PaginatedList } from "./pagination";
 import { nameFor } from "../lib/menu-types";
 import { useHallLanguage } from "./use-hall-language";
 import AnalyticsPanel from "./analytics-panel";
@@ -29,6 +30,7 @@ export default function OperationsWorkspace() {
     [values, setValues] = useState<any>({}),
     [reason, setReason] = useState(""),
     [notice, setNotice] = useState("");
+  const paging = usePage(venue + date + vendor + status + search);
   const t = (en: string, a: string) => (ar ? a : en),
     request = useRef<{ hash: string; key: string } | null>(null),
     generation = useRef(0);
@@ -55,20 +57,8 @@ export default function OperationsWorkspace() {
     if (!venue) return;
     const gen = ++generation.current;
     try {
-      const r = await staffCall("overview", { venue_id: venue, date });
-      let cursor = r.next_cursor;
-      const seen = new Set<string>();
-      while (cursor) {
-        if (seen.has(cursor)) throw Error("pagination");
-        seen.add(cursor);
-        const next = await staffCall("overview", {
-          venue_id: venue,
-          date,
-          cursor,
-        });
-        r.orders.push(...next.orders);
-        cursor = next.next_cursor;
-      }
+      const r = await staffCall("overview", { venue_id: venue, date, vendor_id: vendor, status, q: search, limit: paging.size, offset: paging.offset });
+      if (gen === generation.current && paging.page > 1 && paging.offset >= r.pagination.total) { paging.setPage(Math.max(1, Math.ceil(r.pagination.total / paging.size))); return; }
       if (gen === generation.current) {
         setData(r);
         setError("");
@@ -78,14 +68,14 @@ export default function OperationsWorkspace() {
     }
   };
   useEffect(() => {
-    setData(null);
     void refresh();
     const timer = setInterval(() => void refresh(), 15000);
     return () => {
       generation.current++;
       clearInterval(timer);
     };
-  }, [venue, date]);
+  }, [venue, date, vendor, status, search, paging.page]);
+  useEffect(() => { setData(null); setVendor(""); }, [venue]);
   const open = (d: any, v: any = {}) => {
     setDialog(d);
     setValues(v);
@@ -126,17 +116,7 @@ export default function OperationsWorkspace() {
       setBusy(false);
     }
   };
-  const orders =
-    data?.orders.filter(
-      (o: any) =>
-        (!vendor || o.vendors.some((v: any) => v.vendor_id === vendor)) &&
-        (!status ||
-          o.status === status ||
-          o.vendors.some((v: any) => v.status === status)) &&
-        `${o.number} ${o.table_label} ${o.table_label_ar} ${o.vendors.map((v: any) => v.name + " " + v.name_ar).join(" ")}`
-          .toLowerCase()
-          .includes(search.toLowerCase()),
-    ) || [];
+  const orders = data?.orders || [];
   const input = (
     key: string,
     label: string,
@@ -306,6 +286,7 @@ export default function OperationsWorkspace() {
               </Card>
             )}
             <div className="operations-grid">
+              <Pagination page={paging.page} total={data.pagination.total} onChange={paging.setPage} ar={ar} disabled={busy} />
               {orders.map((o: any) => (
                 <Card key={o.id}>
                   <div className="ops-actions">
@@ -409,7 +390,7 @@ export default function OperationsWorkspace() {
               </a>
             </div>
             <div className="operations-grid">
-              {data.vendors.map((v: any) => (
+              <PaginatedList items={data.vendors} ar={ar} resetKey={venue} render={(v: any) => (
                 <Card key={v.id}>
                   <h2>{ar ? v.name_ar : v.name}</h2>
                   <Badge tone={v.active ? "success" : "warning"}>
@@ -439,7 +420,7 @@ export default function OperationsWorkspace() {
                     </Button>
                   )}
                 </Card>
-              ))}
+              )} />
             </div>
           </>
         )}
@@ -504,11 +485,11 @@ export default function OperationsWorkspace() {
             </div>
             <Card>
               <h2>{t("Payment attempts", "محاولات الدفع")}</h2>
-              {data.metrics.payment_attempts.map((p: any) => (
+              <PaginatedList items={data.metrics.payment_attempts} ar={ar} resetKey={venue} render={(p: any) => (
                 <p key={p.status}>
                   {p.status}: {p.count}
                 </p>
-              ))}
+              )} />
               <p>
                 {t(
                   "Technical success compares captured and verified failed attempts, excluding issuer declines. Pending and cancelled attempts are shown separately. Uptime requires external monitoring.",
@@ -640,7 +621,7 @@ export default function OperationsWorkspace() {
                 {!data.requests.length && (
                   <p>{t("No open requests", "لا توجد طلبات مفتوحة")}</p>
                 )}
-                {data.requests.map((r: any) => (
+                <PaginatedList items={data.requests} ar={ar} resetKey={venue} render={(r: any) => (
                   <section key={r.id}>
                     <p>{r.reason}</p>
                     <p>{r.vendor_order_id}</p>
@@ -660,14 +641,14 @@ export default function OperationsWorkspace() {
                       </Button>
                     )}
                   </section>
-                ))}
+                )} />
               </Card>
               <Card>
                 <h2>{t("Delivery issues", "مشكلات التوصيل")}</h2>
                 {!data.issues.length && (
                   <p>{t("No open issues", "لا توجد مشكلات مفتوحة")}</p>
                 )}
-                {data.issues.map((r: any) => (
+                <PaginatedList items={data.issues} ar={ar} resetKey={venue} render={(r: any) => (
                   <section key={r.id}>
                     <p>{r.reason}</p>
                     {admin && (
@@ -683,7 +664,7 @@ export default function OperationsWorkspace() {
                       </Button>
                     )}
                   </section>
-                ))}
+                )} />
               </Card>
             </div>
             {[
@@ -703,7 +684,7 @@ export default function OperationsWorkspace() {
                 {!data[key].length && (
                   <p>{t("No pending failures", "لا توجد أعطال معلقة")}</p>
                 )}
-                {data[key].map((n: any) => (
+                <PaginatedList items={data[key]} ar={ar} resetKey={venue} render={(n: any) => (
                   <div className="ops-actions" key={n.id}>
                     <span>
                       {n.channel || t("Payment event", "حدث دفع")} · {n.status}{" "}
@@ -718,7 +699,7 @@ export default function OperationsWorkspace() {
                       </Button>
                     )}
                   </div>
-                ))}
+                )} />
               </Card>
             ))}
           </>
@@ -741,7 +722,7 @@ export default function OperationsWorkspace() {
                   </tr>
                 </thead>
                 <tbody>
-                  {data.audit.map((a: any) => (
+                  <PaginatedList items={data.audit} ar={ar} resetKey={venue} tableColumns={4} render={(a: any) => (
                     <tr key={a.id}>
                       <td>
                         {new Date(a.created_at).toLocaleString(
@@ -753,7 +734,7 @@ export default function OperationsWorkspace() {
                       <td>{a.actor_id}</td>
                       <td>{a.reason}</td>
                     </tr>
-                  ))}
+                  )} />
                 </tbody>
               </table>
             </div>

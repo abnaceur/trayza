@@ -14,6 +14,7 @@ const step = createStep(
     const db = accessDb(container),
       attempts = await db("hall_payment_attempt")
         .whereIn("status", ["created", "pending"])
+        .where(b => b.whereNot("provider", "cashier").orWhereNotExists(db("hall_master_order as m").select("m.id").whereRaw("m.attempt_id = hall_payment_attempt.id")))
         .where((b) =>
           b
             .whereNull("last_checked_at")

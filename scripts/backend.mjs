@@ -45,6 +45,7 @@ if (action === "test") {
   args = ["../../node_modules/typescript/bin/tsc", "--noEmit"];
 } else {
   const commands = {
+    "eat-and-drink": ["exec", "./src/scripts/bootstrap-eat-and-drink.ts"],
     "video-account": ["exec", "./src/scripts/stakeholder-video-account.ts"],
     "dev-ordering": ["exec", "./src/scripts/enable-development-ordering.ts"],
     "al-wahda-mall": ["exec", "./src/scripts/bootstrap-al-wahda-mall.ts"],

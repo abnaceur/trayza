@@ -28,3 +28,9 @@ apps/backend/packages/api/private/
 
 .hall-release/
 video/.work/
+
+# Reproducible PDF review renders and temporary image restoration sheets.
+data/eat-and-drink/pages/
+data/eat-and-drink/restoration/sheet-*.png
+data/eat-and-drink/restoration/generated/
+__pycache__/

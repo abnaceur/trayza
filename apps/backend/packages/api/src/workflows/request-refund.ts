@@ -62,6 +62,8 @@ const step = createStep(
         })
       )
         throw forbidden();
+      if (order.payment_status === "unpaid" || order.payment_method === "cashier")
+        throw new MedusaError(MedusaError.Types.CONFLICT, "REFUND_AT_CASHIER_REQUIRED");
       const hash = payloadHash({ actor, ...d }),
         previous = await trx("hall_refund")
           .where({ master_id: order.id, command_key: d.key })

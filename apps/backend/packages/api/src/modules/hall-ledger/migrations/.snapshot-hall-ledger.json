@@ -1,7 +1,5 @@
 {
-  "namespaces": [
-    "public"
-  ],
+  "namespaces": ["public"],
   "name": "public",
   "tables": [
     {
@@ -163,11 +161,7 @@
           "scale": null,
           "default": "'pending'",
           "comment": null,
-          "enumItems": [
-            "pending",
-            "verified",
-            "rejected"
-          ],
+          "enumItems": ["pending", "verified", "rejected"],
           "mappedType": "enum"
         },
         "recorded_by": {
@@ -281,9 +275,7 @@
         },
         {
           "keyName": "hall_bank_settlement_pkey",
-          "columnNames": [
-            "id"
-          ],
+          "columnNames": ["id"],
           "composite": false,
           "constraint": true,
           "primary": true,
@@ -380,7 +372,9 @@
             "venue_service_fee",
             "provider_fee_expense",
             "restaurant_provider_memo",
-            "restaurant_net_memo"
+            "restaurant_net_memo",
+            "restaurant_cashier_memo",
+            "restaurant_cashier_net_memo"
           ],
           "mappedType": "enum"
         },
@@ -479,9 +473,7 @@
         },
         {
           "keyName": "hall_ledger_entry_pkey",
-          "columnNames": [
-            "id"
-          ],
+          "columnNames": ["id"],
           "composite": false,
           "constraint": true,
           "primary": true,
@@ -571,11 +563,7 @@
           "scale": null,
           "default": null,
           "comment": null,
-          "enumItems": [
-            "capture",
-            "refund",
-            "provider_fee"
-          ],
+          "enumItems": ["capture", "refund", "provider_fee"],
           "mappedType": "enum"
         },
         "event_key": {
@@ -721,9 +709,7 @@
         },
         {
           "keyName": "hall_ledger_journal_pkey",
-          "columnNames": [
-            "id"
-          ],
+          "columnNames": ["id"],
           "composite": false,
           "constraint": true,
           "primary": true,
@@ -1055,9 +1041,7 @@
         },
         {
           "keyName": "hall_provider_statement_pkey",
-          "columnNames": [
-            "id"
-          ],
+          "columnNames": ["id"],
           "composite": false,
           "constraint": true,
           "primary": true,
@@ -1277,9 +1261,7 @@
         },
         {
           "keyName": "hall_settlement_period_pkey",
-          "columnNames": [
-            "id"
-          ],
+          "columnNames": ["id"],
           "composite": false,
           "constraint": true,
           "primary": true,

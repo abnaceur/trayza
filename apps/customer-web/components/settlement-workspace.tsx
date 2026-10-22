@@ -1,4 +1,5 @@
 "use client";
+import { Pagination, useCursorPages, PaginatedList } from "./pagination";
 import { nameFor } from "../lib/menu-types";
 import { useHallLanguage } from "./use-hall-language";
 import AnalyticsPanel from "./analytics-panel";
@@ -78,6 +79,8 @@ export default function SettlementWorkspace() {
       })
       .catch(() => setError("access"));
   }, []);
+  const paging = useCursorPages(venue + vendor + date);
+  const [nextCursor, setNextCursor] = useState<string | null>(null);
   const refresh = async () => {
     if (!venue) return;
     const version = ++refreshVersion.current;
@@ -88,21 +91,13 @@ export default function SettlementWorkspace() {
           date,
           ...(vendor ? { vendor_id: vendor } : {}),
         },
-        r = await staffCall("settlements", scope),
-        items: any[] = [];
-      let cursor: string | null = null;
-      do {
-        const page = await staffCall("finance", {
-          ...scope,
-          ...(cursor ? { cursor } : {}),
-        });
-        items.push(...page.orders);
-        cursor = page.next_cursor;
-      } while (cursor);
+        r = await staffCall("settlements", scope);
+      const orderPage = await staffCall("finance", { ...scope, limit: 24, ...(paging.cursor ? { cursor: paging.cursor } : {}) });
       if (version !== refreshVersion.current) return;
       setReport(r.report);
       setClosed(r.closed);
-      setOrders(items);
+      setOrders(orderPage.orders);
+      setNextCursor(orderPage.next_cursor);
       setError("");
     } catch {
       if (version === refreshVersion.current) setError("read");
@@ -114,7 +109,7 @@ export default function SettlementWorkspace() {
     setReport(null);
     setOrders([]);
     void refresh();
-  }, [venue, vendor, date]);
+  }, [venue, vendor, date, paging.cursor]);
   const open = (d: any) => {
     setDialog(d);
     setReason("");
@@ -425,14 +420,14 @@ export default function SettlementWorkspace() {
                         "لا توجد فروقات معلقة في كشف المزود لهذه القيود.",
                       )}
                 </p>
-                {report.provider_exceptions.map((e: any) => (
+                <PaginatedList items={report.provider_exceptions} ar={ar} resetKey={date + venue + vendor} render={(e: any) => (
                   <p key={e.master_id}>
                     #{e.number} ·{" "}
                     {e.reason === "STATEMENT_REQUIRED"
                       ? t("Statement required", "الكشف مطلوب")
                       : t("Amount differs", "المبلغ مختلف")}
                   </p>
-                ))}
+                )} />
               </Card>
             )}
             <div
@@ -466,7 +461,7 @@ export default function SettlementWorkspace() {
                   </tr>
                 </thead>
                 <tbody>
-                  {report.vendors.map((v: any) => (
+                  <PaginatedList items={report.vendors} ar={ar} resetKey={date + venue + vendor} tableColumns={7} render={(v: any) => (
                     <tr key={v.id}>
                       <th scope="row">{ar ? v.name_ar : v.name}</th>
                       <td>{v.orders}</td>
@@ -482,7 +477,7 @@ export default function SettlementWorkspace() {
                         </td>
                       ))}
                     </tr>
-                  ))}
+                  )} />
                 </tbody>
               </table>
             </div>
@@ -497,6 +492,7 @@ export default function SettlementWorkspace() {
             )}
           </p>
         )}
+        <Pagination page={paging.page} hasNext={!!nextCursor} onChange={page => paging.change(page, nextCursor)} ar={ar} disabled={busy} />
         {orders.map((o) => (
           <Card key={o.id}>
             <h3>

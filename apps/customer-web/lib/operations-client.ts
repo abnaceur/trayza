@@ -32,6 +32,7 @@ export const statusLabels: Record<string, [string, string]> = {
   REJECTED: ["Rejected", "مرفوض"],
   CANCELLED: ["Cancelled", "ملغي"],
   PAID: ["Paid", "مدفوع"],
+  PLACED: ["Order received", "تم استلام الطلب"],
   IN_PROGRESS: ["In progress", "قيد التنفيذ"],
   PARTIALLY_READY: ["Partly ready", "جاهز جزئياً"],
   COMPLETED: ["Complete", "مكتمل"],
@@ -51,25 +52,3 @@ export const opMessage = (status: number, ar: boolean) =>
       : ar
         ? "تعذر تأكيد الإجراء. سيتم الاحتفاظ به للمحاولة بعد الاتصال."
         : "The action could not be confirmed. It is saved for retry after reconnecting.";
-export async function readAllOrders(
-  operation: "orders" | "runner",
-  scope: Record<string, unknown>,
-) {
-  const rows: any[] = [];
-  let cursor: string | null = null;
-  const cursors = new Set<string>();
-  do {
-    const page: { orders: any[]; next_cursor: string | null } =
-      await operationCall(operation, {
-        ...scope,
-        ...(cursor ? { cursor } : {}),
-      });
-    rows.push(...page.orders);
-    cursor = page.next_cursor;
-    if (cursor) {
-      if (cursors.has(cursor)) throw new OperationError(503);
-      cursors.add(cursor);
-    }
-  } while (cursor);
-  return rows;
-}

@@ -13,4 +13,8 @@ test-results
 playwright-report
 docs/design/screenshots
 docs/evidence
+data/eat-and-drink/pages
+data/eat-and-drink/restoration/*.png
+data/eat-and-drink/restoration/generated
+**/__pycache__
 **/*.log

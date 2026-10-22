@@ -1,4 +1,5 @@
 "use client";
+import { PaginatedList, Pagination, usePage } from "../../../components/pagination";
 
 import Link from "next/link";
 import { themeTokens } from "../../../../backend/packages/api/src/lib/restaurant-theme";
@@ -8,7 +9,7 @@ import {
   useHallPresentation,
   type HallPresentation,
 } from "./hall-presentation";
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import styles from "./reem.module.css";
 import { Dialog } from "@hall/ui";
 import {
@@ -16,6 +17,7 @@ import {
   ShoppingBag,
   Search,
   ArrowUpRight,
+  List,
 } from "lucide-react";
 import { useDining, Quantity, money } from "./dining-experience";
 
@@ -64,6 +66,7 @@ type Restaurant = {
   sourceBranch: string;
   area?: string;
   acceptingOrders?: boolean;
+  paymentMethod?: "online" | "cashier";
   approved?: boolean;
   logo?: string | null;
   cover?: string | null;
@@ -264,7 +267,7 @@ export function ReemDirectory({
             )}
           </div>
           <div className={styles.grid}>
-            {filtered.map((r, i) => (
+            <PaginatedList items={filtered} resetKey={area + search + cuisine + sort} render={(r, i) => (
               <Link
                 key={r.slug}
                 href={`/halls/${hall.slug}/${r.slug}`}
@@ -301,7 +304,7 @@ export function ReemDirectory({
                   </span>
                 </div>
               </Link>
-            ))}
+            )} />
           </div>
           {!filtered.length && (
             <div className={styles.notice}>
@@ -328,6 +331,8 @@ export function RestaurantMenu({
   const context = useHallPresentation();
   const hall = presentation || context;
   const mediaCatalog = hall.media;
+  const continuousMenu = r.slug === "hv_eat_and_drink";
+  const menuNavigation = useRef<HTMLDivElement>(null);
   const [view, setView] = useState<"card" | "list" | "grid">("card");
   useEffect(() => {
     try {
@@ -367,6 +372,21 @@ export function RestaurantMenu({
   const [photos, setPhotos] = useState(false);
   const [sort, setSort] = useState("menu");
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [categoriesOpen, setCategoriesOpen] = useState(false);
+  useEffect(() => {
+    if (!categoriesOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const desktop = window.matchMedia("(min-width: 701px)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setCategoriesOpen(false);
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      desktop.removeEventListener("change", closeOnDesktop);
+    };
+  }, [categoriesOpen]);
   const [selected, setSelected] = useState<Restaurant["items"][number] | null>(
     null,
   );
@@ -376,6 +396,7 @@ export function RestaurantMenu({
     `menu-category-${encodeURIComponent(name)}`;
   const jumpToCategory = (name: string) => {
     setCategory(name);
+    setCategoriesOpen(false);
     setFiltersOpen(false);
     setScrollTarget(name);
   };
@@ -388,7 +409,8 @@ export function RestaurantMenu({
         ) || document.getElementById("menu-results");
       if (target)
         window.scrollTo({
-          top: window.scrollY + target.getBoundingClientRect().top - 82,
+          top: window.scrollY + target.getBoundingClientRect().top -
+            (continuousMenu ? (menuNavigation.current?.offsetHeight || 0) + 16 : 82),
           behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
             .matches
             ? "instant"
@@ -397,7 +419,7 @@ export function RestaurantMenu({
       setScrollTarget(null);
     });
     return () => cancelAnimationFrame(frame);
-  }, [scrollTarget, filtersOpen]);
+  }, [scrollTarget, filtersOpen, continuousMenu]);
   const heroAsset = r.cover ? { src: r.cover, sourceUrl: r.cover, sourcePage: "" } : media?.hero || Object.values(media?.items || {})[0];
   const dining = useDining();
   const allCategories = [...new Set(r.items.map((i) => i.category))];
@@ -410,15 +432,17 @@ export function RestaurantMenu({
     setPhotos(false);
     setSort("menu");
   };
+  const paging = usePage(r.slug + search + category + price + photos + sort);
   const items = r.items
     .filter(
       (i) =>
         `${i.name} ${i.category}`
           .toLowerCase()
           .includes(search.trim().toLowerCase()) &&
+        (continuousMenu || category === "All dishes" || i.category === category) &&
         (price === "any" ||
           (i.priceFils !== null && i.priceFils <= Number(price))) &&
-        (!photos || !!media?.items[`${i.category}:${i.name}`]),
+        (!photos || !!i.image || !!media?.items[`${i.category}:${i.name}`]),
     )
     .sort((a, b) =>
       sort === "az"
@@ -429,9 +453,10 @@ export function RestaurantMenu({
             ? (b.priceFils ?? -1) - (a.priceFils ?? -1)
             : 0,
     );
-  const categories = [...new Set(items.map((i) => i.category))];
+  const currentItems = continuousMenu ? items : items.slice(paging.offset, paging.offset + paging.size);
+  const categories = [...new Set(currentItems.map((i) => i.category))];
   return (
-    <div className={styles.shell} style={theme(r)} data-layout={r.layout}>
+    <div className={styles.shell} style={theme(r)} data-layout={r.layout} data-restaurant={r.slug}>
       <Header hall={hall} />
       <main id="main" className={styles.main}>
         <Link href={`/halls/${hall.slug}`} className={styles.back}>
@@ -455,6 +480,11 @@ export function RestaurantMenu({
             <a className={styles.primary} href="#menu">
               Discover the menu ↓
             </a>
+            {continuousMenu && r.acceptingOrders && (
+              <button className={styles.primary} onClick={dining.openBasket}>
+                Start order
+              </button>
+            )}
           </div>
           <div className={styles.restaurantVisual}>
             <div className={styles.heroLogo}>
@@ -463,11 +493,12 @@ export function RestaurantMenu({
           </div>
           <span className={styles.heroCredit}>
             {heroAsset
-              ? "Sourced menu photography · presentation may vary"
+              ? (r.slug === "hv_eat_and_drink" ? "Menu illustrations · presentation may vary" : "Sourced menu photography · presentation may vary")
               : "Branded background · restaurant photography unavailable"}
           </span>
         </section>
         <aside className={styles.notice}>
+          {r.paymentMethod === "cashier" && r.acceptingOrders && <p><strong>Pay at the cashier · Orders go straight to the kitchen</strong></p>}
           <strong>
             {r.acceptingOrders
               ? "Ordering available · Scan your table QR to start"
@@ -521,29 +552,48 @@ export function RestaurantMenu({
           >
             <div className={styles.sectionHeading}>
               <h2>Explore the menu</h2>
-              <span>{r.items.length} reference items</span>
+              <span>{r.items.length} {r.sourceUrl ? "reference items" : "menu items"}</span>
             </div>
-            <div className={styles.menuToolbar}>
-              {!!r.items.length && (
-                <label className={styles.search}>
-                  Search dishes
-                  <input
-                    type="search"
-                    placeholder="Find something delicious"
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                  />
-                </label>
-              )}
-              <button
-                className={styles.filterButton}
-                aria-haspopup="dialog"
-                aria-expanded={filtersOpen}
-                onClick={() => setFiltersOpen((open) => !open)}
-              >
-                <SlidersHorizontal size={18} aria-hidden="true" /> Filters{" "}
-                {filterCount > 0 && <span>{filterCount}</span>}
-              </button>
+            <div className={styles.menuNavigation} ref={menuNavigation}>
+              <div className={styles.menuToolbar}>
+                {!!r.items.length && (
+                  <label className={styles.search}>
+                    Search dishes
+                    <input
+                      type="search"
+                      placeholder="Find something delicious"
+                      value={search}
+                      onChange={(e) => setSearch(e.target.value)}
+                    />
+                  </label>
+                )}
+                <button
+                  className={styles.filterButton}
+                  aria-haspopup="dialog"
+                  aria-expanded={filtersOpen}
+                  onClick={() => setFiltersOpen((open) => !open)}
+                >
+                  <SlidersHorizontal size={18} aria-hidden="true" /> Filters{" "}
+                  {filterCount > 0 && <span>{filterCount}</span>}
+                </button>
+              </div>
+              <div className={styles.mobileCategoryNavigation}>
+                {continuousMenu && (
+                  <button
+                    type="button"
+                    className={styles.categoryBrowseButton}
+                    aria-haspopup="dialog"
+                    aria-expanded={categoriesOpen}
+                    onClick={() => setCategoriesOpen(true)}
+                  >
+                    <List size={18} aria-hidden="true" />
+                    Categories
+                  </button>
+                )}
+                <nav className={styles.mobileCategories} aria-label="Browse menu categories">
+                  {["All dishes", ...allCategories].map((name) => <button key={name} aria-pressed={category === name} onClick={() => jumpToCategory(name)}>{name}</button>)}
+                </nav>
+              </div>
             </div>
             <div
               className={styles.viewSwitcher}
@@ -570,14 +620,14 @@ export function RestaurantMenu({
                 {items.length} of {r.items.length} dishes
                 {sort !== "menu" ? " · Sorted within each category" : ""}
               </span>
-              {(search || category !== "All dishes" || filterCount > 0) && (
+              {(search || (!continuousMenu && category !== "All dishes") || filterCount > 0) && (
                 <button className={styles.clearButton} onClick={reset}>
                   Clear all filters
                 </button>
               )}
             </div>
             <div className={styles.chips}>
-              {category !== "All dishes" && (
+              {!continuousMenu && category !== "All dishes" && (
                 <button onClick={() => setCategory("All dishes")}>
                   {category} ×
                 </button>
@@ -601,7 +651,7 @@ export function RestaurantMenu({
               >
                 <h3>{category}</h3>
                 <div className={styles.dishes}>
-                  {items
+                  {currentItems
                     .filter((item) => item.category === category)
                     .map((item) => (
                       <article
@@ -659,6 +709,7 @@ export function RestaurantMenu({
                 </div>
               </section>
             ))}
+            {!continuousMenu && <Pagination page={Math.min(paging.page, Math.max(1, Math.ceil(items.length / paging.size)))} total={items.length} onChange={page => { paging.setPage(page); setScrollTarget("All dishes"); }} />}
             {!r.items.length && (
               <div className={styles.sourcePanel}>
                 <h3>{r.sourceUrl ? "Discover the published menu" : "Menu coming soon"}</h3>
@@ -692,10 +743,9 @@ export function RestaurantMenu({
         <details className={styles.imageCredits}>
           <summary>Image sources & credits</summary>
           <p>
-            Restaurant logos and menu photography belong to their respective
-            owners and are shown in this independent development demo. Source
-            photos may represent a different branch or serving presentation.
-            Logo fallbacks are not dish photos.
+            {r.slug === "hv_eat_and_drink"
+              ? "Menu illustrations were restored from the supplied Eat & Drink PDF. Fine details and actual serving presentation may vary. The original PDF is available above."
+              : "Restaurant logos and menu photography belong to their respective owners and are shown in this independent development demo. Source photos may represent a different branch or serving presentation. Logo fallbacks are not dish photos."}
           </p>
           <ul>
             {Array.from(
@@ -717,6 +767,33 @@ export function RestaurantMenu({
         </details>
         <Footer hall={hall} />
       </main>
+      {continuousMenu && (
+        <div className={styles.categoryDrawerHost}>
+          <Dialog
+            open={categoriesOpen}
+            title="Menu categories"
+            closeLabel="Close categories"
+            onClose={() => setCategoriesOpen(false)}
+          >
+            <p className={styles.categoryDrawerHint}>Choose a category to explore the menu.</p>
+            <nav className={styles.categoryDrawerList} aria-label="Choose a menu category">
+              {["All dishes", ...allCategories].map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  aria-pressed={category === name}
+                  onClick={() => jumpToCategory(name)}
+                >
+                  <span>{name}</span>
+                  <span className={styles.categoryDrawerCount}>
+                    {name === "All dishes" ? r.items.length : r.items.filter((item) => item.category === name).length}
+                  </span>
+                </button>
+              ))}
+            </nav>
+          </Dialog>
+        </div>
+      )}
       <Dialog
         open={filtersOpen}
         title="Refine your menu"

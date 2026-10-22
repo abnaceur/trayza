@@ -94,6 +94,7 @@ export default function PaymentStatus({ id }: { id: string }) {
             ) : (
               <>
                 <Money amount={data.amount_fils} locale={ar ? "ar" : "en"} />
+                {data.provider === "cashier" && <p className="cashier-notice">{data.status === "captured" ? t("Payment received at the cashier.", "تم استلام الدفع عند الكاشير.") : t("Your order is with the kitchen. Please pay at the cashier.", "طلبك لدى المطبخ. يرجى الدفع عند الكاشير.")}</p>}
                 {data.provider === "mock" && (
                   <p className="ui-banner">
                     {t(

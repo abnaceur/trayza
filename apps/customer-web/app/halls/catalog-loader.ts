@@ -40,6 +40,7 @@ export async function loadHallCatalog(
       sourceUrl: brand?.sourceUrl ?? "",
       sourceBranch: brand ? [brand.sourceBranch, brand.menuCoverage].filter(Boolean).join(". ") : "Restaurant-managed menu",
       acceptingOrders: vendor.accepting_orders,
+      paymentMethod: vendor.payment_method,
       approved: vendor.review_status === "approved",
       logo: vendor.logo,
       items: summary ? [] : [

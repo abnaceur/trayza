@@ -1,7 +1,7 @@
 export default async function Policies({
   searchParams,
 }: {
-  searchParams: Promise<{ lang?: string; configuration_id?: string }>;
+  searchParams: Promise<{ lang?: string; configuration_id?: string; payment?: string }>;
 }) {
   const params = await searchParams,
     scope = new URLSearchParams(params.configuration_id ? { configuration_id: params.configuration_id } : {}),
@@ -12,7 +12,7 @@ export default async function Policies({
     const base =
       process.env.HALL_API_URL ||
       (process.env.NODE_ENV !== "production" ? "http://127.0.0.1:29100" : "");
-    if (base) {
+    if (base && params.payment !== "cashier") {
       const r = await fetch(`${base}/hall/public/policies?${scope}`, {
         cache: "no-store",
         signal: AbortSignal.timeout(10000),
@@ -79,16 +79,16 @@ export default async function Policies({
       <h1>{t("Ordering information", "معلومات الطلب")}</h1>
       <p className="ui-banner">
         {t(
-          "Choose a restaurant and open the policies from your basket to see its merchant details and current ordering terms.",
-          "اختر مطعماً وافتح السياسات من سلتك للاطلاع على بيانات التاجر وشروط الطلب الحالية.",
+          params.payment === "cashier" ? "Pay at the restaurant cashier. Online payment is unavailable for this order." : "Choose a restaurant and open the policies from your basket to see its merchant details and current ordering terms.",
+          params.payment === "cashier" ? "ادفع عند كاشير المطعم. الدفع عبر الإنترنت غير متاح لهذا الطلب." : "اختر مطعماً وافتح السياسات من سلتك للاطلاع على بيانات التاجر وشروط الطلب الحالية.",
         )}
       </p>
       <section id="terms">
         <h2>{t("Terms of ordering", "شروط الطلب")}</h2>
         <p>
           {t(
-            "Each order is from one restaurant, which prepares your food and receives your payment. Review table or pickup details, options and the final total before paying. Saving a basket does not place an order.",
-            "كل طلب من مطعم واحد يحضّر طعامك ويتلقى دفعتك. راجع تفاصيل الطاولة أو الاستلام والخيارات والإجمالي قبل الدفع. حفظ السلة لا يرسل طلباً.",
+            params.payment === "cashier" ? "Review your table or pickup details, options and total before placing your order. Placing the order sends it straight to the kitchen. Pay the full amount at the cashier; payment is recorded when staff confirm receipt. Contact the restaurant promptly if you need to change or cancel your order." : "Each order is from one restaurant, which prepares your food and receives your payment. Review table or pickup details, options and the final total before paying. Saving a basket does not place an order.",
+            params.payment === "cashier" ? "راجع تفاصيل الطاولة أو الاستلام والخيارات والإجمالي قبل تأكيد طلبك. يُرسل الطلب مباشرةً إلى المطبخ. ادفع المبلغ كاملاً عند الكاشير؛ يُسجل الدفع بعد تأكيد الموظف استلامه. تواصل مع المطعم فوراً لتغيير طلبك أو إلغائه." : "كل طلب من مطعم واحد يحضّر طعامك ويتلقى دفعتك. راجع تفاصيل الطاولة أو الاستلام والخيارات والإجمالي قبل الدفع. حفظ السلة لا يرسل طلباً.",
           )}
         </p>
       </section>
@@ -96,8 +96,8 @@ export default async function Policies({
         <h2>{t("Refund information", "معلومات الاسترداد")}</h2>
         <p>
           {t(
-            "Speak to venue staff about a missing, rejected or incorrect item. The venue will review cancellation and refund requests for the affected kitchen or item. A refund is confirmed only after the payment provider reports success.",
-            "تحدث مع موظفي القاعة بشأن منتج مفقود أو مرفوض أو غير صحيح. تراجع القاعة طلبات الإلغاء والاسترداد الخاصة بالمطعم أو المنتج المعني. يتأكد الاسترداد فقط بعد تأكيد مزود الدفع نجاحه.",
+            "Speak to venue staff about a missing, rejected or incorrect item. The venue will review cancellation and refund requests for the affected kitchen or item. For payments at the cashier, ask the restaurant to arrange any refund directly. Online refunds are confirmed only after the payment provider reports success.",
+            "تحدث مع موظفي القاعة بشأن منتج مفقود أو مرفوض أو غير صحيح. تراجع القاعة طلبات الإلغاء والاسترداد الخاصة بالمطعم أو المنتج المعني. للمدفوعات عند الكاشير، اطلب الاسترداد مباشرةً من المطعم. يتأكد الاسترداد الإلكتروني فقط بعد تأكيد مزود الدفع نجاحه.",
           )}
         </p>
       </section>

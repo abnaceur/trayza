@@ -1,3 +1,4 @@
+import { listPagination } from "../../../../lib/list-pagination";
 import type {
   AuthenticatedMedusaRequest,
   MedusaResponse,
@@ -21,24 +22,13 @@ export async function GET(
     venueId: venue.data,
     vendorId: null,
   });
+  const page = listPagination(req.query);
+  const query = accessDb(req.scope)("hall_outbox").where({ venue_id: venue.data }).whereNot({ status: "done" });
+  const total = Number((await query.clone().count({ count: "id" }).first())?.count || 0);
+  const events = await query.orderBy("created_at").orderBy("id").limit(page.limit).offset(page.offset)
+    .select("id", "aggregate_id", "kind", "status", "attempts", "available_at", "error_code", "created_at");
   res.setHeader("Cache-Control", "no-store");
-  res.json({
-    events: await accessDb(req.scope)("hall_outbox")
-      .where({ venue_id: venue.data })
-      .whereNot({ status: "done" })
-      .orderBy("created_at")
-      .limit(100)
-      .select(
-        "id",
-        "aggregate_id",
-        "kind",
-        "status",
-        "attempts",
-        "available_at",
-        "error_code",
-        "created_at",
-      ),
-  });
+  res.json({ events, pagination: { total, limit: page.limit, offset: page.offset } });
 }
 export async function POST(
   req: AuthenticatedMedusaRequest,

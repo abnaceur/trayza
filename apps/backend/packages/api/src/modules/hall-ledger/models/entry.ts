@@ -12,6 +12,8 @@ export default model.define("hall_ledger_entry", {
     "provider_fee_expense",
     "restaurant_provider_memo",
     "restaurant_net_memo",
+    "restaurant_cashier_memo",
+    "restaurant_cashier_net_memo",
   ]),
   debit_fils: model.number().default(0),
   credit_fils: model.number().default(0),

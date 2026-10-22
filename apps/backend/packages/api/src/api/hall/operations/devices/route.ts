@@ -1,3 +1,4 @@
+import { listPagination } from "../../../../lib/list-pagination";
 import type {
   AuthenticatedMedusaRequest,
   MedusaResponse,
@@ -24,15 +25,19 @@ export async function GET(
   const settings = await accessDb(req.scope)("hall_operational_settings")
     .where({ venue_id: v.data })
     .first();
-  const devices = await accessDb(req.scope)("hall_kitchen_device")
+  const page = listPagination(req.query);
+  const query = accessDb(req.scope)("hall_kitchen_device")
     .where({ venue_id: v.data })
     .whereNull("revoked_at")
-    .whereNull("deleted_at")
+    .whereNull("deleted_at");
+  const total = Number((await query.clone().count({ count: "id" }).first())?.count || 0);
+  const devices = await query
     .orderBy("last_seen_at", "desc")
-    .limit(100)
+    .orderBy("id").limit(page.limit).offset(page.offset)
     .select("id", "vendor_id", "label", "last_seen_at");
   res.setHeader("Cache-Control", "no-store");
   res.json({
+    pagination: { total, limit: page.limit, offset: page.offset },
     devices: devices.map((d) => ({
       ...d,
       online:

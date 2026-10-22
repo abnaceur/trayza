@@ -1,3 +1,4 @@
+import { listPagination } from "../../../../lib/list-pagination";
 import type {
   AuthenticatedMedusaRequest,
   MedusaResponse,
@@ -43,6 +44,7 @@ export async function GET(
       venue_id: z.string().max(100).optional(),
       vendor_id: z.string().max(100).optional(),
     })
+    .extend({ limit: z.string().optional(), offset: z.string().optional() })
     .strict()
     .safeParse(req.query);
   if (!parsed.success)
@@ -52,7 +54,8 @@ export async function GET(
     vendorId: parsed.data.vendor_id || null,
   };
   await requirePermission(req, "staff.manage", scope);
-  const rows = await accessDb(req.scope)("hall_access_token as t")
+  const page = listPagination(req.query);
+  const queryRows = accessDb(req.scope)("hall_access_token as t")
     .leftJoin("hall_access_mail as m", "m.token_id", "t.id")
     .where({ "t.kind": "invite", "t.venue_id": scope.venueId })
     .modify((q) => {
@@ -69,8 +72,11 @@ export async function GET(
       "m.status as delivery",
       "m.last_error",
     )
+    ;
+  const total = Number((await queryRows.clone().clearSelect().count({ count: "t.id" }).first())?.count || 0);
+  const rows = await queryRows
     .orderBy("t.created_at", "desc")
-    .limit(200);
+    .orderBy("t.id").limit(page.limit).offset(page.offset);
   res.setHeader("Cache-Control", "no-store");
-  res.json({ invitations: rows });
+  res.json({ invitations: rows, pagination: { total, limit: page.limit, offset: page.offset } });
 }

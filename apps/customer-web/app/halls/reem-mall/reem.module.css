@@ -309,6 +309,9 @@
   font-size: 13px;
   cursor: pointer;
 }
+.menuNavigation {
+  display: contents;
+}
 .menuToolbar {
   display: flex;
   align-items: end;
@@ -1215,3 +1218,109 @@
 .shell[data-layout="cafe"] .photoHero { border-radius: 36px; background: #714932; }
 .shell[data-layout="cafe"] .photoHero::after { background: linear-gradient(90deg,#39261def,#39261d66); }
 @media (prefers-reduced-motion: reduce) { .shell[data-layout] .dish.polishedDish { transition: none; } .shell[data-layout] .dish.polishedDish:hover { transform: none; } }
+
+/* Full photographs, including plate edges, remain visible at every card size. */
+.dishVisual .foodImage, .detailImage .foodImage { object-fit: contain; padding: 10px; background: #fff; transform: none; }
+.polishedDish:hover .foodImage { transform: none; }
+.mobileCategories { display:none; }
+.mobileCategoryNavigation { display:contents; }
+.categoryBrowseButton { display:none; }
+.categoryDrawerHost :global(.ui-dialog) {
+  position:fixed;
+  inset-block:0;
+  inset-inline:0 auto;
+  margin:0;
+  width:min(336px, calc(100% - 48px));
+  max-width:none;
+  height:100dvh;
+  max-height:100dvh;
+  border:0;
+  border-radius:0 20px 20px 0;
+  background:#faf9f6;
+  color:#243d32;
+  box-shadow:12px 0 48px #14251c26;
+  overscroll-behavior:contain;
+}
+.categoryDrawerHost :global(.ui-dialog-header) {
+  padding:20px;
+  padding-top:max(20px, env(safe-area-inset-top));
+  background:#faf9f6;
+  border-bottom:1px solid #e2e6de;
+}
+.categoryDrawerHost :global(.ui-dialog-header h2) { font-size:20px; }
+.categoryDrawerHost :global(.ui-dialog-body) { padding:8px 12px max(24px, env(safe-area-inset-bottom)); }
+.categoryDrawerHint { margin:12px 8px 18px; color:#59685e; font-size:13px; line-height:1.5; }
+.categoryDrawerList { display:grid; gap:4px; }
+.categoryDrawerList button {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  width:100%;
+  min-height:50px;
+  padding:12px;
+  border:0;
+  border-radius:10px;
+  background:transparent;
+  color:#334c3e;
+  text-align:start;
+  font:inherit;
+  font-size:13px;
+  line-height:1.45;
+  cursor:pointer;
+}
+.categoryDrawerList button[aria-pressed="true"] { background:#23533e; color:#fff; font-weight:700; }
+.categoryDrawerCount { flex-shrink:0; min-width:28px; padding:3px 7px; border-radius:8px; background:#e8ede7; color:#334c3e; text-align:center; font-size:11px; }
+.categoryDrawerList button[aria-pressed="true"] .categoryDrawerCount { background:#ffffff24; color:#fff; }
+.shell[data-restaurant="hv_eat_and_drink"] { background:#faf9f6; }
+.shell[data-restaurant="hv_eat_and_drink"] .photoHero { min-height:260px; background:#fff; color:#242b28; border:1px solid #e8e6df; display:grid; grid-template-columns:1fr 300px; padding:32px; gap:24px; }
+.shell[data-restaurant="hv_eat_and_drink"] .photoHero::after { display:none; }
+.shell[data-restaurant="hv_eat_and_drink"] .heroBackground { position:relative; inset:auto; grid-column:2; grid-row:1; width:100%; height:240px; opacity:1; }
+.shell[data-restaurant="hv_eat_and_drink"] .heroBackground img { object-fit:contain; padding:8px; filter:none; transform:none; }
+.shell[data-restaurant="hv_eat_and_drink"] .heroText { grid-column:1; grid-row:1; align-self:center; padding:0; color:#242b28; }
+.shell[data-restaurant="hv_eat_and_drink"] .heroText h1 { font-size:clamp(30px,4vw,48px); color:#242b28; }
+.shell[data-restaurant="hv_eat_and_drink"] .heroText p { color:#59625c; }
+.shell[data-restaurant="hv_eat_and_drink"] .restaurantVisual { display:none; }
+.shell[data-restaurant="hv_eat_and_drink"] .heroCredit { display:none; }
+.shell[data-restaurant="hv_eat_and_drink"] .notice { border:1px solid #dce8dc; background:#f0f7ef; border-radius:14px; padding:18px 22px; }
+.shell[data-restaurant="hv_eat_and_drink"] .menuNavigation { display:block; position:sticky; top:0; z-index:12; background:#faf9f6; }
+.shell[data-restaurant="hv_eat_and_drink"] .menuToolbar { position:static; padding:12px 0; }
+.shell[data-restaurant="hv_eat_and_drink"] .heroText button.primary { margin-inline-start:12px; border:0; cursor:pointer; }
+.shell[data-restaurant="hv_eat_and_drink"] .polishedDish { border:1px solid #e8e6df; border-radius:18px; box-shadow:0 2px 6px #25342605; background:#fff; transition:border-color .15s,box-shadow .15s; overflow:hidden; }
+.shell[data-restaurant="hv_eat_and_drink"] .polishedDish:hover { border-color:#adbbb0; box-shadow:0 6px 20px #2534260c; transform:none; }
+.shell[data-restaurant="hv_eat_and_drink"] .dishVisual { background:#fff; border-radius:0; }
+.shell[data-restaurant="hv_eat_and_drink"] .menuContent:not([data-view="list"]) .dishVisual { height:auto; aspect-ratio:1; }
+.shell[data-restaurant="hv_eat_and_drink"] .dishCategory { font-size:10px; color:#68746b; letter-spacing:.06em; }
+.shell[data-restaurant="hv_eat_and_drink"] .polishedDish h4 { font-size:16px; line-height:1.4; letter-spacing:0; }
+.shell[data-restaurant="hv_eat_and_drink"] .polishedDish>p { font-weight:750; font-size:16px; color:#252f29; }
+.shell[data-restaurant="hv_eat_and_drink"] .dishCta { color:#23533e; font-weight:700; }
+@media(max-width:700px) {
+ .mobileCategoryNavigation { display:flex; align-items:flex-start; gap:8px; }
+ .categoryBrowseButton { display:inline-flex; flex-shrink:0; align-items:center; justify-content:center; gap:7px; min-height:44px; margin-top:6px; padding:10px 12px; border:1px solid #23533e; border-radius:10px; background:#23533e; color:#fff; font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+ .mobileCategories { display:flex; gap:8px; overflow-x:auto; padding:6px 0 14px; scrollbar-width:thin; scroll-snap-type:x proximity; }
+ .mobileCategoryNavigation .mobileCategories { flex:1; min-width:0; }
+ .mobileCategories button { flex:0 0 auto; scroll-snap-align:start; border:1px solid #dce1da; background:#fff; color:#35443a; border-radius:999px; min-height:42px; padding:10px 16px; font:inherit; font-size:12px; }
+ .mobileCategories button[aria-pressed="true"] { background:#23533e; color:white; border-color:#23533e; }
+ .shell[data-restaurant="hv_eat_and_drink"] .photoHero { grid-template-columns:1fr 112px; min-height:180px; padding:20px; gap:12px; border-radius:18px; }
+ .shell[data-restaurant="hv_eat_and_drink"] .heroBackground { height:150px; }
+ .shell[data-restaurant="hv_eat_and_drink"] .heroText h1 { font-size:28px; margin:12px 0; }
+ .shell[data-restaurant="hv_eat_and_drink"] .heroText .eyebrow { font-size:9px; line-height:1.5; }
+ .shell[data-restaurant="hv_eat_and_drink"] .heroCopy { display:none; }
+ .shell[data-restaurant="hv_eat_and_drink"] .primary { font-size:12px; padding:10px 12px; }
+ .shell[data-restaurant="hv_eat_and_drink"] .menuContent:not([data-view="list"]) .dishes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+ .shell[data-restaurant="hv_eat_and_drink"] .menuContent:not([data-view="list"]) .polishedDish { display:flex; flex-direction:column; padding:12px; gap:6px; min-width:0; }
+ .shell[data-restaurant="hv_eat_and_drink"] .menuContent:not([data-view="list"]) .dishVisual { margin:-12px -12px 4px; width:calc(100% + 24px); }
+ .shell[data-restaurant="hv_eat_and_drink"] .polishedDish h4 { font-size:13px; margin:0; min-height:36px; }
+ .shell[data-restaurant="hv_eat_and_drink"] .polishedDish>p { font-size:14px; margin:0; }
+ .shell[data-restaurant="hv_eat_and_drink"] .dishCta { margin-top:auto; font-size:11px; }
+ .shell[data-restaurant="hv_eat_and_drink"] .dishCategory { display:none; }
+}
+.shell[data-restaurant="hv_eat_and_drink"] .photoHero .primary{background:#23533e;color:#fff !important}
+@media(max-width:700px){
+ .shell[data-restaurant="hv_eat_and_drink"] .heroText button.primary{margin-inline-start:0}
+ .shell[data-restaurant="hv_eat_and_drink"] .menuAside{display:none}
+ .shell[data-restaurant="hv_eat_and_drink"] .notice{margin-block:18px;padding:14px 16px;font-size:12px}
+ .shell[data-restaurant="hv_eat_and_drink"] .photoHero{margin-block:12px}
+ .shell[data-restaurant="hv_eat_and_drink"] .menuLayout{padding-top:12px;gap:16px}
+}
+@media(max-width:700px){.shell[data-restaurant="hv_eat_and_drink"] .header{padding:18px 20px;gap:12px}.shell[data-restaurant="hv_eat_and_drink"] .brand{font-size:19px;letter-spacing:.08em}.shell[data-restaurant="hv_eat_and_drink"] .brand span{display:none}.shell[data-restaurant="hv_eat_and_drink"] .headerActions button{font-size:11px;padding:10px 12px}.shell[data-restaurant="hv_eat_and_drink"] .back{margin-block:16px}}

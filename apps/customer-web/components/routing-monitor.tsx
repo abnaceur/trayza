@@ -1,4 +1,5 @@
 "use client";
+import { RemoteList } from "./pagination";
 import { nameFor } from "../lib/menu-types";
 import { useHallLanguage } from "./use-hall-language";
 import { useEffect, useRef, useState } from "react";
@@ -160,7 +161,7 @@ export default function RoutingMonitor() {
           </Card>
         )}
         <div className="ops-grid">
-          {events.map((e) => (
+          <RemoteList<Event> operation="routing" scope={{ venue_id: venue }} field="events" refreshKey={events} ar={ar} render={(e) => (
             <Card key={e.id}>
               <Badge tone={e.status === "failed" ? "danger" : "warning"}>
                 {e.status === "failed"
@@ -193,13 +194,13 @@ export default function RoutingMonitor() {
                 {t("Retry delivery", "إعادة توجيه الطلب")}
               </Button>
             </Card>
-          ))}
+          )} />
         </div>
       </div>
       <section className="ops-content">
         <h2>{t("Kitchen tablets", "أجهزة المطابخ")}</h2>
         <div className="ops-grid">
-          {devices.map((d) => (
+          <RemoteList<any> operation="devices" scope={{ venue_id: venue }} field="devices" refreshKey={devices} ar={ar} render={(d) => (
             <Card key={d.id}>
               <h3>{d.label}</h3>
               <Badge tone={d.online ? "success" : "warning"}>
@@ -215,7 +216,7 @@ export default function RoutingMonitor() {
                 }).format(new Date(d.last_seen_at))}
               </p>
             </Card>
-          ))}
+          )} />
         </div>
         {!devices.length && (
           <p>

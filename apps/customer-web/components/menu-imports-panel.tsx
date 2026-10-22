@@ -1,4 +1,5 @@
 "use client";
+import { PaginatedList } from "./pagination";
 import { useState } from "react";
 import { Button, Card, Field } from "@hall/ui";
 import { fils } from "../lib/menu-types";
@@ -28,8 +29,7 @@ export default function MenuImportsPanel({
 }) {
   const [search, setSearch] = useState(""),
     [prices, setPrices] = useState<Record<string, string>>({}),
-    [notes, setNotes] = useState<Record<string, string>>({}),
-    [limit, setLimit] = useState(20);
+    [notes, setNotes] = useState<Record<string, string>>({});
   const t = (en: string, arabic: string) => (ar ? arabic : en);
   const pending = entries.filter(
     (entry) =>
@@ -59,7 +59,6 @@ export default function MenuImportsPanel({
           value={search}
           onChange={(event) => {
             setSearch(event.target.value);
-            setLimit(20);
           }}
         />
       </Field>
@@ -77,7 +76,7 @@ export default function MenuImportsPanel({
         </p>
       )}
       <div className="table-grid">
-        {pending.slice(0, limit).map((entry) => {
+        <PaginatedList items={pending} ar={ar} resetKey={search} render={(entry) => {
           let price: number | null = null;
           try {
             price = fils(prices[entry.id] || "");
@@ -129,13 +128,9 @@ export default function MenuImportsPanel({
               </Button>
             </Card>
           );
-        })}
+        }} />
       </div>
-      {pending.length > limit && (
-        <Button variant="secondary" onClick={() => setLimit(limit + 20)}>
-          {t("Show more references", "عرض المزيد")}
-        </Button>
-      )}
+
     </section>
   );
 }

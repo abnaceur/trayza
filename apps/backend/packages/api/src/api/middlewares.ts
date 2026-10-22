@@ -1,10 +1,13 @@
+import { billingErrorHandler } from "../lib/billing/http-errors";
 import {
   observeRequest,
   requireMonitor,
   blockNativeStore,
 } from "../lib/observability";
 import { guestRateLimit } from "../lib/guest-rate-limit";
-import { defineMiddlewares, authenticate } from "@medusajs/framework/http";
+import { defineMiddlewares, authenticate, validateAndTransformBody } from "@medusajs/framework/http";
+import { stripeBillingCommandSchema } from "../lib/payments/stripe-billing";
+import { billingCommandSchema } from "../lib/billing/schema";
 import { requireStaffMfa, requireMfaManagementSession } from "../lib/staff-mfa";
 import {
   staffRateLimit,
@@ -16,7 +19,10 @@ import { requireVendorProduct } from "./guards/vendor-product";
 import { vendorMenuCors } from "../lib/vendor-menu-cors";
 
 export default defineMiddlewares({
+  errorHandler: billingErrorHandler,
   routes: [
+    { matcher: "/hall/public/enquiries", method: ["POST"], bodyParser: { sizeLimit: "12kb" }, middlewares: [guestRateLimit] },
+    { matcher: "/hall/auth/subscribe-register", method: ["POST"], bodyParser: { sizeLimit: "8kb" } },
     { matcher: "/hall/staff/access", middlewares: [vendorMenuCors] },
     { matcher: "/hall/operations/menu", middlewares: [vendorMenuCors] },
     { matcher: "/hall/operations/menu-image", middlewares: [vendorMenuCors] },
@@ -24,6 +30,7 @@ export default defineMiddlewares({
     { matcher: "/hall/operations/halls", middlewares: [vendorMenuCors] },
     { matcher: "/hall/operations/menu-review", middlewares: [vendorMenuCors] },
     { matcher: "/hall/*", middlewares: [observeRequest] },
+    { matcher: "/hall/billing/webhooks/*", method: ["POST"], bodyParser: { sizeLimit: "256kb", preserveRawBody: true } },
     { matcher: "/hall/monitor", middlewares: [requireMonitor] },
     { matcher: "/store/*", middlewares: [blockNativeStore] },
     {
@@ -54,6 +61,13 @@ export default defineMiddlewares({
         requireStaffMfa,
       ],
     },
+    {
+      matcher: "/hall/operations/stripe-billing",
+      method: ["POST"],
+      bodyParser: { sizeLimit: "8kb" },
+      middlewares: [staffRateLimit, validateAndTransformBody(stripeBillingCommandSchema)],
+    },
+    { matcher: "/hall/operations/billing", method: ["POST"], bodyParser: { sizeLimit: "16kb" }, middlewares: [staffRateLimit, validateAndTransformBody(billingCommandSchema)] },
     {
       matcher: "/hall/staff/invitations/*",
       middlewares: [

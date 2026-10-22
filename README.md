@@ -6,6 +6,8 @@ One QR, multiple kitchens, one payment. UAE first-pilot implementation.
 
 The implementation includes bilingual ordering, kitchens, runners, menus, venue operations, configurable Tap/mock payments, refunds, immutable settlement records and operational monitoring. See the [handoff](docs/pilot-handoff.md) for evidence, local URLs and the remaining launch inputs.
 
+The bilingual Trayza landing page is at `/`, with plan enquiries, an isolated `/demo`, and a platform-admin inbox at `/enquiries`. The dining directory is at `/halls`. See [marketing and subscription intake](docs/marketing.md) for pricing, verification and deployment configuration.
+
 ## Start here
 
 Use Node 24.21.0 (`nvm use`) and Docker Compose. Run `npm run dev:full` to install missing dependencies, create local secrets, start the isolated PostgreSQL, Redis and local Mailpit inbox, migrate and seed fictional data, then start the API, admin/vendor panels and guest/staff web application. Press `Ctrl+C` to stop the application servers; Docker infrastructure remains running. `npm run check:baseline` verifies the repository contract. To control services individually, run `npm run dev:infra`, `npm ci --prefix apps/backend`, then `npm run dev`; seed fictional kitchens with `npm run db:seed` after setup. The connected food-hall workspaces run in the guest/staff web application on port 3100; upstream panels are optional development tools.
@@ -13,6 +15,8 @@ Use Node 24.21.0 (`nvm use`) and Docker Compose. Run `npm run dev:full` to insta
 Development ports: PostgreSQL 25432, Redis 26379, API 29100, admin/vendor Vite 7100/7101 and guest web 3100. Local test inbox: http://127.0.0.1:28025 (SMTP 21025). Services are separate from other projects on this host.
 
 Research collections: [Reem Mall](http://127.0.0.1:3100/halls/reem-mall) and [Al Wahda Mall](http://127.0.0.1:3100/halls/al-wahda-mall). Add the separate Al Wahda hall with `npm run setup:al-wahda-mall`; see [account locations, menu sources and review requirements](docs/al-wahda-mall.md). Research imports never enable ordering.
+
+Eat & Drink onboarding: `npm run setup:eat-and-drink` imports the supplied PDF into the isolated local environment with 12 table QR codes. The production menu is at https://app.trayza.tech/halls/eat-and-drink with table ordering and payment at the cashier. See [the restaurant handoff](docs/eat-and-drink.md) for menu/image review, owner access, production QR cards and activation inputs.
 
 See [requirements](docs/product-requirements.md), [roadmap](docs/roadmap.md), [research](docs/research/competitive-analysis.md), and [release checklist](docs/release-checklist.md). No live credentials are required for local engineering. Do not enter payment secrets in chat or commit them.
 

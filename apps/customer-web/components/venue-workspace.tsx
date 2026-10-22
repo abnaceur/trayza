@@ -1,4 +1,5 @@
 "use client";
+import { PaginatedList } from "./pagination";
 import { nameFor } from "../lib/menu-types";
 import { useHallLanguage } from "./use-hall-language";
 import BrandingFields from "./branding-fields";
@@ -320,13 +321,12 @@ export default function VenueWorkspace() {
                   </p>
                 )}
                 <div className="table-grid">
-                  {data.tables
+                  <PaginatedList items={data.tables
                     .filter((table) =>
                       `${table.label} ${table.label_ar}`
                         .toLowerCase()
                         .includes(filter.toLowerCase()),
-                    )
-                    .map((table) => {
+                    )} ar={ar} resetKey={filter} render={(table) => {
                       const q = data.qr.find((q) => q.table_id === table.id),
                         zone = data.zones.find((z) => z.id === table.zone_id);
                       return (
@@ -401,7 +401,7 @@ export default function VenueWorkspace() {
                           </div>
                         </Card>
                       );
-                    })}
+                    }} />
                 </div>
               </>
             )}
@@ -414,7 +414,7 @@ export default function VenueWorkspace() {
                   </Button>
                 </div>
                 <div className="table-grid">
-                  {data.zones.map((zone) => (
+                  <PaginatedList items={data.zones} ar={ar} resetKey={filter} render={(zone) => (
                     <Card key={zone.id}>
                       <h2>{ar ? zone.name_ar : zone.name}</h2>
                       <p>
@@ -434,7 +434,7 @@ export default function VenueWorkspace() {
                         {t("Edit zone", "تعديل المنطقة")}
                       </Button>
                     </Card>
-                  ))}
+                  )} />
                 </div>
               </>
             )}

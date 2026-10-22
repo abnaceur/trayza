@@ -30,7 +30,8 @@ test("Al Wahda chain vendor logs in with its own menu and cannot access Reem", a
   );
   expect(response.status()).toBe(200);
   const menu = await response.json();
-  expect(menu.items.length).toBeGreaterThan(50);
+  expect(menu.items).toHaveLength(24);
+  expect(menu.pagination.total).toBeGreaterThan(50);
   expect(menu.profile.closed).toBe(true);
   const otherHall = await page.request.get(
     "http://127.0.0.1:29100/hall/operations/menu?venue_id=hall_reem_mall&vendor_id=hv_reem_papa-johns",

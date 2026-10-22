@@ -1,3 +1,5 @@
+import { locationFeatures } from "../../../../lib/billing/access";
+import { listPagination, searchPattern } from "../../../../lib/list-pagination";
 import type {
   AuthenticatedMedusaRequest,
   MedusaResponse,
@@ -32,16 +34,18 @@ export async function GET(
       .first())
   )
     throw new MedusaError(MedusaError.Types.NOT_FOUND, "VENDOR_NOT_FOUND");
+  const pagination = listPagination(req.query);
+  const itemQuery = db("hall_food_item").where(scope).whereNull("deleted_at");
+  if (pagination.q) itemQuery.where(b => b.whereILike("name", searchPattern(pagination.q)).orWhereILike("name_ar", searchPattern(pagination.q)));
+  if (typeof req.query.category_id === "string" && req.query.category_id) itemQuery.where("category_id", req.query.category_id);
+  const total = Number((await itemQuery.clone().count({ count: "id" }).first())?.count || 0);
   const [profile, categories, items, assets, imports] = await Promise.all([
     db("hall_vendor_menu").where(scope).first(),
     db("hall_food_category")
       .where(scope)
       .whereNull("deleted_at")
       .orderBy("position"),
-    db("hall_food_item")
-      .where(scope)
-      .whereNull("deleted_at")
-      .orderBy("position"),
+    itemQuery.orderBy("position").orderBy("id").limit(pagination.limit).offset(pagination.offset),
     db("hall_food_asset")
       .where(scope)
       .whereNull("deleted_at")
@@ -53,7 +57,9 @@ export async function GET(
     .where({ venue_id: venue.data })
     .first();
   res.json({
+    subscription_features: await locationFeatures(db, vendor.data),
     imports,
+    pagination: { total, limit: pagination.limit, offset: pagination.offset },
     tax_policy: {
       allowed_vat_bps: taxPolicy?.allowed_vat_bps || [0, 500],
       price_tax_mode: taxPolicy?.price_tax_mode || "either",

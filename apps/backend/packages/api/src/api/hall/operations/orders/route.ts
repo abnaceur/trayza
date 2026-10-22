@@ -1,3 +1,4 @@
+import { listPagination } from "../../../../lib/list-pagination";
 import type {
   AuthenticatedMedusaRequest,
   MedusaResponse,
@@ -37,6 +38,7 @@ export async function GET(
       venue.data,
       vendor.data,
       cursor as string | undefined,
+      { ...listPagination(req.query), status: typeof req.query.status === "string" ? req.query.status : "" },
     )),
     server_time: new Date().toISOString(),
   });

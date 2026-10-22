@@ -1,3 +1,4 @@
+import { locationFeatureMap } from "../../../../lib/billing/access";
 import type {
   AuthenticatedMedusaRequest,
   MedusaResponse,
@@ -75,6 +76,10 @@ export async function GET(
         sellers.find((s) => s.id === vendor.seller_id)?.name ||
         vendor.id;
   }
+  const features = await locationFeatureMap(
+    db,
+    visibleVendors.map((v) => v.id),
+  );
   res.setHeader("Cache-Control", "no-store");
   res.json({
     actor_key: `${req.auth_context.actor_type}:${req.auth_context.actor_id}`,
@@ -83,6 +88,9 @@ export async function GET(
     venues: venues.filter(
       (v) => platform || own.some((a) => a.venueId === v.id),
     ),
-    vendors: visibleVendors,
+    vendors: visibleVendors.map((v) => ({
+      ...v,
+      subscription_features: features.get(v.id) || [],
+    })),
   });
 }

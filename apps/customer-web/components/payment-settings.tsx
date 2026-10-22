@@ -1,4 +1,5 @@
 "use client";
+import { PaginatedList } from "./pagination";
 import { nameFor } from "../lib/menu-types";
 import { useHallLanguage } from "./use-hall-language";
 import { useEffect, useRef, useState } from "react";
@@ -645,7 +646,7 @@ export default function PaymentSettings() {
           </form>
         )}
         <h2>{t("Configuration history", "سجل الإعدادات")}</h2>
-        {data?.configurations.map((c: any) => (
+        <PaginatedList items={data?.configurations} ar={ar} resetKey={venue + vendor} render={(c: any) => (
           <Card key={c.id}>
             <h3>
               {c.vendor_id ? nameFor(vendors.find((v: any) => v.id === c.vendor_id) || { name: c.vendor_id }, ar) : t("Hall training / legacy account", "حساب القاعة التدريبي / السابق")} ·{" "}
@@ -711,7 +712,7 @@ export default function PaymentSettings() {
               )}
             </div>
           </Card>
-        ))}
+        )} />
         <a href="/staff">
           {t("Back to staff access", "العودة إلى حساب الموظف")}
         </a>

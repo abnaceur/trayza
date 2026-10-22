@@ -10,6 +10,7 @@ import {
 } from "@medusajs/framework/utils";
 import type { MedusaContainer } from "@medusajs/framework/types";
 import { accessDb } from "./staff-session";
+import { requireBillingFeature } from "./billing/access";
 import {
   canAccess,
   type Assignment,
@@ -169,6 +170,7 @@ export function restrictNativeStaff(
         })
       )
         throw forbidden();
+      if (!["GET", "HEAD", "OPTIONS"].includes(req.method)) await requireBillingFeature(db, vendor.id, "menu");
     }
     next();
   })().catch(next);

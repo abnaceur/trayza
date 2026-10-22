@@ -7,8 +7,8 @@ import { panelWebUrl } from "../../../../panel-web-url";
 declare const __BACKEND_URL__: string;
 export const config: RouteConfig = { label: "Food halls", icon: Buildings, rank: 0 };
 type Hall = { id: string; name: string; name_ar: string; active: boolean; ordering_open: boolean };
-async function hallsRequest(body?: unknown) {
-  const response = await fetch(`${__BACKEND_URL__}/hall/operations/halls`, {
+async function hallsRequest(body?: unknown, page = 1) {
+  const response = await fetch(`${__BACKEND_URL__}/hall/operations/halls${body ? "" : `?limit=24&offset=${(page - 1) * 24}`}`, {
     credentials: "include", method: body ? "POST" : "GET",
     ...(body ? { headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {}),
   });
@@ -19,11 +19,12 @@ async function hallsRequest(body?: unknown) {
 }
 export default function FoodHalls() {
   const cache = useQueryClient();
+  const [page, setPage] = useState(1);
   const [name, setName] = useState("");
   const [nameAr, setNameAr] = useState("");
   const [reason, setReason] = useState("");
   const key = useRef<{ signature: string; key: string }>();
-  const halls = useQuery<{ halls: Hall[] }>({ queryKey: ["food-halls"], queryFn: () => hallsRequest(), retry: false });
+  const halls = useQuery<{ halls: Hall[]; pagination: { total: number } }>({ queryKey: ["food-halls", page], queryFn: () => hallsRequest(undefined, page), retry: false });
   const create = useMutation({ mutationFn: async () => {
     const signature = JSON.stringify({ name, name_ar: nameAr, reason });
     if (key.current?.signature !== signature) key.current = { signature, key: crypto.randomUUID() };
@@ -49,6 +50,11 @@ export default function FoodHalls() {
         </nav>
       </section>)}
     </div>
+    <nav aria-label="Hall pages" className="flex items-center justify-between gap-4">
+      <Button variant="secondary" disabled={page === 1} onClick={() => setPage(page - 1)}>Previous / السابق</Button>
+      <span>{page} / {Math.max(1, Math.ceil((halls.data?.pagination.total || 0) / 24))}</span>
+      <Button variant="secondary" disabled={page * 24 >= (halls.data?.pagination.total || 0)} onClick={() => setPage(page + 1)}>Next / التالي</Button>
+    </nav>
     <form className="flex max-w-xl flex-col gap-3" onSubmit={event => { event.preventDefault(); create.mutate(); }}>
       <Heading level="h2">Create a draft hall</Heading>
       <Label htmlFor="hall-name">Hall name</Label><Input id="hall-name" value={name} onChange={event => setName(event.target.value)} required maxLength={100} />

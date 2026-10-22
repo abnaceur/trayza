@@ -1,4 +1,5 @@
 "use client";
+import { Pagination, usePage, PaginatedList } from "./pagination";
 import { useHallLanguage } from "./use-hall-language";
 import RestaurantAppearanceEditor, { type AppearanceProfile } from "../../backend/apps/restaurant-appearance";
 import { useEffect, useState, useRef } from "react";
@@ -39,8 +40,10 @@ type Profile = AppearanceProfile & {
   logo_id: string | null;
 };
 type Data = {
+  pagination: { total: number; limit: number; offset: number };
   imports: MenuImport[];
   tax_policy: { allowed_vat_bps: number[]; price_tax_mode: string };
+  subscription_features?: string[];
   profile: Profile;
   categories: Category[];
   items: FoodItem[];
@@ -63,6 +66,8 @@ export default function MenuWorkspace() {
     [confirmSold, setConfirmSold] = useState<FoodItem | null>(null);
   const [closedDates, setClosedDates] = useState<string[]>([]),
     [closedDate, setClosedDate] = useState("");
+  const paging = usePage(vendorId + ":" + search);
+  const generation = useRef(0);
   const pendingCommand = useRef<{ body: string; key: string } | null>(null);
   const t = (en: string, arabic: string) => (ar ? arabic : en);
   const vendor = vendors.find((v) => v.id === vendorId),
@@ -92,18 +97,22 @@ export default function MenuWorkspace() {
   }, [ar]);
   const refresh = async () => {
     if (vendor) {
-      const d = await staffCall("menu", scope);
+      const gen = ++generation.current;
+      const d = await staffCall("menu", { ...scope, q: search, limit: paging.size, offset: paging.offset });
+      if (gen !== generation.current) return;
+      if (paging.page > 1 && paging.offset >= d.pagination.total) { paging.setPage(Math.max(1, Math.ceil(d.pagination.total / paging.size))); return; }
       setData(d);
       setLogoId(d.profile?.logo_id || null);
       setClosedDates(d.profile?.closed_dates || []);
     }
   };
   useEffect(() => {
-    setData(null);
     setImporting(null);
     setItem(null);
     if (vendor) void refresh().catch((e) => setError(e.message));
-  }, [vendorId]);
+    return () => { generation.current++; };
+  }, [vendorId, paging.page, search]);
+  useEffect(() => { setData(null); }, [vendorId]);
   const save = async (command: Record<string, unknown>, reason: string) => {
     setBusy(true);
     setError("");
@@ -250,7 +259,8 @@ export default function MenuWorkspace() {
       {!data && !error ? (
         <p role="status">{t("Loading your menu…", "جارٍ تحميل قائمتك…")}</p>
       ) : (
-        data?.profile && (
+        data?.profile && (data.subscription_features && !data.subscription_features.includes("menu") ?
+          <div className="ui-banner" role="status"><h2>{t("Activate your restaurant subscription", "فعّل اشتراك مطعمك")}</h2><p>{t("Menu editing needs an active Menu or Service subscription. Your existing menu is saved.", "تعديل القائمة يتطلب اشتراكاً نشطاً في باقة القائمة أو الخدمة. قائمتك الحالية محفوظة.")}</p><a href="/subscribe">{t("View plans & subscribe", "عرض الباقات والاشتراك")}</a> · <a href="/subscriptions">{t("Manage subscription", "إدارة الاشتراك")}</a></div> :
           <>
             <nav
               className="ops-tabs"
@@ -289,6 +299,7 @@ export default function MenuWorkspace() {
                 <div className="ops-toolbar">
                   <Field label={t("Find an item", "البحث عن منتج")}>
                     <input
+                      type="search"
                       value={search}
                       onChange={(e) => setSearch(e.target.value)}
                     />
@@ -304,12 +315,8 @@ export default function MenuWorkspace() {
                   <p>{t("Create a category first.", "أنشئ فئة أولاً.")}</p>
                 )}
                 <div className="table-grid">
+                  {!data.items.length && <p role="status">{t("No matching menu items", "لا توجد أصناف مطابقة")}</p>}
                   {data.items
-                    .filter((i) =>
-                      `${i.name} ${i.name_ar}`
-                        .toLowerCase()
-                        .includes(search.toLowerCase()),
-                    )
                     .map((i) => {
                       const image = data.assets.find(
                         (a) => a.id === i.image_id,
@@ -383,6 +390,7 @@ export default function MenuWorkspace() {
                       );
                     })}
                 </div>
+                <Pagination page={paging.page} size={paging.size} total={data.pagination.total} onChange={paging.setPage} ar={ar} disabled={busy} />
               </>
             )}
             {tab === "categories" && (
@@ -403,7 +411,7 @@ export default function MenuWorkspace() {
                   </Button>
                 </div>
                 <div className="table-grid">
-                  {data.categories.map((c) => (
+                  <PaginatedList items={data.categories} ar={ar} resetKey={vendorId} render={(c) => (
                     <Card key={c.id}>
                       <h2>{ar ? c.name_ar : c.name}</h2>
                       <p>
@@ -418,7 +426,7 @@ export default function MenuWorkspace() {
                         {t("Edit category", "تعديل الفئة")}
                       </Button>
                     </Card>
-                  ))}
+                  )} />
                 </div>
               </>
             )}

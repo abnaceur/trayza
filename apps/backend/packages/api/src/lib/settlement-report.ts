@@ -69,15 +69,16 @@ export async function settlementReport(
         commission_fils: balance("venue_commission", local),
         net_fils:
           balance("vendor_payable", local) +
-          balance("restaurant_net_memo", local),
+          balance("restaurant_net_memo", local) + balance("restaurant_cashier_net_memo", local),
         mall_payable_fils: balance("vendor_payable", local),
         restaurant_direct_net_fils: balance("restaurant_net_memo", local),
+        cashier_collected_fils: balance("restaurant_cashier_net_memo", local),
         provider_fee_fils:
           sum(capture, "gross_fils") -
           sum(refund, "gross_fils") -
           balance("venue_commission", local) -
           balance("vendor_payable", local) -
-          balance("restaurant_net_memo", local),
+          balance("restaurant_net_memo", local) - balance("restaurant_cashier_net_memo", local),
         vat_fils: sum(capture, "vat_fils") - sum(refund, "vat_fils"),
         orders: capture.length,
       };
@@ -106,7 +107,7 @@ export async function settlementReport(
   for (const o of orders) {
     const a = attempts.find((a) => a.id === o.attempt_id),
       s = statements.find((s) => s.master_id === o.id);
-    if (a?.provider === "mock") continue;
+    if (["mock", "cashier"].includes(a?.provider)) continue;
     if (
       !s ||
       s.captured_fils !== o.amount_fils ||
@@ -140,7 +141,7 @@ export async function settlementReport(
     : Number(
         (
           await db("hall_master_order as o")
-            .where({ "o.venue_id": venue })
+            .where({ "o.venue_id": venue, "o.payment_status": "paid" })
             .whereNotExists(
               db("hall_ledger_journal as j")
                 .select("j.id")
@@ -173,6 +174,7 @@ export async function settlementReport(
             "amount_fils",
           ),
           provider_net_fils: providerNet,
+          cashier_collected_fils: balance("restaurant_cashier_net_memo"),
           restaurant_direct_net_fils: balance("restaurant_net_memo"),
           restaurant_direct_provider_net_fils: -balance(
             "restaurant_provider_memo",
@@ -184,8 +186,7 @@ export async function settlementReport(
           bank_settlement_verified:
             orders.some(
               (o) =>
-                attempts.find((a) => a.id === o.attempt_id)?.provider !==
-                "mock",
+                !["mock", "cashier"].includes(attempts.find((a) => a.id === o.attempt_id)?.provider),
             ) && bankPending.length === 0,
           bank_verification_method: "independent_manual_review",
           bank_unverified_orders: bankPending,

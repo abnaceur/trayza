@@ -11,6 +11,7 @@ import { loadPrincipal, forbidden } from "../lib/staff-access";
 import { canAccess } from "../modules/hall-access/policy";
 import { menuCommandSchema, type MenuCommand } from "../lib/menu-schema";
 import { menuApprovalRequired } from "../lib/menu-review";
+import { requireBillingFeature } from "../lib/billing/access";
 type Input = {
   actorType: string;
   actorId: string;
@@ -56,6 +57,9 @@ const change = createStep(
         .whereNull("deleted_at")
         .first();
       if (!vendor) throw forbidden();
+      if (c.type !== "service" || !c.closed) {
+        if (c.type !== "availability" || c.available) await requireBillingFeature(trx, vendor.id, "menu");
+      }
       const hash = createHash("sha256").update(JSON.stringify(d)).digest("hex"),
         old = await trx("hall_command")
           .where({

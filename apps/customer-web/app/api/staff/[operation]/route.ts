@@ -47,8 +47,12 @@ export async function POST(
   // Forward only Medusa's session cookie to the fixed backend, never arbitrary
   // browser cookies. Backend session, credential, MFA and scope checks still run.
   const nativeSession = jar.get("connect.sid")?.value;
-  const sessionCookie = nativeSession && nativeSession.length <= 512 && !/[\r\n;]/.test(nativeSession)
-    ? `connect.sid=${encodeURIComponent(nativeSession)}` : undefined;
+  const sessionCookie =
+    nativeSession &&
+    nativeSession.length <= 512 &&
+    !/[\r\n;]/.test(nativeSession)
+      ? `connect.sid=${encodeURIComponent(nativeSession)}`
+      : undefined;
   const actor = jar.get(actorCookie)?.value === "member" ? "member" : "user";
   let path: string;
   let method = "POST";
@@ -59,14 +63,66 @@ export async function POST(
       ? body.id
       : null;
   const scopeQuery = new URLSearchParams();
-  for (const field of ["venue_id", "vendor_id", "cursor", "date"]) {
+  for (const field of [
+    "venue_id",
+    "vendor_id",
+    "cursor",
+    "date",
+    "limit",
+    "offset",
+    "q",
+    "status",
+    "category_id",
+    "mode",
+    "account_id",
+  ]) {
     if (typeof body[field] === "string" && body[field])
       scopeQuery.set(field, body[field]);
+    else if (
+      ["limit", "offset"].includes(field) &&
+      Number.isSafeInteger(body[field])
+    )
+      scopeQuery.set(field, String(body[field]));
   }
-  const publicOperation = ["login", "reset-request", "link"].includes(
-    operation,
-  );
+  const publicOperation = [
+    "login",
+    "reset-request",
+    "link",
+    "subscribe-register",
+  ].includes(operation);
   switch (operation) {
+    case "subscribe-register":
+      path = "/hall/auth/subscribe-register";
+      payload = body;
+      break;
+    case "billing":
+      path = `/hall/operations/billing?${scopeQuery}`;
+      method = "GET";
+      break;
+    case "billing-save":
+      path = "/hall/operations/billing";
+      payload = body;
+      break;
+    case "stripe-billing":
+      path = `/hall/operations/stripe-billing?${scopeQuery}`;
+      method = "GET";
+      break;
+    case "stripe-billing-save":
+      path = "/hall/operations/stripe-billing";
+      payload = body;
+      break;
+    case "enquiries":
+      path = `/hall/operations/enquiries?${scopeQuery}`;
+      method = "GET";
+      break;
+    case "cashier":
+      path = `/hall/operations/cashier?${scopeQuery}`;
+      method = "GET";
+      break;
+    case "cashier-save":
+      path = "/hall/operations/cashier";
+      payload = body;
+      break;
     case "menu-review":
       path = `/hall/operations/menu-review?${scopeQuery}`;
       method = "GET";
@@ -283,13 +339,19 @@ export async function POST(
       method,
       cache: "no-store",
       redirect: "error",
-      signal: AbortSignal.timeout(15000),
+      signal: AbortSignal.timeout(
+        ["billing-save", "subscribe-register"].includes(operation)
+          ? 60000
+          : 15000,
+      ),
       headers: {
         "Content-Type": "application/json",
         ...(!publicOperation && token
           ? { Authorization: `Bearer ${token}` }
           : {}),
-        ...(!publicOperation && !token && sessionCookie ? { Cookie: sessionCookie } : {}),
+        ...(!publicOperation && !token && sessionCookie
+          ? { Cookie: sessionCookie }
+          : {}),
       },
       ...(payload ? { body: JSON.stringify(payload) } : {}),
     });
@@ -298,11 +360,14 @@ export async function POST(
       return response(
         {
           code:
-            upstream.status === 401
-              ? "SIGN_IN_OR_VERIFICATION_REQUIRED"
-              : upstream.status === 400
-                ? "REQUEST_NOT_ACCEPTED"
-                : "STAFF_REQUEST_FAILED",
+            typeof data.message === "string" &&
+            /^(BILLING_|SIGNUP_|SUBSCRIPTION_)[A-Z_]+$/.test(data.message)
+              ? data.message
+              : upstream.status === 401
+                ? "SIGN_IN_OR_VERIFICATION_REQUIRED"
+                : upstream.status === 400
+                  ? "REQUEST_NOT_ACCEPTED"
+                  : "STAFF_REQUEST_FAILED",
         },
         upstream.status,
       );

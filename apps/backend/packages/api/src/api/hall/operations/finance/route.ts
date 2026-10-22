@@ -1,3 +1,4 @@
+import { listPagination } from "../../../../lib/list-pagination";
 import type {
   AuthenticatedMedusaRequest,
   MedusaResponse,
@@ -40,6 +41,7 @@ export async function GET(
       "INVALID_REPORT_DATE",
     );
   }
+  const page = listPagination(req.query);
   const db = accessDb(req.scope);
   const result = await db.transaction(async (trx) => {
     await trx.raw("set transaction isolation level repeatable read, read only");
@@ -68,8 +70,8 @@ export async function GET(
           .where("v.vendor_id", vendor_id),
       );
     if (cursor) query = query.where("o.id", "<", cursor);
-    const rows = await query.orderBy("o.id", "desc").limit(101),
-      orders = rows.slice(0, 100),
+    const rows = await query.orderBy("o.id", "desc").limit(page.limit + 1),
+      orders = rows.slice(0, page.limit),
       ids = orders.map((o) => o.id),
       v = ids.length
         ? await trx("hall_vendor_order")
@@ -140,7 +142,7 @@ export async function GET(
             })),
           })),
       })),
-      next_cursor: rows.length > 100 ? orders[orders.length - 1].id : null,
+      next_cursor: rows.length > page.limit ? orders[orders.length - 1].id : null,
     };
   });
   res.setHeader("Cache-Control", "no-store");

@@ -54,6 +54,16 @@ export async function captureLedger(
   order: any,
   attempt: any,
 ) {
+  if (order.payment_status === "unpaid" || !order.paid_at) throw new Error("PAYMENT_NOT_COLLECTED");
+  if (attempt.provider === "cashier") {
+    const v = order.quote.vendors[0];
+    return postJournal(trx, {venue_id:order.venue_id,master_id:order.id,kind:"capture",event_key:`capture:${order.id}`,amount_fils:order.amount_fils,
+      metadata:{collection_model:"restaurant_cashier",provider:"cashier",provider_fee_known:true,service_fee_fils:0,service_fee_vat_fils:0,
+        vendors:[{id:v.id,gross_fils:order.amount_fils,net_fils:order.amount_fils,commission_fils:0,vat_fils:order.quote.vat_fils}]},
+      occurred_at:order.paid_at,actor_key:"cashier"},[
+      {account:"restaurant_cashier_memo",debit:order.amount_fils,credit:0,vendorId:v.id},
+      {account:"restaurant_cashier_net_memo",debit:0,credit:order.amount_fils,vendorId:v.id}]);
+  }
   const original = capturePosting(
     order.quote,
     attempt.snapshot.payment?.settings,

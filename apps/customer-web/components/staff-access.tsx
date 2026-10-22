@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { ShieldCheck, KeyRound, LogOut } from "lucide-react";
 import { Button, Card, Field, Badge, Dialog } from "@hall/ui";
 import StaffTeam from "./staff-team";
+import StaffWorkspaces from "./staff-workspaces";
+import workspaceStyles from "./staff-workspaces.module.css";
 const words = {
   en: {
     brand: "Trayza",
@@ -23,8 +25,8 @@ const words = {
       "Enter the six-digit code from your authenticator, or use a recovery code.",
     recoveryMethod: "Use a recovery code",
     totpMethod: "Use authenticator",
-    account: "Your staff account",
-    accountHint: "Your access is verified by the food-hall server.",
+    account: "Your restaurant workspace",
+    accountHint: "View orders, collect payments and keep service moving.",
     logout: "Sign out",
     security: "Account security",
     enabled: "Authenticator enabled",
@@ -76,8 +78,8 @@ const words = {
       "أدخل الرمز المكون من ستة أرقام من تطبيق المصادقة، أو استخدم رمز استرداد.",
     recoveryMethod: "استخدم رمز استرداد",
     totpMethod: "استخدم تطبيق المصادقة",
-    account: "حساب الموظف",
-    accountHint: "يتحقق خادم القاعة من صلاحيات الدخول.",
+    account: "مساحة عمل المطعم",
+    accountHint: "تابع الطلبات وحصّل المدفوعات وأدِر الخدمة.",
     logout: "تسجيل الخروج",
     security: "أمان الحساب",
     enabled: "تطبيق المصادقة مفعّل",
@@ -164,6 +166,15 @@ export default function StaffAccess() {
       ) || false,
     );
     setStage("account");
+    const next = new URLSearchParams(window.location.search).get("next");
+    if (next?.startsWith("/subscribe?") || next === "/subscribe") {
+      const target = new URL(next, window.location.origin);
+      if (
+        target.origin === window.location.origin &&
+        target.pathname === "/subscribe"
+      )
+        window.location.assign(target.pathname + target.search);
+    }
   };
   useEffect(() => {
     const readLink = () => {
@@ -184,6 +195,8 @@ export default function StaffAccess() {
     };
     if (!initialized.current) {
       initialized.current = true;
+      if (new URLSearchParams(window.location.search).get("actor") === "member")
+        setActor("member");
       if (!readLink()) void loadAccount().catch(() => setStage("login"));
     }
     window.addEventListener("hashchange", readLink);
@@ -257,7 +270,11 @@ export default function StaffAccess() {
           {t.confirmAction}
         </Button>
       </Dialog>
-      <main id="main" tabIndex={-1} className="staff-access">
+      <main
+        id="main"
+        tabIndex={-1}
+        className={`staff-access ${stage === "account" ? workspaceStyles.account : ""}`}
+      >
         <div className="staff-intro">
           <p className="eyebrow">{t.staff}</p>
           <h1>
@@ -290,6 +307,25 @@ export default function StaffAccess() {
             <ShieldCheck size={64} />
           </div>
         </div>
+        {stage === "account" && (
+          <>
+            <StaffWorkspaces locale={locale} />
+            <p>
+              <a href="/enquiries">
+                {locale === "ar"
+                  ? "طلبات العروض · لمسؤولي المنصة"
+                  : "Demo enquiries · Platform administrators"}
+              </a>
+            </p>
+            <p>
+              <a href="/billing-settings">
+                {locale === "ar"
+                  ? "إعدادات فوترة Stripe · لمسؤولي المنصة"
+                  : "Stripe billing settings · Platform administrators"}
+              </a>
+            </p>
+          </>
+        )}
         <Card>
           {stage === "loading" && <p role="status">{t.loading}</p>}
           {notice && (
@@ -572,34 +608,6 @@ export default function StaffAccess() {
                   ? "تسجيل الخروج من جميع الأجهزة"
                   : "Sign out all devices"}
               </Button>
-              <a href="/operations">
-                {locale === "ar" ? "مكتب الخدمة" : "Service desk"}
-              </a>
-              <a href="/venue">
-                {locale === "ar" ? "فتح إدارة القاعة" : "Open venue workspace"}
-              </a>
-              <a href="/kitchen">
-                {locale === "ar" ? "شاشة المطبخ" : "Open kitchen display"}
-              </a>
-              <a href="/runner">
-                {locale === "ar" ? "خدمة الصالة" : "Open floor service"}
-              </a>
-              <a href="/settlements">
-                {locale === "ar"
-                  ? "التسويات والاستردادات"
-                  : "Settlements and refunds"}
-              </a>
-              <a href="/payments">
-                {locale === "ar" ? "إعدادات الدفع" : "Payment settings"}
-              </a>
-              <a href="/routing">
-                {locale === "ar"
-                  ? "مراقبة توجيه الطلبات"
-                  : "Kitchen routing monitor"}
-              </a>
-              <a href="/menu-management">
-                {locale === "ar" ? "إدارة القائمة" : "Manage kitchen menu"}
-              </a>
               <StaffTeam locale={locale} call={call} />
               {codes.length > 0 && (
                 <>

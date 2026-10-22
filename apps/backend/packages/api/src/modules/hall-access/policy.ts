@@ -7,6 +7,7 @@ export type StaffRole =
   | "support_auditor";
 export type Permission =
   | "platform.manage"
+  | "billing.manage"
   | "venue.manage"
   | "staff.manage"
   | "tables.manage"
@@ -21,6 +22,7 @@ export type Permission =
   | "orders.correct"
   | "refund.request"
   | "refund.process"
+  | "cashier.collect"
   | "payments.configure"
   | "payments.setup"
   | "settlement.read"
@@ -44,6 +46,7 @@ export type ResourceScope = Readonly<{
 }>;
 const grants: Record<StaffRole, readonly Permission[]> = {
   platform_admin: [
+    "billing.manage",
     "platform.manage",
     "venue.manage",
     "staff.manage",
@@ -60,6 +63,7 @@ const grants: Record<StaffRole, readonly Permission[]> = {
     "refund.request",
     "refund.process",
     "payments.configure",
+    "cashier.collect",
     "settlement.read",
     "settlement.close",
     "audit.read",
@@ -80,12 +84,15 @@ const grants: Record<StaffRole, readonly Permission[]> = {
     "refund.request",
     "refund.process",
     "payments.configure",
+    "cashier.collect",
     "settlement.read",
     "settlement.close",
     "audit.read",
   ],
   vendor_admin: [
+    "billing.manage",
     "payments.setup",
+    "cashier.collect",
     "staff.manage",
     "menu.read",
     "menu.manage",

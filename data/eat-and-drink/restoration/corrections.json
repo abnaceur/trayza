@@ -1,0 +1,14 @@
+[
+  {
+    "number": 344,
+    "path": "data/eat-and-drink/restoration/generated/item-344-v2.png",
+    "prompt": "Faithful single-dish restoration from original scan of VEGETABLE KURUMA, pale creamy cooked mixed-vegetable curry. Preserve dark bowl, oblique view, visible ingredients and arrangement; remove scan glare/noise; no rice/noodles/salad/yogurt substitutions; white background.",
+    "sha256": "966f29a35affd55a9c6e9c78148f138c76cdb18348885bcf4dc5e168cc00ec25"
+  },
+  {
+    "number": 345,
+    "path": "data/eat-and-drink/restoration/generated/item-345-v2.png",
+    "prompt": "Faithful single-dish restoration from original scan of ALOO GOBI, cooked cauliflower florets and potato chunks in yellow spices. Preserve dark bowl, oblique view, visible ingredients and arrangement; remove scan glare/noise; no rice/noodles/salad/yogurt substitutions; white background.",
+    "sha256": "eeb935e1b374ef78dd31d6510e341c0b68e3cde48c9d6be67ce2b1326dba3f01"
+  }
+]

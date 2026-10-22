@@ -55,7 +55,7 @@
   }
   # The backend is private. Only signed provider callbacks and minimal readiness
   # are public; all guest/staff operations pass through the fixed web BFF.
-  @public path /hall/payments/webhooks/* /hall/status
+  @public path /hall/payments/webhooks/* /hall/billing/webhooks/* /hall/status
   handle @public {
     reverse_proxy api:9000
   }

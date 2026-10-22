@@ -1,3 +1,4 @@
+import { searchPattern } from "./list-pagination";
 import type { MedusaContainer } from "@medusajs/framework/types";
 import { accessDb } from "./staff-session";
 import { dubaiDay } from "./settlement-report";
@@ -7,6 +8,7 @@ export async function operationalOverview(
   venue: string,
   date: string,
   cursor?: string,
+  page = { limit: 24, offset: 0, q: "", status: "", vendor: "" },
 ) {
   const db = accessDb(container),
     { start, end } = dubaiDay(date);
@@ -61,12 +63,16 @@ export async function operationalOverview(
               ]),
           )
           .orWhere((q) =>
-            q.where("paid_at", ">=", start).where("paid_at", "<", end),
+            q.where("created_at", ">=", start).where("created_at", "<", end),
           ),
       );
+    if (page.vendor) query.whereExists(trx("hall_vendor_order as filter_vendor").select("filter_vendor.id").whereRaw("filter_vendor.master_id=hall_master_order.id").where("filter_vendor.vendor_id", page.vendor));
+    if (page.status) query.where(b => b.where("status", page.status).orWhereExists(trx("hall_vendor_order as filter_status").select("filter_status.id").whereRaw("filter_status.master_id=hall_master_order.id").where("filter_status.status", page.status)));
+    if (page.q) query.where(b => b.whereILike("number", searchPattern(page.q)).orWhereILike("table_label", searchPattern(page.q)).orWhereILike("table_label_ar", searchPattern(page.q)).orWhereExists(trx("hall_vendor_order as search_vendor").select("search_vendor.id").whereRaw("search_vendor.master_id=hall_master_order.id").where(c => c.whereILike("search_vendor.vendor_name", searchPattern(page.q)).orWhereILike("search_vendor.vendor_name_ar", searchPattern(page.q)))));
+    const total = Number((await query.clone().count({ count: "id" }).first())?.count || 0);
     if (cursor) query.where("id", "<", cursor);
-    const rows = await query.orderBy("id", "desc").limit(101),
-      masters = rows.slice(0, 100),
+    const rows = await query.orderBy("id", "desc").limit(page.limit + 1).offset(page.offset),
+      masters = rows.slice(0, page.limit),
       ids = masters.map((o) => o.id),
       parts = ids.length
         ? await trx("hall_vendor_order").whereIn("master_id", ids)
@@ -100,23 +106,23 @@ export async function operationalOverview(
     const day = () =>
       trx("hall_master_order")
         .where({ venue_id: venue })
-        .where("paid_at", ">=", start)
-        .where("paid_at", "<", end);
+        .where("created_at", ">=", start)
+        .where("created_at", "<", end);
     const counts = await day()
       .select(
         trx.raw(
-          `count(*)::int as orders, coalesce(sum(amount_fils),0)::bigint as captured_fils, percentile_cont(0.5) within group(order by extract(epoch from (paid_at-scanned_at))) as scan_seconds, count(*) filter(where (select count(*) from hall_vendor_order v where v.master_id=hall_master_order.id)>1)::int as multi_vendor_orders`,
+          `count(*)::int as orders, coalesce(sum(amount_fils) filter(where payment_status='paid'),0)::bigint as captured_fils, percentile_cont(0.5) within group(order by extract(epoch from (created_at-scanned_at))) as scan_seconds, count(*) filter(where (select count(*) from hall_vendor_order v where v.master_id=hall_master_order.id)>1)::int as multi_vendor_orders`,
         ),
       )
       .first();
     const timing = await trx("hall_vendor_order as v")
       .join("hall_master_order as o", "o.id", "v.master_id")
       .where("v.venue_id", venue)
-      .where("o.paid_at", ">=", start)
-      .where("o.paid_at", "<", end)
+      .where("o.created_at", ">=", start)
+      .where("o.created_at", "<", end)
       .select(
         trx.raw(
-          `count(*)::int as vendor_orders, count(*) filter(where exists(select 1 from hall_kitchen_ticket k where k.vendor_order_id=v.id and k.vendor_id=v.vendor_id and k.venue_id=v.venue_id))::int as routed_orders, percentile_cont(0.5) within group(order by extract(epoch from (v.accepted_at-o.paid_at))) as acknowledgement_seconds, percentile_cont(0.5) within group(order by extract(epoch from (v.ready_at-coalesce(v.preparing_at,v.accepted_at)))) as preparation_seconds, percentile_cont(0.5) within group(order by extract(epoch from (v.fulfilled_at-v.ready_at))) as delivery_seconds`,
+          `count(*)::int as vendor_orders, count(*) filter(where exists(select 1 from hall_kitchen_ticket k where k.vendor_order_id=v.id and k.vendor_id=v.vendor_id and k.venue_id=v.venue_id))::int as routed_orders, percentile_cont(0.5) within group(order by extract(epoch from (v.accepted_at-o.created_at))) as acknowledgement_seconds, percentile_cont(0.5) within group(order by extract(epoch from (v.ready_at-coalesce(v.preparing_at,v.accepted_at)))) as preparation_seconds, percentile_cont(0.5) within group(order by extract(epoch from (v.fulfilled_at-v.ready_at))) as delivery_seconds`,
         ),
       )
       .first();
@@ -236,7 +242,7 @@ export async function operationalOverview(
     const pendingImports = await trx("hall_menu_import").where({ venue_id: venue, status: "pending" }).whereNull("deleted_at").count("* as n").first();
     const catalogGaps=await trx('hall_vendor as v').where({'v.venue_id':venue,'v.active':true}).whereNotExists(trx('hall_food_item as i').select('i.id').whereRaw('i.vendor_id=v.id').where({'i.active':true,'i.available':true}).whereNull('i.deleted_at')).select('v.id');
     const qrGaps=await trx('hall_table as t').where({'t.venue_id':venue,'t.active':true}).whereNull('t.deleted_at').whereNotExists(trx('hall_qr_code as q').select('q.id').whereRaw('q.table_id=t.id').whereNull('q.revoked_at').whereNull('q.deleted_at').where(b=>b.whereNull('q.expires_at').orWhere('q.expires_at','>',new Date()))).count('* as n').first();
-    const unresolvedPayments=await trx('hall_payment_attempt').where({venue_id:venue}).whereIn('status',['review','created','pending']).where('created_at','<',new Date(Date.now()-900000)).count('* as n').first();
+    const unresolvedPayments=await trx('hall_payment_attempt').where({venue_id:venue}).whereNot('provider','cashier').whereIn('status',['review','created','pending']).where('created_at','<',new Date(Date.now()-900000)).count('* as n').first();
     const unposted=await trx('hall_master_order as m').where({'m.venue_id':venue}).whereNotExists(trx('hall_ledger_journal as j').select('j.id').whereRaw('j.master_id=m.id').where({kind:'capture'})).count('* as n').first();
     const routingFailed=await trx('hall_outbox').where({venue_id:venue,status:'failed'}).count('* as n').first();
     return {
@@ -244,7 +250,8 @@ export async function operationalOverview(
         ?.active,
       date,
       orders,
-      next_cursor: rows.length > 100 ? masters[masters.length - 1].id : null,
+      pagination: { total, limit: page.limit, offset: page.offset },
+      next_cursor: rows.length > page.limit ? masters[masters.length - 1].id : null,
       vendors,
       tables,
       settings: {

@@ -80,13 +80,16 @@ export async function orderTracking(
         table_label_ar: destination?.table_label_ar || order.table_label_ar,
         fulfillment: order.fulfillment,
         paid_at: order.paid_at,
+        placed_at: order.created_at,
+        payment_status: order.payment_status,
+        payment_method: order.payment_method,
         quote: order.quote,
         amount_fils: order.amount_fils,
         venue_name: attempt.snapshot.venue.name,
         venue_name_ar:
           attempt.snapshot.venue.profile?.name_ar ||
           attempt.snapshot.venue.name,
-        demo: attempt.provider === "mock" || config?.mode !== "live",
+        demo: attempt.provider !== "cashier" && (attempt.provider === "mock" || config?.mode !== "live"),
         browser_updates: settings?.browser_updates !== false,
         vendors: vendors.map((v) => ({
           id: v.id,

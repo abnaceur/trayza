@@ -1,0 +1,56 @@
+.account.account {
+  max-width: 1240px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  margin-block: 36px;
+}
+
+.account > :first-child { margin-bottom: 0; }
+.account > :first-child h1 { margin-block: 8px 12px; }
+.account > :first-child > :last-child { display: none; }
+.account > :global(.ui-card) { max-width: 100%; overflow-wrap: anywhere; }
+.workspaces { display: grid; gap: 32px; }
+.workspaces h2 { margin: 0; font-size: 22px; }
+.hint { color: var(--muted); margin: 8px 0 18px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.link {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 22px;
+  min-height: 148px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper, #fff);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.icon { display: flex; flex-shrink: 0; padding: 10px; border-radius: 12px; background: #f0f1eb; color: #405537; }
+.copy { flex: 1; min-width: 0; }
+.title { display: block; font-size: 17px; font-weight: 700; line-height: 1.4; }
+.description { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.arrow { flex-shrink: 0; margin-top: 10px; }
+.service { min-height: 176px; border-color: #aebda5; background: #f3f6ef; }
+.service .title { font-size: 20px; }
+.primary { background: #30482a; border-color: #30482a; color: #fff; }
+.primary .description { color: #edf2e9; }
+.primary .icon { background: #ffffff1f; color: #fff; }
+.link:focus-visible { outline: 3px solid #a34b2d; outline-offset: 4px; }
+[dir="rtl"] .arrow { transform: rotate(180deg); }
+@media (hover: hover) {
+  .link:hover { border-color: #506846; box-shadow: 0 4px 16px #263e291a; }
+  .primary:hover { background: #3d5736; }
+}
+@media (max-width: 1000px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .account.account { display: grid; margin-block: 24px; gap: 24px; }
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .link { min-height: 112px; padding: 18px; }
+  .workspaces { gap: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .link { transition: none; }
+}

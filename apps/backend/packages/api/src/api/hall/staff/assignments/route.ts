@@ -1,3 +1,4 @@
+import { listPagination } from "../../../../lib/list-pagination";
 import type {
   AuthenticatedMedusaRequest,
   MedusaResponse,
@@ -35,6 +36,7 @@ export async function GET(
 ) {
   const parsed = z
     .object({ venue_id: id.optional(), vendor_id: id.optional() })
+    .extend({ limit: z.string().optional(), offset: z.string().optional() })
     .strict()
     .safeParse(req.query);
   if (!parsed.success)
@@ -44,20 +46,16 @@ export async function GET(
     vendorId: parsed.data.vendor_id || null,
   };
   await requirePermission(req, "staff.manage", scope);
-  const rows: {
-    id: string;
-    actor_type: string;
-    actor_id: string;
-    email?: string;
-    [key: string]: unknown;
-  }[] = await accessDb(req.scope)("hall_assignment")
+  const page = listPagination(req.query);
+  const queryRows = accessDb(req.scope)("hall_assignment")
     .where({ venue_id: scope.venueId })
     .whereNull("deleted_at")
     .modify((q) => {
       if (scope.vendorId) q.where({ vendor_id: scope.vendorId });
     })
-    .orderBy("created_at", "desc")
-    .limit(200);
+    ;
+  const total = Number((await queryRows.clone().count({ count: "id" }).first())?.count || 0);
+  const rows: any[] = await queryRows.orderBy("created_at", "desc").orderBy("id").limit(page.limit).offset(page.offset);
   const query = req.scope.resolve(ContainerRegistrationKeys.QUERY);
   for (const actorType of ["user", "member"]) {
     const ids = rows
@@ -72,7 +70,7 @@ export async function GET(
       row.email = actors.find((a) => a.id === row.actor_id)?.email;
   }
   res.setHeader("Cache-Control", "no-store");
-  res.json({ assignments: rows });
+  res.json({ assignments: rows, pagination: { total, limit: page.limit, offset: page.offset } });
 }
 export async function POST(
   req: AuthenticatedMedusaRequest,

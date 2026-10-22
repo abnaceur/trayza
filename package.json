@@ -36,7 +36,10 @@
     "security:tools": "node scripts/security-tools.mjs",
     "lint": "node apps/backend/node_modules/eslint/bin/eslint.js apps/customer-web apps/backend/packages/api/src apps/backend/apps/router-compat.ts packages scripts infra/runtime.mjs tests",
     "load:seed": "node scripts/backend.mjs loadseed",
-    "test:load": "node --env-file=apps/backend/packages/api/.env scripts/load-pilot.mjs"
+    "test:load": "node --env-file=apps/backend/packages/api/.env scripts/load-pilot.mjs",
+    "setup:eat-and-drink": "node scripts/backend.mjs eat-and-drink",
+    "export:eat-and-drink-qr": "node scripts/export-eat-and-drink-qr.mjs",
+    "verify:eat-and-drink": "node scripts/verify-eat-and-drink.mjs"
   },
   "type": "module",
   "workspaces": [

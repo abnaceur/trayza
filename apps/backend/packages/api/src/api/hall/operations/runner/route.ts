@@ -1,3 +1,4 @@
+import { listPagination } from "../../../../lib/list-pagination";
 import { orderDestinations } from "../../../../lib/order-destinations";
 import type {
   AuthenticatedMedusaRequest,
@@ -26,14 +27,16 @@ export async function GET(
   if (cursor && !menuId.safeParse(cursor).success)
     throw new MedusaError(MedusaError.Types.INVALID_DATA, "INVALID_CURSOR");
   const db = accessDb(req.scope);
-  const rows = await db("hall_vendor_order as v")
+  const page = listPagination(req.query);
+  const query = db("hall_vendor_order as v")
     .join("hall_master_order as m", "m.id", "v.master_id")
     .leftJoin("hall_vendor_menu as p", "p.vendor_id", "v.vendor_id")
     .where({ "v.venue_id": v.data, "m.fulfillment": "table_delivery" })
     .whereIn("v.status", ["READY", "OUT_FOR_TABLE_DELIVERY"])
-    .where("v.id", ">", cursor)
-    .orderBy("v.id")
-    .limit(101)
+;
+  const total = Number((await query.clone().countDistinct({ count: "m.id" }).first())?.count || 0);
+  const masters = await query.clone().where("m.id", ">", cursor).select("m.id").groupBy("m.id").orderBy("m.id").limit(page.limit + 1).offset(page.offset);
+  const rows = await query.whereIn("m.id", masters.slice(0, page.limit).map(m => m.id)).orderBy("m.id").orderBy("v.id")
     .select(
       "v.id",
       "v.master_id",
@@ -55,7 +58,7 @@ export async function GET(
   );
   res.setHeader("Cache-Control", "no-store");
   res.json({
-    orders: rows.slice(0, 100).map(({ claimed_by, ...r }) => ({
+    orders: rows.map(({ claimed_by, ...r }) => ({
       ...r,
       table_label: destinations.get(r.master_id)?.table_label || r.table_label,
       table_label_ar:
@@ -64,7 +67,8 @@ export async function GET(
         claimed_by ===
         `${req.auth_context.actor_type}:${req.auth_context.actor_id}`,
     })),
-    next_cursor: rows.length > 100 ? rows[99].id : null,
+    pagination: { total, limit: page.limit, offset: page.offset },
+    next_cursor: masters.length > page.limit ? masters[page.limit - 1].id : null,
     server_time: new Date().toISOString(),
   });
 }

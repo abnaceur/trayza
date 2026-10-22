@@ -1,3 +1,4 @@
+import { listPagination } from "../../../../lib/list-pagination";
 import type {
   AuthenticatedMedusaRequest,
   MedusaResponse,
@@ -20,20 +21,15 @@ export async function GET(
     venueId: venue,
     vendorId: null,
   });
-  const db = accessDb(req.scope),
-    records = await db("hall_bank_settlement")
-      .where({ venue_id: venue })
-      .orderBy("created_at", "desc")
-      .limit(100);
-  const statements = await db("hall_provider_statement as s")
-    .join("hall_payment_configuration as c", "c.id", "s.configuration_id")
-    .where({ "s.venue_id": venue, "c.mode": "live" })
-    .whereNot({ "c.provider": "mock" })
-    .orderBy("s.created_at", "desc")
-    .limit(100)
-    .select("s.id", "s.configuration_id", "s.reference", "s.net_fils");
+  const db = accessDb(req.scope), page = listPagination(req.query);
+  const recordQuery = db("hall_bank_settlement").where({ venue_id: venue });
+  const statementQuery = db("hall_provider_statement as s").join("hall_payment_configuration as c", "c.id", "s.configuration_id").where({ "s.venue_id": venue, "c.mode": "live" }).whereNot({ "c.provider": "mock" });
+  const recordsTotal = Number((await recordQuery.clone().count({ count: "id" }).first())?.count || 0);
+  const statementsTotal = Number((await statementQuery.clone().count({ count: "s.id" }).first())?.count || 0);
+  const records = await recordQuery.orderBy("created_at", "desc").orderBy("id").limit(page.limit).offset(page.offset);
+  const statements = await statementQuery.orderBy("s.created_at", "desc").orderBy("s.id").limit(page.limit).offset(page.offset).select("s.id", "s.configuration_id", "s.reference", "s.net_fils");
   res.setHeader("Cache-Control", "no-store");
-  res.json({ records, statements });
+  res.json({ records, statements, pagination: { records: { total: recordsTotal }, statements: { total: statementsTotal }, limit: page.limit, offset: page.offset } });
 }
 export async function POST(
   req: AuthenticatedMedusaRequest,
