@@ -18,6 +18,7 @@ import {
 import { billingPermission, billingAccount } from "../lib/billing/access";
 import { billingConflict, billingInvalid } from "../lib/billing/stripe";
 import { executeBillingAction } from "../lib/billing/actions";
+import { subscriptionQuote, checkQuote } from "../lib/billing/quote";
 
 // Keep connections available for work performed while advisory locks are held.
 let activeBillingLocks = 0;
@@ -108,7 +109,38 @@ export async function runBillingCommand(
     `${initial.mode}:${initial.resource}`,
     async () => {
       const row = await db("hall_billing_command").where({ id }).first();
-      if (row.status === "done") return row.result;
+      if (row.status === "done") {
+        // Retrying a completed command must not bypass current offer eligibility.
+        const c = row.payload.command;
+        if (c.action === "checkout") {
+          const a = await billingAccount(
+            container,
+            {
+              actorType: row.actor_type,
+              actorId: row.actor_id,
+              mfaVerified: true,
+            },
+            c.account_id,
+            row.mode,
+          );
+          const price = await db("hall_billing_price")
+            .where({ id: c.price_id, mode: row.mode, current: true })
+            .first();
+          if (!price) throw billingInvalid("BILLING_PRICE_UNAVAILABLE");
+          const { quote } = await subscriptionQuote(
+            container,
+            {
+              plan_code: price.plan_code,
+              interval: price.interval,
+              promotion_code: c.promotion_code,
+            },
+            row.mode,
+            a.stripe_customer_id,
+          );
+          checkQuote(c.quote_id, quote.id);
+        }
+        return row.result;
+      }
       if (row.status !== "pending")
         throw billingConflict(row.error_code || "BILLING_REVIEW_REQUIRED");
       if (Date.now() - new Date(row.created_at).getTime() > 23 * 3600000) {

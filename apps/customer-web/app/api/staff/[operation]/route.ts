@@ -89,8 +89,17 @@ export async function POST(
     "reset-request",
     "link",
     "subscribe-register",
+    "subscription-quote",
   ].includes(operation);
   switch (operation) {
+    case "subscription-quote":
+      path = "/hall/auth/billing-quote";
+      payload = body;
+      break;
+    case "billing-quote":
+      path = "/hall/operations/billing-quote";
+      payload = body;
+      break;
     case "subscribe-register":
       path = "/hall/auth/subscribe-register";
       payload = body;
@@ -340,7 +349,12 @@ export async function POST(
       cache: "no-store",
       redirect: "error",
       signal: AbortSignal.timeout(
-        ["billing-save", "subscribe-register"].includes(operation)
+        [
+          "billing-save",
+          "subscribe-register",
+          "subscription-quote",
+          "billing-quote",
+        ].includes(operation)
           ? 60000
           : 15000,
       ),

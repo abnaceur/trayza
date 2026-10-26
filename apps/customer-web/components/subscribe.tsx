@@ -28,6 +28,20 @@ type Account = {
   price: (Price & { plan_code: string }) | null;
   location?: { name: string; name_ar: string };
   period_end: string | null;
+  invoices?: { status: string; amount_paid: number; created_at: string }[];
+};
+type Quote = {
+  id: string;
+  price_id: string;
+  amount: number;
+  discount: number;
+  total: number;
+  offer: {
+    code: string;
+    duration: string;
+    months: number | null;
+    first_purchase: boolean;
+  } | null;
 };
 type Catalog = {
   mode: string;
@@ -75,6 +89,12 @@ export default function Subscribe() {
     signupKey = useRef<string | null>(null),
     lock = useRef(false),
     poll = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [quoted, setQuoted] = useState<{
+    selection: string;
+    value: Quote;
+  } | null>(null);
+  const [quoteError, setQuoteError] = useState("");
+  const [quoteRetry, setQuoteRetry] = useState(0);
   const queryRef = useRef({ mode: "", account: "" });
   const activeCatalog = billing || catalog;
   const plan = activeCatalog?.plans.find((p) => p.code === planCode);
@@ -82,8 +102,19 @@ export default function Subscribe() {
   const account = billing?.accounts?.find((a) => a.id === selected);
   const unlocked = !!account?.features.includes("menu");
   const ready = !!activeCatalog?.checkout_ready;
+  const quoteSelection = JSON.stringify({
+    mode,
+    price: price?.id,
+    coupon,
+    selected,
+    signedIn: !!billing,
+  });
+  const quote = quoted?.selection === quoteSelection ? quoted.value : null;
+  const latestPaid = account?.invoices
+    ?.filter((i) => i.status === "paid")
+    .sort((a, b) => b.created_at.localeCompare(a.created_at))[0];
   const planFeatures = price?.features || plan?.features || [];
-  const next = `/subscribe?plan=${encodeURIComponent(planCode)}&interval=${interval}${mode ? `&mode=${mode}` : ""}${selected ? `&account=${encodeURIComponent(selected)}` : ""}${returned ? "&checkout=returned" : ""}`;
+  const next = `/subscribe?plan=${encodeURIComponent(planCode)}&interval=${interval}${mode ? `&mode=${mode}` : ""}${coupon ? `&promotion=${encodeURIComponent(coupon)}` : ""}${selected ? `&account=${encodeURIComponent(selected)}` : ""}${returned ? "&checkout=returned" : ""}`;
   const signIn = `/staff?next=${encodeURIComponent(next)}&actor=member`;
   async function loadBilling(selectedMode = mode) {
     const data: Catalog = await request(
@@ -121,6 +152,7 @@ export default function Subscribe() {
     setInterval(q.get("interval") === "year" ? "year" : "month");
     setReturned(q.get("checkout") === "returned");
     setCancelled(q.get("checkout") === "cancelled");
+    setCoupon(q.get("promotion") || "");
     if (["returned", "cancelled"].includes(q.get("checkout") || "")) {
       try {
         sessionStorage.removeItem("trayza_checkout_attempt");
@@ -137,6 +169,7 @@ export default function Subscribe() {
         try {
           await loadBilling(queryRef.current.mode || data.mode);
         } catch {
+          setMode(data.mode);
           /* Signup and sign-in remain available. */
         }
       } catch {
@@ -150,6 +183,51 @@ export default function Subscribe() {
       if (poll.current) clearTimeout(poll.current);
     };
   }, []);
+  useEffect(() => {
+    if (loading || !price || !ready || unlocked) return;
+    let active = true;
+    setQuoteError("");
+    const timer = setTimeout(async () => {
+      try {
+        const value: Quote = await request(
+          billing ? "billing-quote" : "subscription-quote",
+          {
+            plan_code: planCode,
+            interval,
+            promotion_code: coupon,
+            ...(billing
+              ? { mode, ...(selected ? { account_id: selected } : {}) }
+              : {}),
+          },
+        );
+        if (!active) return;
+        setQuoted({ selection: quoteSelection, value });
+        // Keep the selected offer explicit after the server applies it automatically.
+        // A later expiry must ask for review instead of silently charging full price.
+        if (!coupon && value.offer) setCoupon(value.offer.code);
+      } catch (e) {
+        if (active) {
+          setQuoted(null);
+          setQuoteError(
+            e instanceof Error ? e.message : "BILLING_QUOTE_UNAVAILABLE",
+          );
+        }
+      }
+    }, 250);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [loading, ready, unlocked, quoteSelection, quoteRetry]);
+  useEffect(() => {
+    if (loading) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("plan", planCode);
+    url.searchParams.set("interval", interval);
+    if (coupon) url.searchParams.set("promotion", coupon);
+    else url.searchParams.delete("promotion");
+    window.history.replaceState(null, "", url);
+  }, [loading, planCode, interval, coupon]);
   async function syncPayment() {
     if (!selected || lock.current) return;
     lock.current = true;
@@ -197,7 +275,7 @@ export default function Subscribe() {
   }, [returned, selected]);
   async function register(event: FormEvent) {
     event.preventDefault();
-    if (lock.current || !price || !ready) return;
+    if (lock.current || !price || !ready || !quote) return;
     lock.current = true;
     setBusy(true);
     setError("");
@@ -220,6 +298,8 @@ export default function Subscribe() {
         plan_code: planCode,
         interval,
         consent,
+        promotion_code: quote.offer?.code || "",
+        quote_id: quote.id,
       });
       await request("login", { actor: "member", email, password });
       setPassword("");
@@ -229,13 +309,17 @@ export default function Subscribe() {
       await loadBilling(created.mode);
     } catch (e) {
       setError(e instanceof Error ? e.message : "SIGNUP_FAILED");
+      if (e instanceof Error && e.message.startsWith("BILLING_")) {
+        setQuoted(null);
+        setQuoteRetry((n) => n + 1);
+      }
     } finally {
       lock.current = false;
       setBusy(false);
     }
   }
   async function checkout() {
-    if (lock.current || !price || !ready) return;
+    if (lock.current || !price || !ready || !quote) return;
     lock.current = true;
     setBusy(true);
     setError("");
@@ -254,7 +338,13 @@ export default function Subscribe() {
         queryRef.current.account = id;
         await loadBilling();
       }
-      const signature = JSON.stringify({ id, mode, price: price.id, coupon });
+      const signature = JSON.stringify({
+        id,
+        mode,
+        price: price.id,
+        coupon,
+        quote: quote.id,
+      });
       let saved: { signature: string; key: string; createdAt: number } | null =
         null;
       try {
@@ -284,6 +374,7 @@ export default function Subscribe() {
           account_id: id,
           price_id: price.id,
           promotion_code: coupon,
+          quote_id: quote.id,
         },
       });
       const url = new URL(result.url);
@@ -297,11 +388,30 @@ export default function Subscribe() {
       window.location.assign(url.href);
     } catch (e) {
       setError(e instanceof Error ? e.message : "CHECKOUT_FAILED");
+      if (
+        e instanceof Error &&
+        e.message.startsWith("BILLING_") &&
+        e.message !== "BILLING_OPERATION_PENDING"
+      ) {
+        try {
+          sessionStorage.removeItem("trayza_checkout_attempt");
+        } catch {}
+      }
+      setQuoted(null);
+      setQuoteRetry((n) => n + 1);
       setBusy(false);
       lock.current = false;
     }
   }
   const errors: Record<string, string> = {
+    BILLING_QUOTE_CHANGED: t(
+      "The price or offer changed. Review the updated total before continuing.",
+      "تغير السعر أو العرض. راجع الإجمالي المحدّث قبل المتابعة.",
+    ),
+    BILLING_COUPON_UNAVAILABLE: t(
+      "This offer has expired or is not available for this restaurant and plan. Update the promotion code to continue.",
+      "انتهى العرض أو أنه غير متاح لهذا المطعم والباقة. حدّث رمز العرض للمتابعة.",
+    ),
     SIGNUP_ACCOUNT_EXISTS: t(
       "An account already exists or this signup changed. Sign in to continue, or retry with the original signup details.",
       "يوجد حساب بالفعل أو تغيرت بيانات التسجيل. سجّل الدخول للمتابعة أو أعد المحاولة بالبيانات الأصلية.",
@@ -601,7 +711,7 @@ export default function Subscribe() {
                       </label>
                       <button
                         className={styles.primary}
-                        disabled={busy || !price || !ready}
+                        disabled={busy || !price || !ready || !quote}
                       >
                         {busy
                           ? t("Creating your account…", "جارٍ إنشاء حسابك…")
@@ -649,14 +759,6 @@ export default function Subscribe() {
                         </select>
                       </label>
                     )}
-                    <label>
-                      {t("Promotion code (optional)", "رمز العرض (اختياري)")}
-                      <input
-                        value={coupon}
-                        maxLength={40}
-                        onChange={(e) => setCoupon(e.target.value)}
-                      />
-                    </label>
                     <p className={styles.notice}>
                       {t(
                         "Your subscription renews automatically each billing period. You can cancel renewal from Manage subscription. Card details are entered securely on Stripe.",
@@ -666,7 +768,11 @@ export default function Subscribe() {
                     <button
                       className={styles.primary}
                       disabled={
-                        busy || !price || !ready || (!selected && !location)
+                        busy ||
+                        !price ||
+                        !ready ||
+                        !quote ||
+                        (!selected && !location)
                       }
                       onClick={() => void checkout()}
                     >
@@ -725,18 +831,96 @@ export default function Subscribe() {
                   <option value="year">{t("Yearly", "سنوي")}</option>
                 </select>
               </label>
+              {!unlocked && !returned && (
+                <label>
+                  {t("Promotion code (optional)", "رمز العرض (اختياري)")}
+                  <input
+                    value={coupon}
+                    maxLength={40}
+                    disabled={busy}
+                    onChange={(e) => setCoupon(e.target.value)}
+                  />
+                </label>
+              )}
             </div>
-            <p className={styles.price}>
-              AED{" "}
-              {((unlocked ? account?.price?.amount : price?.amount) || 0) / 100}
-              <span className={styles.fine}>
-                {" "}
-                /{" "}
-                {(unlocked ? account?.price?.interval : interval) === "year"
-                  ? t("year", "سنة")
-                  : t("month", "شهر")}
-              </span>
-            </p>
+            {quoteError && !unlocked && (
+              <div role="alert" className={styles.error}>
+                <p>
+                  {errors[quoteError] ||
+                    t(
+                      "We couldn’t confirm your total. Please retry before continuing.",
+                      "تعذر تأكيد الإجمالي. أعد المحاولة قبل المتابعة.",
+                    )}
+                </p>
+                <button
+                  className={styles.secondary}
+                  onClick={() => setQuoteRetry((n) => n + 1)}
+                >
+                  {t("Retry price check", "إعادة التحقق من السعر")}
+                </button>
+              </div>
+            )}
+            {!quote && !unlocked && !quoteError && (
+              <p role="status">
+                {t("Confirming your price…", "جارٍ تأكيد السعر…")}
+              </p>
+            )}
+            {quote && !unlocked && quote.offer && (
+              <div className={styles.notice}>
+                <strong>
+                  {quote.offer.code} · {t("Offer applied", "تم تطبيق العرض")}
+                </strong>
+                <p>
+                  <s>AED {(quote.amount / 100).toFixed(2)}</s> ·{" "}
+                  {t("You save", "توفر")} AED{" "}
+                  {(quote.discount / 100).toFixed(2)}
+                </p>
+                <p>
+                  {quote.offer.duration === "forever"
+                    ? t("Discount on every invoice", "خصم على كل فاتورة")
+                    : quote.offer.duration === "once"
+                      ? t(
+                          "Discount on the first invoice; subsequent invoices use the regular price.",
+                          "خصم على الفاتورة الأولى؛ الفواتير التالية بالسعر المعتاد.",
+                        )
+                      : t(
+                          `Discount for ${quote.offer.months} months; then the regular price.`,
+                          `خصم لمدة ${quote.offer.months} أشهر؛ ثم السعر المعتاد.`,
+                        )}
+                </p>
+                {quote.offer.first_purchase && (
+                  <p>
+                    {t(
+                      "First purchase only; eligibility is checked before payment.",
+                      "للشراء الأول فقط؛ يتم التحقق من الأهلية قبل الدفع.",
+                    )}
+                  </p>
+                )}
+              </div>
+            )}
+            {(quote || unlocked) && (
+              <p className={styles.price}>
+                AED{" "}
+                {(
+                  ((unlocked
+                    ? (latestPaid?.amount_paid ?? account?.price?.amount)
+                    : quote?.total) || 0) / 100
+                ).toFixed(2)}
+                <span className={styles.fine}>
+                  {" "}
+                  {unlocked && latestPaid ? (
+                    t("paid on your latest invoice", "مدفوعة في آخر فاتورة")
+                  ) : (
+                    <>
+                      /{" "}
+                      {interval === "year"
+                        ? t("year", "سنة")
+                        : t("month", "شهر")}
+                    </>
+                  )}
+                </span>
+              </p>
+            )}
             <p className={styles.fine}>
               {t(
                 "Per restaurant location. Applicable taxes, guest payment-provider fees and optional setup are separate.",

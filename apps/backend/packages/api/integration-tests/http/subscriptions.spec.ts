@@ -1,4 +1,5 @@
 import { registerSubscription } from "../../src/lib/billing/signup";
+import { subscriptionQuote } from "../../src/lib/billing/quote";
 import { manageMenu } from "../../src/workflows/menu-management";
 import { GET as analyticsRoute } from "../../src/api/hall/operations/analytics/route";
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils";
@@ -39,6 +40,8 @@ function fakeStripe() {
   const schedules: any[] = [],
     invoices: any[] = [],
     cache = new Map<string, any>();
+  const coupons: any[] = [],
+    promotions: any[] = [];
   const once = (fn: (params: any) => any) =>
     jest.fn(async (p: any, o: any) => {
       if (cache.has(o?.idempotencyKey)) return cache.get(o.idempotencyKey);
@@ -122,12 +125,48 @@ function fakeStripe() {
         ),
       ),
     },
-    invoices: { list: jest.fn(async () => ({ data: invoices })) },
+    paymentIntents: { list: jest.fn(async () => ({ data: [] })) },
+    invoices: {
+      list: jest.fn(async () => ({ data: invoices })),
+      createPreview: jest.fn(async (p: any) => {
+        const amount = p.subscription_details.items[0].price_data.unit_amount;
+        const promotion = promotions.find(
+          (o) => o.id === p.discounts[0].promotion_code,
+        );
+        const coupon = coupons.find((c) => c.id === promotion.promotion.coupon);
+        const discount = coupon.percent_off
+          ? Math.round((amount * coupon.percent_off) / 100)
+          : Math.min(amount, coupon.amount_off);
+        return {
+          currency: "aed",
+          livemode: false,
+          subtotal: amount,
+          total_discount_amounts: [{ amount: discount }],
+        };
+      }),
+    },
     checkout: {
       sessions: {
         create: once((p) => {
+          const price = prices.find((x) => x.id === p.line_items[0].price);
+          const promotion = promotions.find(
+            (x) => x.id === p.discounts?.[0]?.promotion_code,
+          );
+          const coupon = coupons.find(
+            (x) => x.id === promotion?.promotion.coupon,
+          );
           const row = {
             ...p,
+            currency: "aed",
+            livemode: false,
+            amount_subtotal: price.unit_amount,
+            total_details: {
+              amount_discount: coupon
+                ? coupon.percent_off
+                  ? Math.round((price.unit_amount * coupon.percent_off) / 100)
+                  : Math.min(price.unit_amount, coupon.amount_off)
+                : 0,
+            },
             id: `cs_${sessions.length}`,
             status: "open",
             url: "https://checkout.stripe.com/c/pay/fixture",
@@ -156,10 +195,41 @@ function fakeStripe() {
         })),
       },
     },
-    coupons: { create: once((p) => p) },
+    coupons: {
+      create: once((p) => {
+        const c = {
+          duration_in_months: null,
+          ...p,
+          valid: true,
+          livemode: false,
+          times_redeemed: 0,
+        };
+        coupons.push(c);
+        return c;
+      }),
+      retrieve: jest.fn(async (id: string) => coupons.find((c) => c.id === id)),
+    },
     promotionCodes: {
-      create: once((p) => ({ ...p, id: `promo_${randomUUID()}` })),
-      update: jest.fn(async () => ({})),
+      create: once((p) => {
+        const o = {
+          ...p,
+          id: `promo_${randomUUID()}`,
+          active: true,
+          livemode: false,
+          times_redeemed: 0,
+        };
+        promotions.push(o);
+        return o;
+      }),
+      retrieve: jest.fn(async (id: string) =>
+        promotions.find((o) => o.id === id),
+      ),
+      update: jest.fn(async (id: string, p: any) =>
+        Object.assign(
+          promotions.find((o) => o.id === id),
+          p,
+        ),
+      ),
     },
     subscriptionSchedules: {
       create: once((p) => {
@@ -186,7 +256,16 @@ function fakeStripe() {
       }),
     },
   };
-  return { api, subscriptions, prices, sessions, schedules, invoices };
+  return {
+    api,
+    subscriptions,
+    prices,
+    sessions,
+    schedules,
+    invoices,
+    coupons,
+    promotions,
+  };
 }
 medusaIntegrationTestRunner({
   inApp: true,
@@ -824,6 +903,174 @@ medusaIntegrationTestRunner({
       await f.run({ action: "cancel", account_id: a.id });
       expect((await f.account()).status).toBe("canceled");
       expect(await locationFeatures(f.db, f.vendorId)).toEqual([]);
+    });
+    async function discountFixture() {
+      const f = await fixture();
+      await f.run({
+        action: "offer",
+        code: "TRAYZA75",
+        title: "75% off",
+        title_ar: "خصم 75%",
+        kind: "percent",
+        value: 75,
+        duration: "forever",
+        months: null,
+        plan_codes: ["menu", "service"],
+        starts_at: new Date(Date.now() - 60000).toISOString(),
+        ends_at: new Date(Date.now() + 86400000).toISOString(),
+        max_redemptions: 100,
+        first_purchase: false,
+        published: true,
+      });
+      return f;
+    }
+    it("quotes all discounted prices on the server and carries the exact offer through Checkout and return URLs", async () => {
+      const f = await discountFixture();
+      for (const [plan, interval, total] of [
+        ["menu", "month", 2475],
+        ["menu", "year", 24750],
+        ["service", "month", 7475],
+        ["service", "year", 74750],
+      ] as const) {
+        const { data } = await api.post("/hall/auth/billing-quote", {
+          plan_code: plan,
+          interval,
+        });
+        expect(data).toMatchObject({
+          total,
+          currency: "aed",
+          offer: { code: "TRAYZA75", duration: "forever" },
+        });
+      }
+      const { quote } = await subscriptionQuote(f.c, {
+        plan_code: "service",
+        interval: "month",
+      });
+      await f.enroll();
+      const a = await f.account();
+      const command = {
+        action: "checkout",
+        account_id: a.id,
+        price_id: quote.price_id,
+        promotion_code: "trayza75",
+        quote_id: quote.id,
+      };
+      const key = randomUUID();
+      await f.run(command, { key });
+      await f.run(command, { key });
+      expect(f.mock.sessions).toHaveLength(1);
+      expect(f.mock.sessions[0].discounts).toEqual([
+        { promotion_code: f.mock.promotions[0].id },
+      ]);
+      expect(
+        new URL(f.mock.sessions[0].cancel_url).searchParams.get("promotion"),
+      ).toBe("TRAYZA75");
+      expect(f.mock.sessions[0].metadata.trayza_quote).toBe(quote.id);
+      expect(await locationFeatures(f.db, f.vendorId)).toEqual([]);
+      f.mock.promotions[0].active = false;
+      await expect(f.run(command, { key })).rejects.toMatchObject({
+        message: "BILLING_COUPON_UNAVAILABLE",
+      });
+    });
+    it("rejects client monetary fields, cross-mode selections, stale quotes and provider-disabled or exhausted offers", async () => {
+      const f = await discountFixture();
+      const selection = {
+        plan_code: "service",
+        interval: "month",
+        promotion_code: "TRAYZA75",
+      };
+      for (const extra of [
+        { amount: 1 },
+        { discount: 29900 },
+        { mode: "live" },
+        { account_id: "someone_else" },
+        { total: 0 },
+      ]) {
+        const r = await api
+          .post("/hall/auth/billing-quote", { ...selection, ...extra })
+          .catch((e) => e.response);
+        expect(r.status).toBe(400);
+      }
+      const { quote } = await subscriptionQuote(f.c, selection);
+      await f.enroll();
+      const a = await f.account();
+      await expect(
+        f.run({
+          action: "checkout",
+          account_id: a.id,
+          price_id: quote.price_id,
+          promotion_code: "TRAYZA75",
+          quote_id: "0".repeat(64),
+        }),
+      ).rejects.toMatchObject({ message: "BILLING_QUOTE_CHANGED" });
+      expect(f.mock.sessions).toHaveLength(0);
+      f.mock.promotions[0].active = false;
+      await expect(subscriptionQuote(f.c, selection)).rejects.toMatchObject({
+        message: "BILLING_COUPON_UNAVAILABLE",
+      });
+      f.mock.promotions[0].active = true;
+      f.mock.promotions[0].times_redeemed = 100;
+      await expect(subscriptionQuote(f.c, selection)).rejects.toMatchObject({
+        message: "BILLING_COUPON_UNAVAILABLE",
+      });
+      f.mock.promotions[0].times_redeemed = 0;
+      f.mock.api.invoices.createPreview.mockRejectedValueOnce({
+        type: "StripeConnectionError",
+      });
+      await expect(
+        subscriptionQuote(f.c, { plan_code: "service", interval: "month" }),
+      ).rejects.toMatchObject({ message: "BILLING_QUOTE_UNAVAILABLE" });
+      await f
+        .db("hall_billing_offer")
+        .where({ code: "TRAYZA75" })
+        .update({ ends_at: new Date(Date.now() - 1000) });
+      await expect(subscriptionQuote(f.c, selection)).rejects.toMatchObject({
+        message: "BILLING_COUPON_UNAVAILABLE",
+      });
+    });
+    it("rejects first-purchase offers for returning customers and rejects invalid signup quotes before provisioning", async () => {
+      const f = await signupFixture();
+      await expect(
+        registerSubscription(f.c, { ...f.input, quote_id: "0".repeat(64) }),
+      ).rejects.toMatchObject({ message: "BILLING_QUOTE_CHANGED" });
+      expect(
+        await f
+          .db("hall_subscription_signup")
+          .where({ email: f.input.email })
+          .first(),
+      ).toBeUndefined();
+      await f.run({
+        action: "offer",
+        code: "FIRST",
+        title: "First purchase",
+        title_ar: "الشراء الأول",
+        kind: "percent",
+        value: 75,
+        duration: "forever",
+        months: null,
+        plan_codes: ["service"],
+        starts_at: new Date(Date.now() - 1000).toISOString(),
+        ends_at: new Date(Date.now() + 86400000).toISOString(),
+        max_redemptions: 10,
+        first_purchase: true,
+        published: true,
+      });
+      f.mock.subscriptions.push({ customer: "cus_returning" });
+      await expect(
+        subscriptionQuote(
+          f.c,
+          { plan_code: "service", interval: "month", promotion_code: "FIRST" },
+          "sandbox",
+          "cus_returning",
+        ),
+      ).rejects.toMatchObject({ message: "BILLING_COUPON_UNAVAILABLE" });
+      await expect(
+        subscriptionQuote(f.c, {
+          plan_code: "menu",
+          interval: "month",
+          promotion_code: "FIRST",
+        }),
+      ).rejects.toMatchObject({ message: "BILLING_COUPON_UNAVAILABLE" });
     });
     it("creates plan-restricted coupons, applies them on Checkout and disables future redemption", async () => {
       const f = await fixture();

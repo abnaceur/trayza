@@ -11,6 +11,7 @@ import { activeBillingMode } from "./schema";
 import { billingConflict, billingInvalid } from "./stripe";
 import { withBillingLock } from "../../workflows/billing-command";
 import { readStripeBillingSettings } from "../payments/stripe-billing";
+import { subscriptionQuote, checkQuote } from "./quote";
 
 export const subscriptionSignupSchema = z
   .object({
@@ -28,6 +29,11 @@ export const subscriptionSignupSchema = z
     plan_code: z.string().regex(/^[a-zA-Z0-9_-]{1,100}$/),
     interval: z.enum(["month", "year"]),
     consent: z.literal(true),
+    promotion_code: z.string().trim().max(40).optional(),
+    quote_id: z
+      .string()
+      .regex(/^[a-f0-9]{64}$/)
+      .optional(),
   })
   .strict();
 
@@ -61,7 +67,25 @@ export async function registerSubscription(
     .select("p.id")
     .first();
   if (!price) throw billingInvalid("BILLING_PLAN_UNAVAILABLE");
-  const { password: _, ...details } = d;
+  if (d.quote_id || d.promotion_code) {
+    const { quote } = await subscriptionQuote(
+      container,
+      {
+        plan_code: d.plan_code,
+        interval: d.interval,
+        promotion_code: d.promotion_code || "",
+      },
+      mode,
+    );
+    checkQuote(d.quote_id, quote.id);
+  }
+  // Offer eligibility is checked on every attempt; it is not an identity detail.
+  const {
+    password: _,
+    quote_id: _quote,
+    promotion_code: _promotion,
+    ...details
+  } = d;
   const hash = payloadHash(details);
   return withBillingLock(container, `signup:${d.email}`, async () => {
     let row = await db("hall_subscription_signup")
@@ -239,14 +263,12 @@ export async function registerSubscription(
           })
           .onConflict("id")
           .ignore();
-      await trx("hall_subscription_signup")
-        .where({ id: d.key })
-        .update({
-          seller_id: seller.id,
-          member_id: memberId,
-          status: "ready",
-          updated_at: new Date(),
-        });
+      await trx("hall_subscription_signup").where({ id: d.key }).update({
+        seller_id: seller.id,
+        member_id: memberId,
+        status: "ready",
+        updated_at: new Date(),
+      });
     });
     return {
       actor_type: "member",

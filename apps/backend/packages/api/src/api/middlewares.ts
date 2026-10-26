@@ -23,6 +23,8 @@ export default defineMiddlewares({
   routes: [
     { matcher: "/hall/public/enquiries", method: ["POST"], bodyParser: { sizeLimit: "12kb" }, middlewares: [guestRateLimit] },
     { matcher: "/hall/auth/subscribe-register", method: ["POST"], bodyParser: { sizeLimit: "8kb" } },
+    { matcher: "/hall/auth/billing-quote", method: ["POST"], bodyParser: { sizeLimit: "2kb" } },
+    { matcher: "/hall/operations/billing-quote", method: ["POST"], bodyParser: { sizeLimit: "2kb" }, middlewares: [staffRateLimit] },
     { matcher: "/hall/staff/access", middlewares: [vendorMenuCors] },
     { matcher: "/hall/operations/menu", middlewares: [vendorMenuCors] },
     { matcher: "/hall/operations/menu-image", middlewares: [vendorMenuCors] },

@@ -11,6 +11,7 @@ import {
 } from "./stripe";
 import { syncBillingAccount } from "./sync";
 import type { BillingCommand, BillingMode } from "./schema";
+import { subscriptionQuote, checkQuote } from "./quote";
 
 const seconds = (d: string | Date) => Math.floor(new Date(d).getTime() / 1000);
 const opts = (key: string, step: string) => ({
@@ -459,16 +460,19 @@ export async function executeBillingAction(
     )
       throw billingConflict("BILLING_SUBSCRIPTION_EXISTS");
     const price = await selectedPrice(db, stripe, c.price_id, mode, key);
-    let promotion: any = null;
-    if (c.promotion_code) {
-      promotion = await db("hall_billing_offer")
-        .where({ mode, code: c.promotion_code.toUpperCase(), active: true })
-        .where("starts_at", "<=", new Date())
-        .where("ends_at", ">", new Date())
-        .first();
-      if (!promotion || !promotion.plan_codes.includes(price.plan_code))
-        throw billingInvalid("BILLING_COUPON_UNAVAILABLE");
-    }
+    const { quote, promotion } = await subscriptionQuote(
+      container,
+      {
+        plan_code: price.plan_code,
+        interval: price.interval,
+        promotion_code: c.promotion_code,
+      },
+      mode,
+      a.stripe_customer_id,
+    );
+    if (quote.price_id !== price.id || quote.amount !== price.amount)
+      throw billingConflict("BILLING_QUOTE_CHANGED");
+    checkQuote(c.quote_id, quote.id);
     if (a.checkout_id) {
       const prior = await stripe.checkout.sessions.retrieve(a.checkout_id);
       if (
@@ -483,7 +487,8 @@ export async function executeBillingAction(
       if (prior.status === "open") {
         if (
           prior.metadata?.trayza_price === price.id &&
-          prior.metadata?.trayza_promotion === (promotion?.id || "")
+          prior.metadata?.trayza_promotion === (promotion?.id || "") &&
+          prior.metadata?.trayza_quote === quote.id
         )
           return { url: safeStripeUrl(prior.url, "checkout") };
         await stripe.checkout.sessions.expire(
@@ -498,6 +503,7 @@ export async function executeBillingAction(
     returnUrl.searchParams.set("mode", mode);
     returnUrl.searchParams.set("plan", price.plan_code);
     returnUrl.searchParams.set("interval", price.interval);
+    if (promotion) returnUrl.searchParams.set("promotion", promotion.code);
     const session = await stripe.checkout.sessions.create(
       {
         mode: "subscription",
@@ -512,6 +518,7 @@ export async function executeBillingAction(
           trayza_account: a.id,
           trayza_price: price.id,
           trayza_promotion: promotion?.id || "",
+          trayza_quote: quote.id,
           trayza_command: key,
         },
         client_reference_id: a.id,
@@ -527,6 +534,19 @@ export async function executeBillingAction(
       opts(key, "checkout"),
     );
     const url = safeStripeUrl(session.url, "checkout");
+    if (
+      session.currency !== "aed" ||
+      session.livemode !== (mode === "live") ||
+      session.amount_subtotal !== quote.amount ||
+      session.total_details?.amount_discount !== quote.discount
+    ) {
+      await stripe.checkout.sessions.expire(
+        session.id,
+        {},
+        opts(key, "expire-mismatched-checkout"),
+      );
+      throw billingConflict("BILLING_QUOTE_CHANGED");
+    }
     if (!url) throw billingConflict("BILLING_REDIRECT_INVALID");
     await db("hall_billing_account")
       .where({ id: a.id })

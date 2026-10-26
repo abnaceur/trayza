@@ -37,6 +37,25 @@ const plans = [
   },
 ];
 const catalog = { mode: "sandbox", checkout_ready: true, plans, offers: [] };
+test.beforeEach(async ({ page }) => {
+  await page.route(/\/api\/staff\/(subscription-quote|billing-quote)$/, (r) => {
+    const selection = r.request().postDataJSON();
+    const price = plans
+      .find((p) => p.code === selection.plan_code)
+      ?.prices.find((p) => p.interval === selection.interval);
+    if (!price) throw new Error("Unknown fixture price");
+    return r.fulfill({
+      json: {
+        id: "a".repeat(64),
+        price_id: price.id,
+        amount: price.amount,
+        discount: 0,
+        total: price.amount,
+        offer: null,
+      },
+    });
+  });
+});
 const account = {
   id: "hba_test",
   vendor_id: "vendor_test",
@@ -259,8 +278,145 @@ test("existing owner sign-in preserves the subscription choice", async ({
   await expect(
     page.getByRole("heading", { name: "Review your subscription" }),
   ).toBeVisible({ timeout: 20000 });
-  await expect(page.getByRole("combobox", { name: "Plan", exact: true })).toHaveValue("menu");
-  await expect(page.getByRole("combobox", { name: "Billing period", exact: true })).toHaveValue(
-    "year",
+  await expect(
+    page.getByRole("combobox", { name: "Plan", exact: true }),
+  ).toHaveValue("menu");
+  await expect(
+    page.getByRole("combobox", { name: "Billing period", exact: true }),
+  ).toHaveValue("year");
+});
+
+test("server discount survives signup, refresh, plan changes and cancelled checkout", async ({
+  page,
+}) => {
+  await publicCatalog(page);
+  let signedIn = false;
+  let signup: any, checkout: any;
+  await page.route("**/api/staff/billing", (r) =>
+    signedIn
+      ? r.fulfill({ json: { ...catalog, accounts: [account], locations: [] } })
+      : r.fulfill({ status: 401, json: {} }),
+  );
+  await page.route(/\/api\/staff\/(subscription-quote|billing-quote)$/, (r) => {
+    const body = r.request().postDataJSON();
+    expect(body).not.toHaveProperty("amount");
+    expect(body).not.toHaveProperty("discount");
+    if (body.promotion_code === "EXPIRED")
+      return r.fulfill({
+        status: 400,
+        json: { code: "BILLING_COUPON_UNAVAILABLE" },
+      });
+    const price = plans
+      .find((p) => p.code === body.plan_code)!
+      .prices.find((p) => p.interval === body.interval)!;
+    return r.fulfill({
+      json: {
+        id: "b".repeat(64),
+        price_id: price.id,
+        amount: price.amount,
+        discount: price.amount * 0.75,
+        total: price.amount * 0.25,
+        offer: {
+          code: "TRAYZA75",
+          duration: "forever",
+          months: null,
+          first_purchase: false,
+        },
+      },
+    });
+  });
+  await page.route("**/api/staff/subscribe-register", (r) => {
+    signup = r.request().postDataJSON();
+    return r.fulfill({ json: { account_id: account.id, mode: "sandbox" } });
+  });
+  await page.route("**/api/staff/login", (r) => {
+    signedIn = true;
+    return r.fulfill({ json: { success: true } });
+  });
+  await page.route("**/api/staff/billing-save", (r) => {
+    checkout = r.request().postDataJSON();
+    return r.fulfill({
+      json: { url: "https://checkout.stripe.com/c/pay/discounted" },
+    });
+  });
+  await page.route("https://checkout.stripe.com/**", (r) =>
+    r.fulfill({ body: "Stripe checkout" }),
+  );
+  await page.goto("/subscribe?plan=service&interval=month");
+  await expect(page.locator("#subscription-billing")).toContainText(
+    "AED 74.75",
+  );
+  await expect(page).toHaveURL(/promotion=TRAYZA75/);
+  const signIn = page.getByRole("link", {
+    name: "Sign in and continue",
+    exact: true,
+  });
+  await expect(signIn).toHaveAttribute("href", /promotion%3DTRAYZA75/);
+  await page.reload();
+  await expect(page.getByLabel("Promotion code (optional)")).toHaveValue(
+    "TRAYZA75",
+  );
+  await page
+    .getByRole("combobox", { name: "Billing period", exact: true })
+    .selectOption("year");
+  await expect(page.locator("#subscription-billing")).toContainText(
+    "AED 747.5",
+  );
+  await page
+    .getByRole("combobox", { name: "Plan", exact: true })
+    .selectOption("menu");
+  await expect(page.locator("#subscription-billing")).toContainText(
+    "AED 247.5",
+  );
+  await page
+    .getByRole("combobox", { name: "Plan", exact: true })
+    .selectOption("service");
+  await page
+    .getByRole("combobox", { name: "Billing period", exact: true })
+    .selectOption("month");
+  await page.getByLabel("Your name", { exact: true }).fill("Test owner");
+  await page
+    .getByLabel("Restaurant name", { exact: true })
+    .fill("Test restaurant");
+  await page
+    .getByLabel("Work email", { exact: true })
+    .fill("discount@example.com");
+  await page
+    .getByLabel("Create a password (at least 12 characters)")
+    .fill("fictional-password-123");
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Create account & continue" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Review your subscription" }),
+  ).toBeVisible();
+  expect(signup).toMatchObject({
+    promotion_code: "TRAYZA75",
+    quote_id: "b".repeat(64),
+  });
+  await expect(page.locator("#subscription-billing")).toContainText(
+    "AED 74.75",
+  );
+  await page
+    .getByRole("button", { name: "Continue to secure Stripe checkout" })
+    .click();
+  await expect(page).toHaveURL("https://checkout.stripe.com/c/pay/discounted");
+  expect(checkout.command).toMatchObject({
+    promotion_code: "TRAYZA75",
+    quote_id: "b".repeat(64),
+  });
+  expect(checkout.command).not.toHaveProperty("total");
+  await page.goto(
+    "/subscribe?plan=service&interval=month&promotion=TRAYZA75&checkout=cancelled",
+  );
+  await expect(page.locator("#subscription-billing")).toContainText(
+    "AED 74.75",
+  );
+  await page.getByLabel("Promotion code (optional)").fill("EXPIRED");
+  await expect(page.locator("#subscription-billing").getByRole("alert")).toContainText("This offer has expired");
+  await expect(
+    page.getByRole("button", { name: "Continue to secure Stripe checkout" }),
+  ).toBeDisabled();
+  await expect(page.locator("#subscription-billing")).not.toContainText(
+    "AED 74.75",
   );
 });

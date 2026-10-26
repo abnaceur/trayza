@@ -504,11 +504,10 @@ export function RestaurantMenu({
               ? "Ordering available · Scan your table QR to start"
               : "Browse menu · Restaurant not accepting orders"}
           </strong>
-          {r.sourceUrl && !r.approved ? <p>
-            Published menu reference: {r.sourceBranch}. These are selected
-            online items, not a complete or restaurant-approved catalog. Prices
-            and availability may differ at {hall.name}. No allergy or dietary
-            suitability is implied.
+          {!r.approved ? <p>
+            Demonstration menu · Pending restaurant approval. Menu items,
+            prices and availability need confirmation by {hall.name}.
+            No allergy or dietary suitability is implied.
           </p> : <p>This menu is managed by the restaurant. Prices and availability are checked again at checkout. Ask the restaurant about allergies before ordering.</p>}
         </aside>
         <div className={styles.menuLayout} id="menu">

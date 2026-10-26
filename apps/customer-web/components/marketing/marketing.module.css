@@ -596,6 +596,28 @@
   margin: 26px 0 2px;
   min-height: 59px;
 }
+.planOffer {
+  margin-top: 16px;
+}
+.saleBadge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: var(--lime);
+  color: var(--green-dark);
+  font-size: 12px;
+  font-weight: 700;
+}
+.planOffer p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.planOffer bdi {
+  font-weight: 700;
+}
 .price > span {
   font-size: 12px;
   font-weight: 500;

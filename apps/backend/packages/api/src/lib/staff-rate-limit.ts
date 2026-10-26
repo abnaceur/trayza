@@ -18,6 +18,7 @@ export function staffRateLimit(
     const path = req.originalUrl.split("?")[0];
     const reset = path.endsWith("reset-request");
     const signup = path.endsWith("subscribe-register");
+    const quote = path.endsWith("billing-quote");
     const body = req.body as { email?: unknown; token?: unknown };
     const email =
       typeof body?.email === "string"
@@ -29,7 +30,7 @@ export function staffRateLimit(
     );
     const values: Array<[string, number]> = [
       [
-        `ip:${req.socket.remoteAddress || "unknown"}:${reset ? "reset" : signup ? "signup" : "auth"}`,
+        `ip:${req.socket.remoteAddress || "unknown"}:${reset ? "reset" : signup ? "signup" : quote ? "billing-quote" : "auth"}`,
         reset ? 60 : signup ? 40 : 300,
       ],
     ];

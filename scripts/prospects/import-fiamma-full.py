@@ -1,0 +1,35 @@
+import json,csv
+from pathlib import Path
+source='https://fiamma.ae/assets/img/fiammamenu.pdf';items=[]
+def add(cat,page,text,src=source):
+ for row in text.split(';'):
+  name,prices=row.rsplit('|',1);values=[] if prices=='?' else [round(float(v)*100) for v in prices.split('/')];items.append({'name':name,'category':cat,'priceFils':min(values) if values else None,'priceOptions':[{'name':f'Published option {j+1}; portion requires confirmation','priceFils':p} for j,p in enumerate(values)] if len(values)>1 else [],'optionsRequireReview':len(values)>1,'sourceUrl':src+'#page='+str(page),'imageUrl':None,'extraction':'official-branch-pdf-visual-review','priceNote':'Published Electra branch PDF price. Includes VAT. Confirm current price and portion.' if src==source else 'Published breakfast menu price; Electra branch.'})
+add('Vegetarian Chinese',1,'Gobi Manchurian|14;Chilli Paneer|15;Vegetable Manchurian|15')
+add('Noodles',1,'Vegetable Noodles|12;Chicken Noodles|14;Mix Noodles|19;Singapore Noodles|17;Prawns Noodles|18;Hakka Noodles|20;Crispy Noodles|20;Chicken Schezwan Noodles|16;Vegetable Schezwan Noodles|14')
+add('Seafood',1,'Grilled Sea Bream|38;Sherry Grill|38;Hamoor Fillet|25;Grilled Prawns|55;Crab Grilled|65;Seafood Platter|85/120;Bread Crumbs Hamoor|24')
+add('Arabic grill',1,'Grill Tikka Mutton|25;Grilled Mutton Kabab|22;Grilled Chicken Kabab|18;Grilled Lamb Chops|34;Grilled Chicken Wings|16;Shish Tawook|18;Fiamma Grilled Chicken Charcoal|21/36;Mixed Grill (for one person)|30;Mixed Grill|65/120;Chicken Shawarma|6/10/15')
+add('Breads',1,'Kerala Porotta|1.5;Wheat Porotta|2;Appam|1.5;Idiyappam|1.5;Puttu|4;Aripathi|1')
+add('Fresh juice',2,'Lemon|7;Watermelon|8;Lemon Mint|8;Papaya|10;Sweet Melon|10;Grape|10;Avocado|10;Mango|10;Orange|10;Pineapple|10;Kulukki Sarbath|10;Passion Fruit Sarbath|10;Nannari Sarbath|10;Pina Colada|12;Pineapple Blossoms|12;Blue Lagoon|12;Strawberry Lagoon|12;Pomegranate|14')
+add('Milkshakes',2,'Chocolate Milkshake|12;Strawberry Milkshake|12;Sweet Melon Milkshake|12;Custard Apple Milkshake|12;Vanilla Milkshake|12')
+add('Special drinks',2,'Abood|12;Cocktail|12;Roob Ruman|12;Roob Mango|12;Roob Strawberry|12')
+add('Salads',2,'Green Salad|8;Rocca Salad|10;Arabic Salad|10;Fatoosh|10;Taboolah|10;Kachamber Salad|10;Spicy Mango Salad|12;Chicken Caesar Salad|12;Shrimps Caesar Salad|14')
+add('Vegetables',2,'Alleppey Veg Kurma|14;Veg Stew|12;Mushroom Pepper Fry|14;Veg Paal Curry|14;Paneer Tikka Masala|16;Mushroom Masala|14;Palak Paneer|16;Dal Makhani|12;Dal Thadka|12;Kadai Vegetable|14;Paneer Makkani|14;Paneer Mutter Masala|16;Paneer Butter Masala|16;Paneer Mushroom Masala|16;Kadai Paneer|16')
+add('Special meals',2,'Palli Choru|15;Chatti Choru|12;Kizhi Parotta|15')
+add('Biriyani',2,'Fried Chicken Biriyani|15;Fish Biriyani|17;Hyderabadi Chicken Biriyani|15;Vegetable Biriyani|12;Egg Biriyani|12;Chicken Dum Biriyani|15;Beef Dum Biriyani|16;Mutton Dum Biriyani|17')
+add('Rice',2,'Steamed Rice|6;Curd Rice|8;Jeera Rice|10;Chicken Pulao|14;Vegetable Pulao|10;Ghee Rice|8')
+add('Soup',2,'Hot and Sour Soup — Veg / Chicken|10;Sweet Corn Soup — Veg / Chicken|10;Cream of Mushroom|12;Cream of Chicken|10;Lentil Soup|10;Manchow Soup — Veg / Chicken|10;Nadan Mutton Soup|10;Cream of Tomato|10;Seafood Soup|12')
+add('Starters',2,'Dragon Chicken|15;Gobi 65|12;Kasthoori Chicken|15;Beef Chilly Dry|18;Garlic Butter Prawns|20;Kalamari|16;Chicken Lollypop|14;Sesame Chicken|16;Honey Glazed Chicken|16')
+add('Chicken',2,'Malabar Chicken Curry|17;Chicken Ularthiyathu|18;Chicken Perattu|18;Calicut Chicken Roast|18;Kuttanadan Chicken Roast|18;Chicken Mulakittathu|17;Achayans Chicken Curry|17;Nadan Kozhi Curry|18;Butter Chicken|18;Chicken Kolhapuri|18;Chicken Dopiaza|18;Chicken Hyderabadi|18;Kadai Murgh|18;Chicken Chettinad|18;Tharavady Chicken Curry|18;Chicken Kurma|18;Chicken Tikka Masala|18')
+add('Beef',2,'Beef Chatti Curry|18;Beef Mappas|18;Beef Coconut Fry|18;Malabar Beef Curry|18;Nadan Beef Roast|18;Achayan Beef Fry|18;Malabar Sizzling Beef|20;Beef Ularthiyathu|18;Tharavady Beef Curry|18;Beef Palli Curry|20')
+add('Fish',2,'Malabar Fish Masala|18;Fish Molee|18;Alappey Fish Curry|18;Meen Pollichathu|?;Fish Shaap Curry|18;Fish Mulakittathu|18;Mango Fish Curry|18;Prawns Tawa Fry|22;Fish Tawa Fry|?')
+add('Mutton',2,'Mutton Stew|20;Nadan Mutton Curry|20;Mutton Roast|20;Nilgiri Mutton Korma|20;Kandari Mutton|20;Mutton Pepper Masala|20;Calicut Mutton|20;Mutton Rogan Josh|20;Mutton Korma|20;Kadai Mutton|20')
+add('Fried rice',2,'Vegetable Fried Rice|12;Chicken Fried Rice|14;Mixed Fried Rice|19;Prawns Fried Rice|18;Singapore Fried Rice|17')
+add('Chinese',2,'American Chopsuey|18;Chinese Chopsuey|18;Chilli Chicken|18;Chicken Manchurian|18;Ginger Chicken|18;Garlic Chicken|18;Schezwan Chicken|18;Chilly Fish|20;Fish Manchurian|20;Chilli Prawns|22;Beef Manchurian|20;Chilli Beef|20;Beef Flakes|20')
+add('Breakfast',1,'Idly Set|6;Idly Vada Set|6;Set Dosa|5;Plain Dosa|5;Ghee Roast|6;Masala Dosa|7;Onion Dosa|7;Uthappam|8;Special Uthappam|9;Egg Dosa|7;Poori Baji|7;Poori Kadala|8;Puttu Kadala|8;Appam Egg Curry|8;Appam Egg Roast|9;Chicken Curry Porata|8;Chicken Sandwich|5;Egg Porata Sandwich|5;Keema Sandwich|6;Egg Porata|3;Moong Dal|5;Black Channa|5;Aloo Baji|5;Egg Curry|5;Egg Roast|6;Chicken Curry|7;Keema|6;Egg Burji|6;Dosa|1.5;Poori|1.5;Porata|1.5;Chapathi|1.5;Appam|1.5;Idiyappam|1.5;Idli|1.5;Vada|1.5;Puttu|4;Wheat Porata|2','https://fiamma.ae/assets/img/fiammabreakfast.pdf')
+p=Path('data/prospects-100/official-menu-cards.json');rs=json.loads(p.read_text());rs=[r for r in rs if r['name']!='Fiamma Restaurant and Grills'];rs.append({'name':'Fiamma Restaurant and Grills','sourceUrl':source,'status':'complete','sourceKind':'official-pdf-menu','items':items,'notes':'Full main and breakfast PDFs for the Electra branch, identified by 02 5555 916 on both documents. Homepage menu differs in price; PDF source and applicability warning retained. Embedded dish photographs need product-specific crop and identity review.'});p.write_text(json.dumps(rs,ensure_ascii=False,indent=2))
+p=Path('data/prospects-100/research.json');rs=json.loads(p.read_text());r=next(r for r in rs if r['name']=='Fiamma Restaurant and Grills');r.update(location='Electra Street, next to Hamid Center, Zone 1, Abu Dhabi',phone='+97125555916',sourceUrl='https://fiamma.ae/',selectedBranch=True,contacts=[]);r['locationEvidence']={'url':'https://fiamma.ae/','address':r['location'],'type':'official-website-and-branch-menu-contact','mall':False,'branchEvidence':source,'reviewNote':'Electra branch selected to match both published PDFs; previous Al Nahyan research retained in source archive.'};p.write_text(json.dumps(rs,ensure_ascii=False,indent=2))
+p=Path('data/prospects-100/candidates.tsv');rows=list(csv.DictReader(p.open(),delimiter='\t'))
+for row in rows:
+ if row['name']==r['name']:row.update(location=r['location'],phone=r['phone'],sourceUrl=r['sourceUrl'])
+with p.open('w') as f:w=csv.DictWriter(f,fieldnames=list(rows[0]),delimiter='\t');w.writeheader();w.writerows(rows)
+print('Fiamma Electra',len(items))

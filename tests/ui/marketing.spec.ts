@@ -1,49 +1,49 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+const catalog = {
+  mode: "sandbox",
+  offers: [],
+  plans: [
+    {
+      code: "menu",
+      name: "Menu",
+      name_ar: "القائمة",
+      description: "Digital menu",
+      description_ar: "قائمة رقمية",
+      features: ["menu"],
+      prices: [
+        { interval: "month", amount: 9900 },
+        { interval: "year", amount: 99000 },
+      ],
+    },
+    {
+      code: "service",
+      name: "Service",
+      name_ar: "الخدمة",
+      description: "Connect your team",
+      description_ar: "اربط فريقك",
+      features: ["menu", "ordering", "reporting"],
+      prices: [
+        { interval: "month", amount: 29900 },
+        { interval: "year", amount: 299000 },
+      ],
+    },
+    {
+      code: "groups",
+      name: "Food Halls & Groups",
+      name_ar: "قاعات الطعام والمجموعات",
+      description: "Custom operation",
+      description_ar: "خدمة مخصصة",
+      features: ["menu", "ordering", "reporting"],
+      prices: [],
+    },
+  ],
+};
+
 test.beforeEach(async ({ page }) => {
   await page.route("**/api/billing-plans", (route) =>
-    route.fulfill({
-      json: {
-        mode: "sandbox",
-        offers: [],
-        plans: [
-          {
-            code: "menu",
-            name: "Menu",
-            name_ar: "القائمة",
-            description: "Digital menu",
-            description_ar: "قائمة رقمية",
-            features: ["menu"],
-            prices: [
-              { interval: "month", amount: 9900 },
-              { interval: "year", amount: 99000 },
-            ],
-          },
-          {
-            code: "service",
-            name: "Service",
-            name_ar: "الخدمة",
-            description: "Connect your team",
-            description_ar: "اربط فريقك",
-            features: ["menu", "ordering", "reporting"],
-            prices: [
-              { interval: "month", amount: 29900 },
-              { interval: "year", amount: 299000 },
-            ],
-          },
-          {
-            code: "groups",
-            name: "Food Halls & Groups",
-            name_ar: "قاعات الطعام والمجموعات",
-            description: "Custom operation",
-            description_ar: "خدمة مخصصة",
-            features: ["menu", "ordering", "reporting"],
-            prices: [],
-          },
-        ],
-      },
-    }),
+    route.fulfill({ json: catalog }),
   );
 });
 
@@ -101,6 +101,75 @@ test("pricing, selected plan, consent and honest submission states", async ({
     language: "en",
   });
 });
+
+for (const ar of [false, true])
+  test(`eligible plan discount badges ${ar ? "Arabic" : "English"}`, async ({
+    page,
+  }) => {
+    let published = true;
+    await page.route("**/api/billing-plans", (route) =>
+      route.fulfill({
+        json: {
+          ...catalog,
+          offers: published
+            ? [
+                {
+                  id: "offer75",
+                  code: "TRAYZA75",
+                  title: "75% off Menu and Service",
+                  title_ar: "خصم 75% على القائمة والخدمة",
+                  kind: "percent",
+                  value: 75,
+                  plan_codes: ["menu", "service"],
+                  duration: "forever",
+                  months: null,
+                  first_purchase: false,
+                },
+              ]
+            : [],
+        },
+      }),
+    );
+    await page.setViewportSize({ width: 360, height: 1000 });
+    await page.goto(ar ? "/?lang=ar" : "/");
+    const cards = page.locator("#pricing article");
+    const badge = ar ? "خصم 75%" : "75% OFF";
+    for (const name of ar ? ["القائمة", "الخدمة"] : ["Menu", "Service"]) {
+      const card = cards.filter({
+        has: page.getByRole("heading", { name, exact: true }),
+      });
+      await expect(card.getByText(badge, { exact: true })).toBeVisible();
+      await expect(card).toContainText("TRAYZA75");
+      await expect(card).toContainText(ar ? "كل فاتورة" : "Every invoice");
+    }
+    await expect(cards.last().getByText(badge, { exact: true })).toHaveCount(0);
+    await page
+      .getByRole("button", { name: ar ? "سنوي" : "Yearly", exact: true })
+      .click();
+    await expect(cards.getByText(badge, { exact: true })).toHaveCount(2);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    expect(
+      (
+        await new AxeBuilder({ page })
+          .include("#pricing")
+          .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+          .analyze()
+      ).violations,
+    ).toEqual([]);
+    await page
+      .locator("#pricing")
+      .screenshot({
+        path: `test-results/offer-badges-${ar ? "ar" : "en"}.png`,
+      });
+    published = false;
+    await page.reload();
+    await expect(cards.first().getByRole("link")).toBeVisible();
+    await expect(cards.getByText(badge, { exact: true })).toHaveCount(0);
+  });
 
 test("guest demo completes locally without creating a real order", async ({
   page,

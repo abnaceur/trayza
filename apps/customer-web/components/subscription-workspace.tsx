@@ -1257,6 +1257,12 @@ export default function SubscriptionWorkspace() {
                   />
                   {t("Show on pricing page", "العرض في صفحة الأسعار")}
                 </label>
+                <p>
+                  {t(
+                    "Shows a discount badge and promotion code on eligible plan cards while the offer is active.",
+                    "يعرض شارة الخصم ورمز العرض على بطاقات الباقات المؤهلة خلال فترة سريان العرض.",
+                  )}
+                </p>
                 <button type="submit" disabled={busy || !offer.plans.length}>
                   {t("Create coupon", "إنشاء القسيمة")}
                 </button>

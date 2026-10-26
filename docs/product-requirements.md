@@ -47,7 +47,7 @@ Preserve the contract's master/vendor state labels in documented projections and
 
 ## Exclusions
 
-Native apps, kiosks, delivery drivers, reservations, full POS replacement/integrations, recipe inventory, accounting integrations, advanced CRM/loyalty/gift cards/promotions, AI, multi-country/multiple production venues/franchises, subscription automation and marketing are deferred. Platform venue boundaries exist but only one active venue is permitted in the pilot. No silent scope changes.
+Native apps, kiosks, delivery drivers, reservations, full POS replacement/integrations, recipe inventory, accounting integrations, advanced CRM/loyalty/gift cards/promotions, multi-country/multiple production venues/franchises, subscription automation and marketing are deferred. The restaurant demo photography and branded QR requirements below supersede the earlier AI exclusion for that specific workflow. Platform venue boundaries exist but only one active venue is permitted in the pilot. No silent scope changes.
 
 ## Acceptance scenario
 
@@ -67,3 +67,70 @@ The feature inventory is implemented through the phase evidence linked in [the r
 | N01, SEC01, OPS01 | Phases 11–14; local delivery/alerts, security scans, backup/restore | Approved sender/external monitoring/off-host replication and retention policy |
 | UX01, QA01, SEED01 | Phases 2/12–14; responsive EN/AR, axe/keyboard, 45 HTTP + 28 browser tests and capacity rehearsal | Physical devices/assistive technology, actual venue acceptance, replace fictional data for live launch |
 | DEP01 | Phase 14 local production-mode containers/HTTPS/rollback and CI definitions | Public hosting/DNS, remote CI/registry, real provider staging and Phase 15 launch signoff |
+
+## Additional requirements 15–17: restaurant presentation pipeline
+
+These requirements apply to every restaurant prospect. A demo must use the restaurant's available real menu, correct AED prices, appropriate branding and a restaurant-specific preview URL. Keep demonstrations visibly labelled until restaurant approval. Preparing a package does not authorize contacting the restaurant or publishing unapproved imagery.
+
+### 15. Reference-guided menu photography
+
+Extract every available menu product. Find each dish's original image from the restaurant's official menu, website or authorized source. Retain the original asset, source URL, rights evidence and a visual analysis of ingredients, composition, serving style and plating. Public availability alone is not usage permission.
+
+Use reference-guided AI editing of the same dish. Preserve ingredients, portions, serving vessel and visual identity; never invent garnish, obscured details or missing products. Improve natural lighting, sharpness, background and composition consistently across the menu. Missing, unusable or unauthorized references remain pending with an explicit reason. Compare every result with its reference; an inaccurate result remains in review or is regenerated.
+
+Prefer a 2048 × 2048 photorealistic master, with responsive WebP/AVIF display sizes in existing Trayza media storage. Retain actual dimensions and flag smaller masters rather than claiming upscaling restored detail. All generated images carry internal AI provenance and remain drafts until restaurant authorization. Associate assets using stable product ids. Menu cards require consistent image dimensions, responsive lazy-loaded imagery, clear names/descriptions, readable AED prices, category navigation, balanced spacing and restaurant styling.
+
+### 16. Restaurant-branded QR deliverables
+
+Automatically produce **Minimal Elegant**, **Restaurant Signature** and **Premium Table Display** for every prospect. Use its authorized logo when available, primary/secondary colors, typography, background, name, elegant frame and subtle Trayza attribution. Generic unbranded codes are not the final deliverable when branding exists.
+
+Each design requires a high-resolution PNG, scalable SVG, A6 PDF, A5 PDF and sharing image, associated with the prospect alongside its preview URL. Preserve contrast, four-module quiet zones and high error correction. Decode final raster artwork and rendered print PDFs and compare the decoded value with the exact restaurant preview URL. Verify the reachable preview belongs to that restaurant and visually review the mobile menu. Scan success alone does not establish destination correctness.
+
+### 17. Pipeline and quality gate
+
+Discover restaurant → find contact information → extract menu → collect original dish images → enhance same-dish images → create restaurant in Trayza → import products and images → analyze branding → generate branded restaurant page → generate three QR designs → validate QR and mobile page → prepare sales demo → ready for outreach.
+
+Presentation readiness requires an imported menu with complete product accounting; every eligible dish image processed or explicitly flagged; reviewed restaurant branding; all QR deliverables verified against the matching preview; and recorded mobile visual/destination validation. Content, branding or URL changes invalidate prior validation. Readiness is separate from image publication approval, ordering activation and outreach authorization.
+
+### Current preparation tooling and remaining integration
+
+`scripts/lib/prospect-presentation.mjs` validates version-1 prospect manifests, prepares per-product reference-edit jobs, and computes a content-bound readiness result. `scripts/prepare-prospect.mjs` writes jobs and optionally exports all three QR designs into `HALL_ASSET_DIR/prospects/<id>/<run>/`, then atomically updates the supplied manifest with asset references and validation results. `scripts/import-prospect-image.mjs` imports an already generated reference edit with matching input/output checksums, preserves its master and receipt, creates WebP/AVIF sizes, and resets fidelity review and restaurant authorization to pending.
+
+These are local operator tools, **not a connected autonomous discovery/outreach service**. This repository has no existing prospect database model/API; the manifest is a new interchange record, not a claim of integration with an external CRM. The file-backed `/prospects` collection and `/prospects/[id]` draft pages now read manifests from `HALL_PROSPECT_DIR`. Public-source research, menu-import scripts and destination/mobile capture are available under `scripts/prospects`. Database/API persistence and authenticated review/publication remain integration work. The tools do not change existing live menus or their image approval state. The readiness function evaluates supplied evidence; it is not an authorization boundary.
+
+Run with the repository's Node 24 runtime, installed root/backend dependencies, Chromium, `zbarimg` and `pdftoppm`:
+
+```sh
+HALL_ASSET_DIR=/absolute/existing/trayza/media node scripts/prepare-prospect.mjs /path/to/prospect.json
+HALL_ASSET_DIR=/absolute/existing/trayza/media node scripts/prepare-prospect.mjs /path/to/prospect.json --qr
+HALL_ASSET_DIR=/absolute/existing/trayza/media node scripts/import-prospect-image.mjs /path/to/prospect.json soup /path/to/generated.png /path/to/receipt.json
+```
+
+Set `CHROME_PATH` only when using a separately installed Chrome. Exports use unique run directories; failed exports do not replace the manifest. No outreach is sent. Example input (fictional; not presentation-ready):
+
+```json
+{
+  "schemaVersion": 1,
+  "id": "sample-cafe",
+  "name": "Sample Café",
+  "demo": true,
+  "previewUrl": "https://preview.example.test/restaurants/sample-cafe",
+  "brand": {
+    "primary": "#245b46", "secondary": "#c7a263", "background": "#f3f7f0",
+    "font": "serif", "sourceUrl": "https://example.test", "reviewedBy": "operator"
+  },
+  "menu": { "sourceUrl": "https://example.test/menu", "importedAt": "2026-10-23", "expectedProductCount": 1 },
+  "products": [{
+    "id": "soup", "name": "Soup", "category": "Starters", "priceFils": 1800,
+    "image": { "status": "flagged", "reason": "No authorized dish reference available" }
+  }]
+}
+```
+
+For an eligible edit, set `image.reference` to `{ asset, sourceUrl, usable: true, rightsEvidence, analysis }`; `asset` is relative to existing media storage. The generation receipt requires `mode: "reference-edit"`, `productId`, `referenceSha256`, `outputSha256`, `tool`, `prompt` and `generatedAt`. After visual comparison, record `image.fidelityReview: { reviewedBy, sameDish: true }`. This is a draft fidelity check, not restaurant publication approval.
+
+Record mobile evidence at `validation.mobile` with the current `presentationFingerprint(record)`, `url`, `passed`, `reviewedBy` and `screenshotAsset`; record destination evidence at `validation.preview` with the same fingerprint, URL and result. The manifest's `readiness.blockers` explains remaining work. Supported QR font families are currently serif, sans-serif and monospace; exact restaurant font embedding remains integration work.
+
+The 100-prospect research batch excludes all names in the two mall datasets and Eat & Drink. `data/prospects-100/candidates.tsv` records selected non-mall locations and source URLs; `research.json` retains evidence and failures. Delivery-menu prices are marked partial and require branch/dine-in applicability review. Unknown prices remain null with a reason. The generated records and assets live under the existing media directory in `prospects/records` and `prospects/<id>`. Raw snapshots remain under `prospects/research`. Do not expose the media root as a static directory. The download route exposes only the five recorded QR deliverables per design.
+
+Run `node scripts/prospects/build-records.mjs`, `node scripts/prospects/export-batch.mjs`, and `node scripts/prospects/validate-previews.mjs` sequentially when updating source data. Preview validation captures 390px screenshots and checks 320px/390px overflow, identity, status and product counts; visual reviewer evidence is recorded separately. Localhost previews are explicitly blocked from presentation-ready status. Configure an externally reachable `HALL_PROSPECT_ORIGIN` and mounted persistent media before preparing outreach assets, then regenerate and revalidate QR packages. No restaurant outreach or public deployment is performed by these scripts.

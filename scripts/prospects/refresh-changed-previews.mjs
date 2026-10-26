@@ -1,0 +1,4 @@
+import{readFile,readdir}from'node:fs/promises';import{join}from'node:path';import{spawnSync}from'node:child_process';import{presentationFingerprint}from'../lib/prospect-presentation.mjs';
+const root='apps/backend/packages/api/private/hall-assets/prospects/records',checks=JSON.parse(await readFile('data/prospects-100/preview-validation.json','utf8'));const ids=[];
+for(const file of(await readdir(root)).filter(f=>f.endsWith('.json'))){const r=JSON.parse(await readFile(join(root,file),'utf8'));if(!checks.some(c=>c.id===r.id&&c.fingerprint===presentationFingerprint(r)&&c.passed))ids.push(r.id);}
+console.log('Refreshing',ids.length,ids.join(', '));if(ids.length){const result=spawnSync('python3',['-u','scripts/prospects/export-static-demos.py'],{env:{...process.env,PYTHONPATH:'.hall-tools/prospect-python',DEMO_EXPORT_IDS:ids.join(',')},stdio:'inherit'});if(result.status)process.exitCode=result.status;}

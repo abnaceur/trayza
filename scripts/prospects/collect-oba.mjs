@@ -1,0 +1,5 @@
+import {chromium} from '@playwright/test';import {writeFile,readFile} from 'node:fs/promises';
+const browser=await chromium.launch({args:['--no-sandbox']});const page=await browser.newPage();const origin='https://the-oba-restaurant.foodics.online';const out=[];
+try{await page.goto(origin+'/menu/-194911');await page.waitForTimeout(2000);const links=await page.locator('a[href^="/menu/"]').evaluateAll(as=>as.map(a=>({url:a.href,category:a.textContent.trim()})));
+for(const l of links){await page.goto(l.url,{waitUntil:'domcontentloaded'});await page.waitForTimeout(500);const items=await page.locator('.item-name.desktop').evaluateAll(hs=>hs.map(h=>{let p=h.parentElement;for(let i=0;i<4;i++){if(p.querySelector('.item-price'))break;p=p.parentElement;}return {name:h.textContent,html:p.outerHTML,text:p.innerText,description:p.querySelector('.item-description')?.textContent,images:[...p.querySelectorAll('img')].map(i=>i.src)};}));out.push({...l,items});console.log(l.category,items.length);}
+await writeFile('data/prospects-100/oba-menu-cards.json',JSON.stringify(out,null,2));}finally{await browser.close();}

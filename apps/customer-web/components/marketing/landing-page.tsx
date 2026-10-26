@@ -41,7 +41,18 @@ export default function LandingPage({
     defaultPlans.map((p) => ({ ...p, monthly: null, annual: null })),
   );
   const [offers, setOffers] = useState<
-    { id: string; title: string; title_ar: string; code: string }[]
+    {
+      id: string;
+      title: string;
+      title_ar: string;
+      code: string;
+      kind: "percent" | "amount";
+      value: number;
+      plan_codes: string[];
+      duration: "once" | "repeating" | "forever";
+      months: number | null;
+      first_purchase: boolean;
+    }[]
   >([]);
   const [pricingReady, setPricingReady] = useState(false);
   const [plan, setPlan] = useState<string>("service");
@@ -552,6 +563,39 @@ export default function LandingPage({
                 )}
                 <h3>{p.name[lang]}</h3>
                 <p>{p.description[lang]}</p>
+                {(annual ? p.annual : p.monthly) !== null &&
+                  offers
+                    .filter((offer) => offer.plan_codes.includes(p.id))
+                    .map((offer) => (
+                      <div className={styles.planOffer} key={offer.id}>
+                        <span className={styles.saleBadge}>
+                          {offer.kind === "percent"
+                            ? t(`${offer.value}% OFF`, `خصم ${offer.value}%`)
+                            : t(
+                                `AED ${offer.value / 100} OFF`,
+                                `خصم ${offer.value / 100} د.إ`,
+                              )}
+                        </span>
+                        <p>
+                          {t("Use code", "استخدم الرمز")}{" "}
+                          <bdi>{offer.code}</bdi>
+                          {" · "}
+                          {offer.duration === "forever"
+                            ? t("Every invoice", "كل فاتورة")
+                            : offer.duration === "once"
+                              ? t("First invoice", "الفاتورة الأولى")
+                              : t(
+                                  `For ${offer.months} months`,
+                                  `لمدة ${offer.months} أشهر`,
+                                )}
+                          {offer.first_purchase &&
+                            t(
+                              " · First purchase only",
+                              " · لأول عملية شراء فقط",
+                            )}
+                        </p>
+                      </div>
+                    ))}
                 <div className={styles.price} aria-live="polite">
                   {(annual ? p.annual : p.monthly) === null ? (
                     <strong className={styles.customPrice}>

@@ -66,6 +66,10 @@ export const billingCommandSchema = z
           account_id: id,
           price_id: id,
           promotion_code: z.string().trim().max(40).default(""),
+          quote_id: z
+            .string()
+            .regex(/^[a-f0-9]{64}$/)
+            .optional(),
         })
         .strict(),
       z.object({ action: z.literal("portal"), account_id: id }).strict(),

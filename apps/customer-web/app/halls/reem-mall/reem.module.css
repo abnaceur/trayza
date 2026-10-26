@@ -1210,7 +1210,7 @@
 .shell[data-layout] .dish.polishedDish:hover { transform: translateY(-3px); box-shadow: 0 12px 28px #1c342914; }
 .shell[data-layout] .photoHero h1, .shell[data-layout] .menuContent h2 { font-family: var(--theme-heading, inherit); }
 .shell[data-layout] .dishCta, .shell[data-layout] .primary { background: var(--restaurant-accent); color: white; }
-.shell[data-layout] .photoHero .primary { background: var(--restaurant-accent); color: white; }
+.shell[data-layout] .photoHero .primary { background: var(--restaurant-accent); color: white !important; }
 .shell[data-layout="street"] .photoHero h1 { font-weight: 900; letter-spacing: -.045em; text-transform: uppercase; }
 .shell[data-layout="street"] .photoHero { border-radius: 12px; }
 .shell[data-layout="signature"] .photoHero { background: #211e18; border-radius: 6px; }
