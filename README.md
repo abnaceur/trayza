@@ -1,4 +1,20 @@
-# Unified Food Hall
+# Trayza · Unified Food Hall
+
+One QR code and one checkout, even when everyone orders from a different kitchen.
+
+<p align="center">
+  <img src="docs/portfolio/trayza.webp" width="552" alt="A layered burger and striped drink with a small green order confirmation flag.">
+</p>
+
+Scan a table code, add dishes from two kitchens and follow the order through checkout. Each kitchen sees its own items, while the runner sees what is ready for the table.
+
+This repository contains the bilingual UAE pilot. The walkthrough uses simulated payments. The [domain model](docs/domain-model.md) explains how guest, kitchen and runner views share the order.
+
+`TypeScript` · `Next.js` · `React` · `PostgreSQL` · `Redis`
+
+[Watch the demo · 5:09](video/stakeholder-walkthrough.mp4) · [Run the pilot](#start-here)
+
+## Project notes
 
 One QR, multiple kitchens, one payment. UAE first-pilot implementation.
 
