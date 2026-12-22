@@ -1,32 +1,27 @@
-# Trayza · Unified Food Hall
+# Trayza
 
-One QR code and one checkout, even when everyone orders from a different kitchen.
+A group at one table can order from different kitchens and pay once. Trayza routes each item to its kitchen and keeps the group’s pickup status together.
 
 <p align="center">
   <img src="docs/portfolio/trayza.webp" width="552" alt="A layered burger and striped drink with a small green order confirmation flag.">
 </p>
 
-Scan a table code, add dishes from two kitchens and follow the order through checkout. Each kitchen sees its own items, while the runner sees what is ready for the table.
+[Watch the 5:09 walkthrough](video/stakeholder-walkthrough.mp4) · [English subtitles](video/stakeholder-walkthrough.en.srt) · [Local setup](#start-here) · [Domain model](docs/domain-model.md)
 
-This repository contains the bilingual UAE pilot. The walkthrough uses simulated payments. The [domain model](docs/domain-model.md) explains how guest, kitchen and runner views share the order.
+## Follow an order
 
-`TypeScript` · `Next.js` · `React` · `PostgreSQL` · `Redis`
+| Person | What to try |
+| --- | --- |
+| Guest | Open a table’s menu, add items from two vendors and review the shared basket. |
+| Kitchen staff | Accept a ticket and change its preparation status without affecting another vendor’s items. |
+| Floor team | Follow the outstanding items until the whole order is ready for pickup. |
+| Operator | Review vendors and orders from the administration workspace. |
 
-[Watch the demo · 5:09](video/stakeholder-walkthrough.mp4) · [Run the pilot](#start-here)
-
-## Project notes
-
-One QR, multiple kitchens, one payment. UAE first-pilot implementation.
-
-**Release status: verified local pilot candidate; public launch and Tap sandbox/live activation remain blocked by external setup.**
-
-The implementation includes bilingual ordering, kitchens, runners, menus, venue operations, configurable Tap/mock payments, refunds, immutable settlement records and operational monitoring. See the [handoff](docs/pilot-handoff.md) for evidence, local URLs and the remaining launch inputs.
-
-The bilingual Trayza landing page is at `/`, with plan enquiries, an isolated `/demo`, and a platform-admin inbox at `/enquiries`. The dining directory is at `/halls`. See [marketing and subscription intake](docs/marketing.md) for pricing, verification and deployment configuration.
+The demonstration uses a simulated payment. Private sales exports are excluded from this repository. The optional prospect import tools need a local data set. Use the fictional seed data for development. Bring your own provider credentials only if you intend to exercise a connected integration.
 
 ## Start here
 
-Use Node 24.21.0 (`nvm use`) and Docker Compose. Run `npm run dev:full` to install missing dependencies, create local secrets, start the isolated PostgreSQL, Redis and local Mailpit inbox, migrate and seed fictional data, then start the API, admin/vendor panels and guest/staff web application. Press `Ctrl+C` to stop the application servers; Docker infrastructure remains running. `npm run check:baseline` verifies the repository contract. To control services individually, run `npm run dev:infra`, `npm ci --prefix apps/backend`, then `npm run dev`; seed fictional kitchens with `npm run db:seed` after setup. The connected food-hall workspaces run in the guest/staff web application on port 3100; upstream panels are optional development tools.
+Use Node 24.21.0 (`nvm use`) and Docker Compose. Run `npm run dev:full` to install missing dependencies, create local secrets, start the isolated PostgreSQL, Redis and local Mailpit inbox, migrate and seed fictional data, then start the API, admin/vendor panels and guest/staff web application. Press `Ctrl+C` to stop the application servers. Docker infrastructure stays up. `npm run check:baseline` verifies the repository contract. To control services individually, run `npm run dev:infra`, `npm ci --prefix apps/backend`, then `npm run dev`; seed fictional kitchens with `npm run db:seed` after setup. The connected food-hall workspaces run in the guest/staff web application on port 3100; upstream panels are optional development tools.
 
 Development ports: PostgreSQL 25432, Redis 26379, API 29100, admin/vendor Vite 7100/7101 and guest web 3100. Local test inbox: http://127.0.0.1:28025 (SMTP 21025). Services are separate from other projects on this host.
 
@@ -66,4 +61,4 @@ Financial recovery after an upgrade: run `node scripts/backend.mjs ledger` after
 
 ## Production-oriented deployment and recovery
 
-See [deployment](docs/deployment.md) for the four image builds and private Docker/HTTPS stack, [recovery](docs/disaster-recovery.md) for encrypted backups and off-host scheduling, and the [pilot runbook](docs/pilot-runbook.md) for setup and service operations. Production refuses demo credentials and mock payments. `/design` is unavailable in production. Source includes a Tap adapter; actual provider sandbox connectivity has not been demonstrated without approved credentials.
+See [deployment](docs/deployment.md) for the four image builds and private Docker/HTTPS stack, [recovery](docs/disaster-recovery.md) for encrypted backups and off-host scheduling, and the [pilot runbook](docs/pilot-runbook.md) for setup and service operations. Production refuses demo credentials and mock payments. `/design` is unavailable in production. The Tap adapter requires approved provider credentials for sandbox verification.
